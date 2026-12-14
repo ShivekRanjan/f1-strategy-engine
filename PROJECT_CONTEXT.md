@@ -192,21 +192,21 @@ f1-strategy-engine/
 ├── data/processed/        # small committed datasets (app + CI run offline)
 ├── analysis/              # EDA + phase scripts + 2026 backtests
 ├── docs/METHODOLOGY.md    # the receipts — every accepted/rejected model
-└── tests/                 # 276 no-network tests; network ones opt-in
+└── tests/                 # 279 no-network tests; network ones opt-in
 ```
 
 ## Where things stand
 
 **v2.0.0 is tagged, released, and live** (August 2026): the validated engine
 (degradation + priors + LSTM + Monte-Carlo optimiser), the FastAPI service, and
-a 13-view React app — 276 no-network tests green, CI runs both the Python suite
+a 13-view React app — 279 no-network tests green, CI runs both the Python suite
 and the frontend build on every push.
 
 The 2026 season is handled across the regulation reset (era shrinkage +
 recency weighting) and validated the honest way: a leave-one-race-out season
 backtest over the full season — 16 of 23 races match the field's stop count,
-level with simply calling one stop every time, while wear prediction improved 30%
-(METHODOLOGY §19–25). The stop count is the open problem, and 2027 is the
+level with simply calling one stop every time, on a walk-forward backtest that
+rebuilds the whole engine from earlier races only (METHODOLOGY §19–26). The stop count is the open problem, and 2027 is the
 first season it can be developed on one year and tested on the next. A temperature prior
 once credited with fixing over-stopping turned out to have no effect on races it
 wasn't tuned on, and was removed (METHODOLOGY §17).

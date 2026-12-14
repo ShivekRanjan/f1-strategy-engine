@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import warnings
 from collections import Counter
-from dataclasses import replace
 
 import numpy as np
 import pandas as pd
@@ -21,7 +20,6 @@ warnings.filterwarnings("ignore")
 from f1se.config import PROJECT_ROOT
 from f1se.eda import fit_stint_slopes
 from f1se.engine import StrategyEngine
-from f1se.models.era import fit_era_shrunk_degradation
 
 PROC = PROJECT_ROOT / "data" / "processed"
 COMPS = ["SOFT", "MEDIUM", "HARD"]
@@ -55,9 +53,6 @@ def main() -> None:
     dry = pd.read_parquet(PROC / "dry_laps.parquet")
     results = pd.read_parquet(PROC / "results.parquet")
     base = StrategyEngine.from_processed()
-    from f1se.models.practice import with_practice
-    pfp = PROC / "practice_longruns.parquet"
-    practice = pd.read_parquet(pfp) if pfp.exists() else pd.DataFrame(columns=["year", "round"])
 
     r26 = dry[dry["year"] == 2026]
     rounds = sorted(r26["round"].unique())
@@ -81,22 +76,16 @@ def main() -> None:
         if not wseq:
             continue
 
-        # Leave-one-race-out degradation model, then recommend for this track
-        # at its actual track temperature (a no-op since the thermal prior was
-        # switched off — METHODOLOGY §17 — kept so it can be re-tested). The censoring pieces
-        # (avoidance slope/base adjustments + stint caps) are recomputed from
-        # the LOO lap set too, so the held-out race's own avoidance signal
-        # can't leak into its prediction.
-        from f1se.models.censoring import AvoidancePrior, apply_avoidance_adjustments
-        dry_loo = dry[~((dry.year == 2026) & (dry["round"] == rnd))]
-        loo = fit_era_shrunk_degradation(
-            dry_loo, target_min_year=2026, recency_halflife=4.0)
-        era_loo = dry_loo[dry_loo["year"] >= 2026]
-        loo = apply_avoidance_adjustments(loo, era_loo, prior_model=base.deg_model)
-        # That weekend's practice came before the race, so it is fair evidence (§22).
-        loo = with_practice(loo, practice[(practice.year == 2026) & (practice["round"] == rnd)], track)
-        eng = replace(base, deg_model_2026=loo,
-                      stint_caps=AvoidancePrior().track_caps(era_loo))
+        # Walk-forward: the whole engine as a strategist had it before this
+        # race. Every calibration (wear, pit loss, safety car and VSC, stint and
+        # set limits, overtaking) sees only earlier races, plus this weekend's
+        # practice. This replaced leave-one-race-out, which refitted wear alone
+        # and let the rest see this race and every later one (METHODOLOGY §26).
+        eng = StrategyEngine.from_processed(as_of=(2026, int(rnd)))
+        # The race distance is published in advance; a circuit new to the data
+        # (Madrid, Kuala Lumpur) has no earlier laps to read it from.
+        eng.total_laps_by_track[track] = base.total_laps_by_track[track]
+        loo = eng._model_for(2026)
         temp = track_temp(2026, int(rnd))
         from f1se.data.race_rules import max_stint_laps  # official caps (Qatar)
         cap = max_stint_laps(2026, str(race["event_name"].iloc[0]))
@@ -134,7 +123,7 @@ def main() -> None:
     print(f"  stop-count vs field-dominant : {field_hit}/{n} ({100*field_hit/n:.0f}%)")
     print(f"  baseline 'always one stop'   : {one_stop_hit}/{n} ({100*one_stop_hit/n:.0f}%)  <- the bar to beat")
     print(f"  exact tyre set vs winner     : {tyre_hit}/{n} ({100*tyre_hit/n:.0f}%)")
-    print(f"  degradation MAE (leave-one-out): {deg_maes/n:.4f} s/lap")
+    print(f"  degradation MAE (walk-forward): {deg_maes/n:.4f} s/lap")
 
 
 if __name__ == "__main__":

@@ -57,10 +57,17 @@ def build_features(
     df["driver_form_pts"] = g["points"].transform(lambda s: _form(s, form_window, recency_halflife))
     df["driver_podium_rate"] = g["podium"].transform(lambda s: _form(s, form_window, recency_halflife))
 
-    df = df.sort_values(["team", "race_idx"])
-    team_hl = None if recency_halflife is None else recency_halflife * 2
-    df["team_form_pts"] = df.groupby("team", observed=True)["points"].transform(
-        lambda s: _form(s, form_window * 2, team_hl))
+    # Team form is lagged by *race*, not by row. A team has two drivers per race,
+    # so shifting the row-sorted frame by one row handed the second teammate the
+    # first teammate's result from the very race being predicted: 11 of 22
+    # drivers per race carried same-race information (found by an external
+    # review, December 2026). Aggregate to one value per team per race, lag that,
+    # then merge it back to both drivers.
+    per_race = (df.groupby(["team", "race_idx"], observed=True)["points"].mean()
+                .rename("team_pts").reset_index().sort_values(["team", "race_idx"]))
+    per_race["team_form_pts"] = per_race.groupby("team", observed=True)["team_pts"].transform(
+        lambda s: _form(s, form_window, recency_halflife))
+    df = df.merge(per_race[["team", "race_idx", "team_form_pts"]], on=["team", "race_idx"], how="left")
 
     # Sensible fills for a driver/team's first appearances (no prior history).
     df["driver_form_pos"] = df["driver_form_pos"].fillna(15.0)   # assume midfield/back

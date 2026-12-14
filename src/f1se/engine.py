@@ -95,10 +95,29 @@ class StrategyEngine:
         return candidates[-1]  # let the subsequent read raise a clear error
 
     @classmethod
-    def from_processed(cls, data_dir=None) -> StrategyEngine:
-        """Build from the processed parquet datasets (degradation + calibrations)."""
+    def from_processed(cls, data_dir=None, *, as_of: tuple[int, int] | None = None) -> StrategyEngine:
+        """Build from the processed parquet datasets (degradation + calibrations).
+
+        ``as_of=(year, round)`` builds the engine a strategist would have had
+        before that race: every dataset is cut to earlier races, except that
+        weekend's own practice, which runs before it. Every calibration (wear,
+        pit loss, safety car and VSC, stint and set limits, overtaking) is then
+        fitted only on the past. Without it, a backtest refitted wear alone
+        and let the rest see the target race and every later one (found by an
+        external review, December 2026).
+        """
         data_dir = cls._resolve_data_dir(data_dir)
-        dry = pd.read_parquet(data_dir / "dry_laps.parquet")
+
+        def past(df: pd.DataFrame, *, include_target: bool = False) -> pd.DataFrame:
+            if as_of is None:
+                return df
+            y, r = as_of
+            before = (df["year"] < y) | ((df["year"] == y) & (df["round"] < r))
+            if include_target:
+                before |= (df["year"] == y) & (df["round"] == r)
+            return df[before]
+
+        dry = past(pd.read_parquet(data_dir / "dry_laps.parquet"))
         # Era-aware: 2026 is a regulation reset. Fit the historical model on the
         # old cars, and (if 2026 data exists) a shrunk model that blends 2026 with
         # the old-era prior. Components below (SC, pit loss) transfer and use all.
@@ -120,7 +139,7 @@ class StrategyEngine:
         vsc_scale_2026 = 1.0
         status_fp = data_dir / "track_status.parquet"
         if status_fp.exists():
-            status = pd.read_parquet(status_fp)
+            status = past(pd.read_parquet(status_fp))
             sc_models = calibrate_per_track(status)
             global_sc = SafetyCarModel.from_track_status(status)
             vsc_scale_2026 = vsc_era_ratio(status, 2026)
@@ -129,7 +148,7 @@ class StrategyEngine:
         global_pit = DEFAULT_PIT_LOSS_S
         racelaps_fp = data_dir / "race_laps.parquet"
         if racelaps_fp.exists():
-            pit_by_track = estimate_pit_loss(pd.read_parquet(racelaps_fp))
+            pit_by_track = estimate_pit_loss(past(pd.read_parquet(racelaps_fp)))
             global_pit = pit_by_track.pop("_global", DEFAULT_PIT_LOSS_S)
 
         # A track is "well sampled" only if all three dry compounds have a fitted
@@ -154,7 +173,7 @@ class StrategyEngine:
         overtaking = OvertakingPrior()
         results_fp = data_dir / "results.parquet"
         if results_fp.exists():
-            overtaking = OvertakingPrior.from_results(pd.read_parquet(results_fp))
+            overtaking = OvertakingPrior.from_results(past(pd.read_parquet(results_fp)))
 
         # Censoring guardrail: where the current era's field ran a compound only
         # in short stints, cap plannable stint length AND un-shrink that group's
@@ -173,8 +192,9 @@ class StrategyEngine:
         practice_fp = data_dir / "practice_longruns.parquet"
         if deg_model_2026 is not None and practice_fp.exists():
             from f1se.models.practice import apply_for_unraced
-            season = int(dry["year"].max())
-            deg_model_2026 = apply_for_unraced(deg_model_2026, pd.read_parquet(practice_fp),
+            season = as_of[0] if as_of else int(dry["year"].max())
+            deg_model_2026 = apply_for_unraced(deg_model_2026,
+                                               past(pd.read_parquet(practice_fp), include_target=True),
                                                dry[dry["year"] >= 2026], season)
 
         return cls(

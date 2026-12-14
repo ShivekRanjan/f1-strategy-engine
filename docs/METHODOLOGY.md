@@ -1523,3 +1523,43 @@ level with "always one stop" (16/23); winner's stop count 14/23; exact tyres
 becomes the same-era prior and the strategy fixes of §19–24 can be developed on
 2026 and tested on 2027, the separation this season never had.
 
+---
+
+## 26. Two leaks an external review found
+
+A December 2026 review of the repository flagged two leaks in the code. Both
+were real.
+
+**Podium team form saw the race it predicted.** Team form was lagged by *row*
+on a frame sorted by team and race. A team has two drivers per race, so the
+second teammate's "previous row" was the first teammate in the same race: a
+causality test (change one race's result, check that race's features) moved
+team form for 11 of 22 drivers. It is now lagged by race, and
+`tests/test_feature_causality.py` keeps it that way. Fixed, the model is
+*better*: 44 of 69 podium slots over 2026 against 41 before (grid baseline 41),
+ROC-AUC 0.939. A feature that leaks for half the field adds noise to training.
+The five pre-registered calls stay as scored; their features had no same-race
+result to leak, though the model was trained on the leaky version.
+
+**The season backtest refitted wear and nothing else.** Pit loss, safety-car
+and VSC hazards (including §25's VSC ratio), stint and set limits and the
+overtaking prior were fitted on the full season, the target race and every
+later one included. Leave-one-race-out was also not chronological. The engine
+now builds `as_of=(year, round)` from earlier races only, plus that weekend's
+practice, and the backtest rebuilds it before every race
+(`tests/test_engine_as_of.py`).
+
+| 2026, 23 races | leave-one-out (leaky) | **walk-forward** |
+|---|---|---|
+| Stop count vs field | 16/23 | **16/23** |
+| Stop count vs winner | 14/23 | **14/23** |
+| Exact tyre set vs winner | 8/23 | 7/23 |
+| Wear-prediction error | 0.038 | **0.043 s/lap** |
+
+The strategy calls did not depend on the leak. The wear error rises because an
+early-season race now has only the races before it. Earlier sections' numbers
+were measured leave-one-out and are left as published, with this as the
+correction. The 2023–25 development runs (`strategy_dev.py`) remain
+leave-one-out for wear with pooled calibrations; they choose between variants
+but are no longer quoted as headline results.
+
