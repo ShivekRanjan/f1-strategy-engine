@@ -185,5 +185,24 @@
       35
     ]
   },
-  "scored": false
+  "scored": true,
+  "result": {
+    "actual_podium": [
+      "ANT",
+      "RUS",
+      "PIA"
+    ],
+    "hit_at_3": 2,
+    "grid_baseline_podium": [
+      "RUS",
+      "ANT",
+      "NOR"
+    ],
+    "grid_baseline_hit_at_3": 2,
+    "called_finished": {
+      "ANT": 1,
+      "RUS": 2,
+      "NOR": 5
+    }
+  }
 }

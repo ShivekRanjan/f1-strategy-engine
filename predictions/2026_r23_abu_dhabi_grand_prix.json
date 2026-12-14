@@ -187,5 +187,24 @@
       38
     ]
   },
-  "scored": false
+  "scored": true,
+  "result": {
+    "actual_podium": [
+      "VER",
+      "PIA",
+      "ANT"
+    ],
+    "hit_at_3": 1,
+    "grid_baseline_podium": [
+      "HAD",
+      "ANT",
+      "RUS"
+    ],
+    "grid_baseline_hit_at_3": 1,
+    "called_finished": {
+      "ANT": 3,
+      "RUS": 4,
+      "HAD": 8
+    }
+  }
 }
