@@ -1617,3 +1617,50 @@ simulator.
 `analysis/strategy_baselines.py`, `analysis/podium_calibration.py`,
 `analysis/phase_2026_lstm_perrace.py`.*
 
+---
+
+## 28. A multi-car simulator, and what traffic does to the stop count
+
+The single-car engine prices a stop as pit-lane time only. `sim/multicar.py`
+races the whole field lap by lap: a car closing within a minimum gap is held
+unless it passes (likelier with more pace advantage, less likely at hard-to-pass
+tracks), dirty air costs time, a stop rejoins into traffic, safety cars bunch
+the field.
+
+**Validated on replays first** (`analysis/multicar_replay.py`): real races with
+the actual grid, strategies, retirements and neutralisations, and each car's
+pace from its own free-air laps. Traffic settings fitted on 2023–25, judged on
+2026, by mean error in finishing position:
+
+| | 2023–25 (fitted) | **2026 (test)** |
+|---|---|---|
+| grid order | 2.38 | 2.22 |
+| free air (the single-car assumption) | 1.93 | 1.43 |
+| **with traffic** | **1.70** | **1.34** (better in 14 of 23) |
+
+Two fitted settings sit at the edge of the searched grid; a wider search may do
+better.
+
+**Then the counterfactual** (`analysis/multicar_regret.py`): for every 2026
+race, the walk-forward engine's best one-stop and two-stop plans, and every
+classified driver replayed on each, with everyone else as they raced. The stop
+count that finishes higher on average:
+
+| 2026, 23 races | matches field |
+|---|---|
+| free-air engine | 16/23 |
+| always one stop | 16/23 |
+| **with traffic** | **18/23** |
+
+It fixes five of the six over-stops (Montreal, Monza, Singapore, Mexico City,
+São Paulo) and Zandvoort's under-stop; Austin stays wrong. It adds four misses
+(Suzuka, Silverstone, Baku, Kuala Lumpur), each a near-tie of 0.04–0.21
+places. The strategies actually raced cost 0.66 places on average against the
+best of the three plans.
+
+**This is hindsight, not a forecast.** It uses each car's true race pace, the
+safety cars that happened, and every rival's real strategy. It shows that
+traffic is the ingredient the single-car engine lacked; it does not yet show a
+better pre-race call. That needs pre-race pace, sampled neutralisations and a
+model of rival strategies, scored walk-forward.
+

@@ -56,8 +56,14 @@ def race_inputs(year, rnd, rl, dry, res, pit_loss, difficulty):
     sl = fit_stint_slopes(d.dropna(subset=["tyre_life", "lap_time_fuel_corr_s"]).assign(race=track))
     slope = sl.groupby("compound").slope_s_per_lap.median().clip(lower=0).to_dict() if len(sl) else {}
 
+    # fresh-tyre gaps between compounds, measured car against car on the same
+    # lap of this race (models/compound_pace.py); medium is the reference
+    from f1se.models.compound_pace import race_offsets
+    offset = race_offsets(d)
+
     def base(comp, age, lap):
-        return slope.get(comp, 0.05) * age + FUEL_S_PER_KG * START_FUEL * max(total - lap, 0) / total
+        return (offset.get(comp, 0.0) + slope.get(comp, 0.05) * age
+                + FUEL_S_PER_KG * START_FUEL * max(total - lap, 0) / total)
 
     # gaps to the car ahead from cumulative lap times
     laps["lt"] = laps.lap_time_s.fillna(laps.groupby("driver").lap_time_s.transform("median"))
@@ -148,6 +154,10 @@ def main() -> None:
         if best is None or e < best[1]:
             best = (p, e)
     fitted = best[0]
+    import dataclasses
+    import json
+    (PROJECT_ROOT / "analysis" / "figures" / "multicar_params.json").write_text(
+        json.dumps(dataclasses.asdict(fitted), indent=2) + "\n")
     print(f"fitted on 2023-25: pass_threshold {fitted.pass_threshold}, dirty_air {fitted.dirty_air_s}, "
           f"min_gap {fitted.min_gap}\n")
 
