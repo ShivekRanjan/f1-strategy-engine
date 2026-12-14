@@ -1664,3 +1664,36 @@ traffic is the ingredient the single-car engine lacked; it does not yet show a
 better pre-race call. That needs pre-race pace, sampled neutralisations and a
 model of rival strategies, scored walk-forward.
 
+---
+
+## 29. A pre-race forecaster with traffic: the first to beat the baselines
+
+§28's traffic counterfactual ran on hindsight. `sim/multicar_forecast.py` makes
+the same call from pre-race inputs only:
+
+* **pace** from the qualifying grid plus the driver's and team's recent race
+  pace (exponentially weighted, half-life 3 races), fitted on earlier races.
+  Walk-forward pace error: 0.43 s/lap on 2026 against 0.87 for "all cars equal"
+  and 0.59 for grid alone;
+* **neutralisations** sampled from the walk-forward engine's per-track model;
+* **rivals** one- or two-stopping in the share the field used at this circuit
+  last time, on the engine's best plan for that count, pit laps jittered ±2;
+* the call: the stop count that gains places on average across the field.
+
+Designed and run on 2024–25 first, then scored on 2026 once
+(`analysis/multicar_forecast_backtest.py`):
+
+| matches field | 2024–25 (41 dry races) | **2026 (23)** |
+|---|---|---|
+| **multi-car forecaster** | **26** | **18** |
+| free-air engine | 22 | 16 |
+| always one stop | 24 | 16 |
+| the field here last time | 24 | 16 |
+
+On 2026 it fixes Montreal, Monza and Austin and gets five of the seven real
+two-stop races; it still over-stops Singapore, Mexico City and São Paulo (the
+last by 0.06 places), misses Zandvoort, and misses Abu Dhabi, a near-even
+split. Where it disagrees with "always one stop" it is right five times and
+wrong three; against the free-air engine, three and one. Two races in 23 is
+not significant alone; it held in development and in the untouched season.
+

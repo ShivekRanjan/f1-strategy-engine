@@ -1,0 +1,1800 @@
+year,round,race,driver,team,grid,rel_pace
+2023,1,Bahrain Grand Prix,VER,Red Bull Racing,1,-1.2003674039749086
+2023,1,Bahrain Grand Prix,PER,Red Bull Racing,2,-0.7445032896800541
+2023,1,Bahrain Grand Prix,ALO,Aston Martin,5,-0.28652708755402045
+2023,1,Bahrain Grand Prix,SAI,Ferrari,4,-0.13993569364272673
+2023,1,Bahrain Grand Prix,HAM,Mercedes,7,-0.06307594225971513
+2023,1,Bahrain Grand Prix,STR,Aston Martin,8,-0.2570233106807507
+2023,1,Bahrain Grand Prix,RUS,Mercedes,6,-0.09944562227008191
+2023,1,Bahrain Grand Prix,BOT,Alfa Romeo,12,0.10051458930627177
+2023,1,Bahrain Grand Prix,GAS,Alpine,20,-0.4379994841754211
+2023,1,Bahrain Grand Prix,ALB,Williams,15,0.5571721950225736
+2023,1,Bahrain Grand Prix,TSU,AlphaTauri,14,0.020763924345871487
+2023,1,Bahrain Grand Prix,SAR,Williams,16,0.3665236555882956
+2023,1,Bahrain Grand Prix,MAG,Haas F1 Team,17,0.6547084955934821
+2023,1,Bahrain Grand Prix,DEV,AlphaTauri,19,0.6798099818781083
+2023,1,Bahrain Grand Prix,HUL,Haas F1 Team,10,0.1595506008566332
+2023,1,Bahrain Grand Prix,ZHO,Alfa Romeo,13,0.2577179841681385
+2023,1,Bahrain Grand Prix,NOR,McLaren,11,-0.020763924345871487
+2023,1,Bahrain Grand Prix,OCO,Alpine,9,0.41102428506717104
+2023,1,Bahrain Grand Prix,LEC,Ferrari,3,-0.31880749495620364
+2023,1,Bahrain Grand Prix,PIA,McLaren,18,2.0018229469022657
+2023,2,Saudi Arabian Grand Prix,PER,Red Bull Racing,1,-1.6654755189366597
+2023,2,Saudi Arabian Grand Prix,VER,Red Bull Racing,15,-1.5706126623376804
+2023,2,Saudi Arabian Grand Prix,ALO,Aston Martin,2,-0.7922803252192097
+2023,2,Saudi Arabian Grand Prix,RUS,Mercedes,3,-0.6782803252192053
+2023,2,Saudi Arabian Grand Prix,HAM,Mercedes,7,-0.9442501942613291
+2023,2,Saudi Arabian Grand Prix,SAI,Ferrari,4,-0.383780325219206
+2023,2,Saudi Arabian Grand Prix,LEC,Ferrari,12,-0.3432803252192116
+2023,2,Saudi Arabian Grand Prix,OCO,Alpine,6,0.10671967478080546
+2023,2,Saudi Arabian Grand Prix,GAS,Alpine,9,0.20771967478080455
+2023,2,Saudi Arabian Grand Prix,MAG,Haas F1 Team,13,0.4597196747807999
+2023,2,Saudi Arabian Grand Prix,TSU,AlphaTauri,16,0.4392196747808015
+2023,2,Saudi Arabian Grand Prix,HUL,Haas F1 Team,10,0.5057196747807922
+2023,2,Saudi Arabian Grand Prix,ZHO,Alfa Romeo,11,0.08428032521919704
+2023,2,Saudi Arabian Grand Prix,DEV,AlphaTauri,18,0.3459939615828205
+2023,2,Saudi Arabian Grand Prix,PIA,McLaren,8,-0.08428032521919704
+2023,2,Saudi Arabian Grand Prix,SAR,Williams,20,0.629238117426965
+2023,2,Saudi Arabian Grand Prix,NOR,McLaren,19,-0.2632803252191991
+2023,2,Saudi Arabian Grand Prix,BOT,Alfa Romeo,14,0.9762482151951417
+2023,2,Saudi Arabian Grand Prix,ALB,Williams,17,0.5842196747807975
+2023,2,Saudi Arabian Grand Prix,STR,Aston Martin,5,-0.8011586358197746
+2023,3,Australian Grand Prix,VER,Red Bull Racing,1,-0.46580781129270576
+2023,3,Australian Grand Prix,HAM,Mercedes,3,-0.283695550005703
+2023,3,Australian Grand Prix,ALO,Aston Martin,4,-0.20903569516515574
+2023,3,Australian Grand Prix,STR,Aston Martin,6,-0.14355949194191453
+2023,3,Australian Grand Prix,PER,Red Bull Racing,20,-0.2991125372081882
+2023,3,Australian Grand Prix,NOR,McLaren,13,0.0
+2023,3,Australian Grand Prix,HUL,Haas F1 Team,10,0.1471003628986267
+2023,3,Australian Grand Prix,PIA,McLaren,16,0.4141122612870163
+2023,3,Australian Grand Prix,ZHO,Alfa Romeo,17,0.715572820180455
+2023,3,Australian Grand Prix,TSU,AlphaTauri,12,1.1423163483826784
+2023,3,Australian Grand Prix,BOT,Alfa Romeo,19,1.0842802685745312
+2023,3,Australian Grand Prix,SAI,Ferrari,5,-0.21570436301685447
+2023,3,Australian Grand Prix,GAS,Alpine,9,-0.1426037241970448
+2023,3,Australian Grand Prix,OCO,Alpine,11,-0.05137104917602642
+2023,3,Australian Grand Prix,DEV,AlphaTauri,15,1.1216725556530491
+2023,3,Australian Grand Prix,SAR,Williams,18,0.996912247222923
+2023,3,Australian Grand Prix,MAG,Haas F1 Team,14,0.6534435934352985
+2023,3,Australian Grand Prix,RUS,Mercedes,2,-0.06426968884485973
+2023,3,Australian Grand Prix,ALB,Williams,8,0.4286082538651499
+2023,4,Azerbaijan Grand Prix,PER,Red Bull Racing,3,-1.8925899282137806
+2023,4,Azerbaijan Grand Prix,VER,Red Bull Racing,2,-1.7653434900470302
+2023,4,Azerbaijan Grand Prix,LEC,Ferrari,1,-1.270336060680961
+2023,4,Azerbaijan Grand Prix,ALO,Aston Martin,6,-1.4182407017203502
+2023,4,Azerbaijan Grand Prix,SAI,Ferrari,4,-0.7054790991219022
+2023,4,Azerbaijan Grand Prix,HAM,Mercedes,5,-0.8729778531795205
+2023,4,Azerbaijan Grand Prix,STR,Aston Martin,9,-0.7009221329339965
+2023,4,Azerbaijan Grand Prix,RUS,Mercedes,11,-0.7339314196415785
+2023,4,Azerbaijan Grand Prix,NOR,McLaren,7,0.07775990967878954
+2023,4,Azerbaijan Grand Prix,TSU,AlphaTauri,8,0.10739551875364839
+2023,4,Azerbaijan Grand Prix,PIA,McLaren,10,0.19357786706601132
+2023,4,Azerbaijan Grand Prix,ALB,Williams,12,0.17660201250572527
+2023,4,Azerbaijan Grand Prix,MAG,Haas F1 Team,16,0.20035496293985489
+2023,4,Azerbaijan Grand Prix,GAS,Alpine,17,-0.47297630153755676
+2023,4,Azerbaijan Grand Prix,OCO,Alpine,19,-0.07775990967877533
+2023,4,Azerbaijan Grand Prix,SAR,Williams,14,0.4036571213520972
+2023,4,Azerbaijan Grand Prix,HUL,Haas F1 Team,20,0.3752162505810901
+2023,4,Azerbaijan Grand Prix,BOT,Alfa Romeo,13,0.843821292126151
+2023,4,Azerbaijan Grand Prix,ZHO,Alfa Romeo,15,0.5694100717862227
+2023,4,Azerbaijan Grand Prix,DEV,AlphaTauri,18,0.49953453681196436
+2023,5,Miami Grand Prix,VER,Red Bull Racing,9,-1.2091361176133546
+2023,5,Miami Grand Prix,PER,Red Bull Racing,1,-0.7675433138784342
+2023,5,Miami Grand Prix,ALO,Aston Martin,2,-0.29183192860654117
+2023,5,Miami Grand Prix,RUS,Mercedes,6,-0.459975108020771
+2023,5,Miami Grand Prix,SAI,Ferrari,3,-0.3307920254442678
+2023,5,Miami Grand Prix,HAM,Mercedes,13,-0.10000058117134358
+2023,5,Miami Grand Prix,LEC,Ferrari,7,-0.10942121399514804
+2023,5,Miami Grand Prix,GAS,Alpine,5,-0.01984565047618503
+2023,5,Miami Grand Prix,OCO,Alpine,8,-0.015798255155758056
+2023,5,Miami Grand Prix,MAG,Haas F1 Team,4,0.029907185476702125
+2023,5,Miami Grand Prix,TSU,AlphaTauri,17,0.2683167090898593
+2023,5,Miami Grand Prix,STR,Aston Martin,18,0.015798255155743846
+2023,5,Miami Grand Prix,BOT,Alfa Romeo,10,0.07762717477822889
+2023,5,Miami Grand Prix,ALB,Williams,11,0.0355345055401699
+2023,5,Miami Grand Prix,HUL,Haas F1 Team,12,-0.0384603926981697
+2023,5,Miami Grand Prix,ZHO,Alfa Romeo,14,0.7187634088432304
+2023,5,Miami Grand Prix,NOR,McLaren,16,0.08497000450064718
+2023,5,Miami Grand Prix,DEV,AlphaTauri,15,0.3234965892838204
+2023,5,Miami Grand Prix,PIA,McLaren,19,0.601319601921972
+2023,5,Miami Grand Prix,SAR,Williams,20,0.2614776311556568
+2023,6,Monaco Grand Prix,VER,Red Bull Racing,1,-1.1924582032749242
+2023,6,Monaco Grand Prix,ALO,Aston Martin,2,-0.8730246535147188
+2023,6,Monaco Grand Prix,OCO,Alpine,3,0.1782560621461471
+2023,6,Monaco Grand Prix,HAM,Mercedes,5,-0.06812433000763463
+2023,6,Monaco Grand Prix,RUS,Mercedes,8,-0.5011615880898432
+2023,6,Monaco Grand Prix,LEC,Ferrari,6,-0.5946785634730247
+2023,6,Monaco Grand Prix,GAS,Alpine,7,-0.7237527094019356
+2023,6,Monaco Grand Prix,SAI,Ferrari,4,-0.14712931685708952
+2023,6,Monaco Grand Prix,NOR,McLaren,10,0.15608150497590145
+2023,6,Monaco Grand Prix,PIA,McLaren,11,0.378483739122899
+2023,6,Monaco Grand Prix,BOT,Alfa Romeo,15,0.21632976666555237
+2023,6,Monaco Grand Prix,DEV,AlphaTauri,12,0.624303547220137
+2023,6,Monaco Grand Prix,ZHO,Alfa Romeo,19,-0.5660915115235383
+2023,6,Monaco Grand Prix,ALB,Williams,13,-0.2369518636048582
+2023,6,Monaco Grand Prix,TSU,AlphaTauri,9,-0.03610082901751355
+2023,6,Monaco Grand Prix,PER,Red Bull Racing,20,0.036100829017499336
+2023,6,Monaco Grand Prix,HUL,Haas F1 Team,18,0.6665918983172077
+2023,6,Monaco Grand Prix,SAR,Williams,16,2.04452639936531
+2023,6,Monaco Grand Prix,MAG,Haas F1 Team,17,0.5950564027292842
+2023,6,Monaco Grand Prix,STR,Aston Martin,14,0.7956033832088281
+2023,7,Barcelona Grand Prix,VER,Red Bull Racing,1,-0.8700673305986584
+2023,7,Barcelona Grand Prix,HAM,Mercedes,4,-0.6829053322933589
+2023,7,Barcelona Grand Prix,RUS,Mercedes,12,-0.35493322004708716
+2023,7,Barcelona Grand Prix,PER,Red Bull Racing,11,-0.5991955578572714
+2023,7,Barcelona Grand Prix,SAI,Ferrari,2,-0.324812998879338
+2023,7,Barcelona Grand Prix,STR,Aston Martin,5,0.03844894131590593
+2023,7,Barcelona Grand Prix,ALO,Aston Martin,8,0.2076993484195384
+2023,7,Barcelona Grand Prix,OCO,Alpine,6,-0.03844894131590593
+2023,7,Barcelona Grand Prix,ZHO,Alfa Romeo,13,-0.20236226088553622
+2023,7,Barcelona Grand Prix,GAS,Alpine,10,-0.27453174405948744
+2023,7,Barcelona Grand Prix,LEC,Ferrari,19,0.1836551589306623
+2023,7,Barcelona Grand Prix,TSU,AlphaTauri,15,-0.13972038685150778
+2023,7,Barcelona Grand Prix,PIA,McLaren,9,0.13894955492469308
+2023,7,Barcelona Grand Prix,DEV,AlphaTauri,14,-0.17323681377260414
+2023,7,Barcelona Grand Prix,HUL,Haas F1 Team,7,0.1043698556765662
+2023,7,Barcelona Grand Prix,ALB,Williams,18,0.41405105868409464
+2023,7,Barcelona Grand Prix,NOR,McLaren,3,0.09225406620288368
+2023,7,Barcelona Grand Prix,MAG,Haas F1 Team,17,0.16077587071416133
+2023,7,Barcelona Grand Prix,BOT,Alfa Romeo,16,0.4209598064186366
+2023,7,Barcelona Grand Prix,SAR,Williams,20,0.510052997527481
+2023,8,Canadian Grand Prix,VER,Red Bull Racing,1,-0.5127452701713082
+2023,8,Canadian Grand Prix,ALO,Aston Martin,2,-0.5477674586085186
+2023,8,Canadian Grand Prix,HAM,Mercedes,3,-0.3042849172170037
+2023,8,Canadian Grand Prix,LEC,Ferrari,10,-0.41388538282933496
+2023,8,Canadian Grand Prix,SAI,Ferrari,11,-0.4457097946259978
+2023,8,Canadian Grand Prix,PER,Red Bull Racing,12,-0.056626024103223926
+2023,8,Canadian Grand Prix,ALB,Williams,9,-0.33385315751354483
+2023,8,Canadian Grand Prix,OCO,Alpine,6,0.17292179339345637
+2023,8,Canadian Grand Prix,STR,Aston Martin,16,-0.12852832624658106
+2023,8,Canadian Grand Prix,BOT,Alfa Romeo,14,-0.034783323079565776
+2023,8,Canadian Grand Prix,PIA,McLaren,8,0.3110690373652574
+2023,8,Canadian Grand Prix,GAS,Alpine,15,0.034783323079551565
+2023,8,Canadian Grand Prix,NOR,McLaren,7,0.2584716737534194
+2023,8,Canadian Grand Prix,TSU,AlphaTauri,19,-0.34379658192378315
+2023,8,Canadian Grand Prix,HUL,Haas F1 Team,5,0.6949833384602186
+2023,8,Canadian Grand Prix,ZHO,Alfa Romeo,20,0.4594558092823604
+2023,8,Canadian Grand Prix,MAG,Haas F1 Team,13,1.0357429242913128
+2023,8,Canadian Grand Prix,DEV,AlphaTauri,17,0.7724505211253643
+2023,8,Canadian Grand Prix,RUS,Mercedes,4,0.09249920293126479
+2023,8,Canadian Grand Prix,SAR,Williams,18,0.8806439494659912
+2023,9,Austrian Grand Prix,VER,Red Bull Racing,1,-1.1478372540842514
+2023,9,Austrian Grand Prix,LEC,Ferrari,2,-0.5181000926541515
+2023,9,Austrian Grand Prix,PER,Red Bull Racing,15,-0.6888531810908916
+2023,9,Austrian Grand Prix,NOR,McLaren,4,-0.5836602551676862
+2023,9,Austrian Grand Prix,ALO,Aston Martin,7,-0.17334191348527384
+2023,9,Austrian Grand Prix,SAI,Ferrari,3,-0.45204191348526024
+2023,9,Austrian Grand Prix,RUS,Mercedes,11,0.07504212407341981
+2023,9,Austrian Grand Prix,HAM,Mercedes,5,0.060520997312863756
+2023,9,Austrian Grand Prix,STR,Aston Martin,6,-0.16557549566630314
+2023,9,Austrian Grand Prix,GAS,Alpine,9,-0.028921256208263912
+2023,9,Austrian Grand Prix,ALB,Williams,10,-0.12256465928470561
+2023,9,Austrian Grand Prix,ZHO,Alfa Romeo,17,0.041734663575539344
+2023,9,Austrian Grand Prix,SAR,Williams,18,0.21421536780088957
+2023,9,Austrian Grand Prix,OCO,Alpine,12,0.028921256208263912
+2023,9,Austrian Grand Prix,BOT,Alfa Romeo,14,0.45201164082364187
+2023,9,Austrian Grand Prix,PIA,McLaren,13,0.41760269174454834
+2023,9,Austrian Grand Prix,DEV,AlphaTauri,20,0.5938599644490097
+2023,9,Austrian Grand Prix,MAG,Haas F1 Team,19,0.43051491276297327
+2023,9,Austrian Grand Prix,TSU,AlphaTauri,16,0.2260092572916932
+2023,9,Austrian Grand Prix,HUL,Haas F1 Team,8,-0.24376163179510968
+2023,10,British Grand Prix,VER,Red Bull Racing,1,-0.6813685069139126
+2023,10,British Grand Prix,NOR,McLaren,2,-0.5217380721312566
+2023,10,British Grand Prix,HAM,Mercedes,7,-0.23367285473999289
+2023,10,British Grand Prix,PIA,McLaren,3,-0.7564750095323802
+2023,10,British Grand Prix,RUS,Mercedes,6,-0.36184086237254576
+2023,10,British Grand Prix,PER,Red Bull Racing,15,-0.22115892398525716
+2023,10,British Grand Prix,ALO,Aston Martin,9,0.09039808645545122
+2023,10,British Grand Prix,ALB,Williams,8,0.146522797433974
+2023,10,British Grand Prix,LEC,Ferrari,4,-0.2580504447540193
+2023,10,British Grand Prix,SAI,Ferrari,5,-0.1630424199573497
+2023,10,British Grand Prix,SAR,Williams,14,0.4450880148252452
+2023,10,British Grand Prix,BOT,Alfa Romeo,20,-0.5219959885533143
+2023,10,British Grand Prix,HUL,Haas F1 Team,11,0.5604492188386132
+2023,10,British Grand Prix,STR,Aston Martin,12,0.3407134328854511
+2023,10,British Grand Prix,ZHO,Alfa Romeo,17,0.5857401887383133
+2023,10,British Grand Prix,TSU,AlphaTauri,16,-0.09039808645546543
+2023,10,British Grand Prix,DEV,AlphaTauri,18,0.36478493788214905
+2023,10,British Grand Prix,GAS,Alpine,10,0.21960975395566606
+2023,10,British Grand Prix,MAG,Haas F1 Team,19,0.9004141017818199
+2023,10,British Grand Prix,OCO,Alpine,13,0.2867328362448518
+2023,11,Hungarian Grand Prix,VER,Red Bull Racing,2,-0.6023828135465266
+2023,11,Hungarian Grand Prix,NOR,McLaren,3,-0.0899512322099838
+2023,11,Hungarian Grand Prix,PER,Red Bull Racing,9,-0.42498313203557814
+2023,11,Hungarian Grand Prix,HAM,Mercedes,1,-0.41577977209996675
+2023,11,Hungarian Grand Prix,PIA,McLaren,4,0.18236119569552045
+2023,11,Hungarian Grand Prix,RUS,Mercedes,18,0.01115793939300147
+2023,11,Hungarian Grand Prix,LEC,Ferrari,6,-0.044018528477380414
+2023,11,Hungarian Grand Prix,SAI,Ferrari,11,-0.0862206656282325
+2023,11,Hungarian Grand Prix,ALO,Aston Martin,8,-0.011157939393015681
+2023,11,Hungarian Grand Prix,STR,Aston Martin,14,-0.22935990300760523
+2023,11,Hungarian Grand Prix,ALB,Williams,16,0.2129448522960189
+2023,11,Hungarian Grand Prix,BOT,Alfa Romeo,7,-0.16646976068736308
+2023,11,Hungarian Grand Prix,RIC,AlphaTauri,13,0.7269398721660849
+2023,11,Hungarian Grand Prix,HUL,Haas F1 Team,10,0.6084657031956766
+2023,11,Hungarian Grand Prix,TSU,AlphaTauri,17,0.7299136627146652
+2023,11,Hungarian Grand Prix,ZHO,Alfa Romeo,5,0.4882463349086663
+2023,11,Hungarian Grand Prix,MAG,Haas F1 Team,19,1.1578351681525163
+2023,11,Hungarian Grand Prix,SAR,Williams,20,0.5318455068342018
+2023,12,Belgian Grand Prix,VER,Red Bull Racing,6,-1.1298358734783136
+2023,12,Belgian Grand Prix,PER,Red Bull Racing,2,-0.5680440858541687
+2023,12,Belgian Grand Prix,LEC,Ferrari,1,-0.203749321247642
+2023,12,Belgian Grand Prix,HAM,Mercedes,3,-0.14139080216801858
+2023,12,Belgian Grand Prix,ALO,Aston Martin,9,0.0
+2023,12,Belgian Grand Prix,RUS,Mercedes,8,-0.3865582569771675
+2023,12,Belgian Grand Prix,NOR,McLaren,7,-0.4560030239748585
+2023,12,Belgian Grand Prix,OCO,Alpine,14,0.25440086471189716
+2023,12,Belgian Grand Prix,STR,Aston Martin,10,-0.09240527760360351
+2023,12,Belgian Grand Prix,TSU,AlphaTauri,11,0.4618045228378378
+2023,12,Belgian Grand Prix,GAS,Alpine,12,-0.08140527760359362
+2023,12,Belgian Grand Prix,BOT,Alfa Romeo,13,-0.3344615009738874
+2023,12,Belgian Grand Prix,ZHO,Alfa Romeo,17,0.18822803315104863
+2023,12,Belgian Grand Prix,ALB,Williams,15,0.7252522982300178
+2023,12,Belgian Grand Prix,MAG,Haas F1 Team,16,0.8790115612773377
+2023,12,Belgian Grand Prix,RIC,AlphaTauri,19,0.17125229823001575
+2023,12,Belgian Grand Prix,SAR,Williams,18,0.6866630733295267
+2023,12,Belgian Grand Prix,HUL,Haas F1 Team,20,1.3242335306469784
+2023,12,Belgian Grand Prix,SAI,Ferrari,4,2.624484623528545
+2023,13,Dutch Grand Prix,VER,Red Bull Racing,1,-0.8305939190114344
+2023,13,Dutch Grand Prix,ALO,Aston Martin,5,-0.58753714245465
+2023,13,Dutch Grand Prix,GAS,Alpine,12,-0.4423887908063051
+2023,13,Dutch Grand Prix,PER,Red Bull Racing,7,-0.5091305490480664
+2023,13,Dutch Grand Prix,SAI,Ferrari,6,0.006147839230322916
+2023,13,Dutch Grand Prix,HAM,Mercedes,13,-0.164123223040761
+2023,13,Dutch Grand Prix,NOR,McLaren,2,-0.06143824135577347
+2023,13,Dutch Grand Prix,ALB,Williams,4,-0.4440859571587765
+2023,13,Dutch Grand Prix,PIA,McLaren,8,-0.07726058567810412
+2023,13,Dutch Grand Prix,OCO,Alpine,16,0.044230256812738844
+2023,13,Dutch Grand Prix,STR,Aston Martin,11,0.32534014692261337
+2023,13,Dutch Grand Prix,HUL,Haas F1 Team,14,-0.006147839230322916
+2023,13,Dutch Grand Prix,LAW,AlphaTauri,19,0.27436761945008925
+2023,13,Dutch Grand Prix,BOT,Alfa Romeo,18,0.3031872165196887
+2023,13,Dutch Grand Prix,TSU,AlphaTauri,17,0.28851780260029614
+2023,13,Dutch Grand Prix,MAG,Haas F1 Team,25,0.28149316749846776
+2023,13,Dutch Grand Prix,RUS,Mercedes,3,-2.6138487817523384
+2023,13,Dutch Grand Prix,ZHO,Alfa Romeo,15,0.6049077749243565
+2023,13,Dutch Grand Prix,LEC,Ferrari,9,1.2132284253108878
+2023,13,Dutch Grand Prix,SAR,Williams,10,10.016178059010542
+2023,14,Italian Grand Prix,VER,Red Bull Racing,2,-0.7225061165798934
+2023,14,Italian Grand Prix,PER,Red Bull Racing,5,-0.5867738799077671
+2023,14,Italian Grand Prix,SAI,Ferrari,1,-0.5215746148430469
+2023,14,Italian Grand Prix,LEC,Ferrari,3,-0.44020060169459896
+2023,14,Italian Grand Prix,RUS,Mercedes,4,-0.5146659075826818
+2023,14,Italian Grand Prix,HAM,Mercedes,8,0.0
+2023,14,Italian Grand Prix,ALB,Williams,6,-0.3031268210842484
+2023,14,Italian Grand Prix,NOR,McLaren,9,-0.05524975049027603
+2023,14,Italian Grand Prix,ALO,Aston Martin,10,-0.13675385162416376
+2023,14,Italian Grand Prix,BOT,Alfa Romeo,14,0.07725201138839566
+2023,14,Italian Grand Prix,LAW,AlphaTauri,12,0.25174496716253714
+2023,14,Italian Grand Prix,PIA,McLaren,7,-0.4251693498451914
+2023,14,Italian Grand Prix,SAR,Williams,15,0.19500355815384296
+2023,14,Italian Grand Prix,ZHO,Alfa Romeo,16,0.9234142414860571
+2023,14,Italian Grand Prix,GAS,Alpine,17,0.7907656346749121
+2023,14,Italian Grand Prix,STR,Aston Martin,20,0.24413591331270368
+2023,14,Italian Grand Prix,HUL,Haas F1 Team,13,0.7200742239018325
+2023,14,Italian Grand Prix,MAG,Haas F1 Team,19,0.8172656346749108
+2023,14,Italian Grand Prix,OCO,Alpine,18,0.8039157884781645
+2023,15,Singapore Grand Prix,SAI,Ferrari,1,-0.588796625270632
+2023,15,Singapore Grand Prix,NOR,McLaren,4,-1.388569733081809
+2023,15,Singapore Grand Prix,HAM,Mercedes,5,-1.7914043904812473
+2023,15,Singapore Grand Prix,LEC,Ferrari,3,-0.5216995515633585
+2023,15,Singapore Grand Prix,VER,Red Bull Racing,11,-0.8230051302862194
+2023,15,Singapore Grand Prix,GAS,Alpine,12,-0.4709089107494009
+2023,15,Singapore Grand Prix,PIA,McLaren,17,-0.14863406201476437
+2023,15,Singapore Grand Prix,PER,Red Bull Racing,13,-0.02049425889823908
+2023,15,Singapore Grand Prix,LAW,AlphaTauri,10,0.6649133142232273
+2023,15,Singapore Grand Prix,MAG,Haas F1 Team,6,0.34267970756830834
+2023,15,Singapore Grand Prix,ALB,Williams,14,0.07725638262382972
+2023,15,Singapore Grand Prix,ZHO,Alfa Romeo,19,1.4301919202164726
+2023,15,Singapore Grand Prix,HUL,Haas F1 Team,9,0.7111390457964148
+2023,15,Singapore Grand Prix,SAR,Williams,18,0.31636588668303034
+2023,15,Singapore Grand Prix,ALO,Aston Martin,7,0.020679707568305616
+2023,15,Singapore Grand Prix,RUS,Mercedes,2,-0.9025708936974297
+2023,15,Singapore Grand Prix,BOT,Alfa Romeo,16,0.02049425889822487
+2023,15,Singapore Grand Prix,OCO,Alpine,8,0.2361640420318878
+2023,16,Japanese Grand Prix,VER,Red Bull Racing,1,-1.5728305603776107
+2023,16,Japanese Grand Prix,NOR,McLaren,3,-1.2284543327047146
+2023,16,Japanese Grand Prix,PIA,McLaren,2,-0.800819430188838
+2023,16,Japanese Grand Prix,LEC,Ferrari,4,-0.614735228492691
+2023,16,Japanese Grand Prix,HAM,Mercedes,7,-0.5975224540879935
+2023,16,Japanese Grand Prix,SAI,Ferrari,6,-0.6584728183399449
+2023,16,Japanese Grand Prix,RUS,Mercedes,8,-0.341957594844871
+2023,16,Japanese Grand Prix,ALO,Aston Martin,10,-0.40971961446577154
+2023,16,Japanese Grand Prix,OCO,Alpine,14,-0.10893620817691385
+2023,16,Japanese Grand Prix,GAS,Alpine,12,-0.050797735220143636
+2023,16,Japanese Grand Prix,LAW,AlphaTauri,11,0.05079773522015785
+2023,16,Japanese Grand Prix,TSU,AlphaTauri,9,0.22135508239047397
+2023,16,Japanese Grand Prix,ZHO,Alfa Romeo,19,0.4438943014539234
+2023,16,Japanese Grand Prix,HUL,Haas F1 Team,18,0.0698594276732365
+2023,16,Japanese Grand Prix,MAG,Haas F1 Team,15,0.4521460484271955
+2023,16,Japanese Grand Prix,ALB,Williams,13,0.8939401602854957
+2023,16,Japanese Grand Prix,SAR,Williams,20,0.8215414336816167
+2023,16,Japanese Grand Prix,STR,Aston Martin,17,0.22111403026742948
+2023,16,Japanese Grand Prix,PER,Red Bull Racing,5,0.849160749056864
+2023,16,Japanese Grand Prix,BOT,Alfa Romeo,16,23.0355154039098
+2023,17,Qatar Grand Prix,VER,Red Bull Racing,1,-0.6430446360169242
+2023,17,Qatar Grand Prix,PIA,McLaren,6,-1.226258293476647
+2023,17,Qatar Grand Prix,NOR,McLaren,10,-1.4457799915898448
+2023,17,Qatar Grand Prix,RUS,Mercedes,2,-0.9517505426437509
+2023,17,Qatar Grand Prix,LEC,Ferrari,5,-0.27529598271389943
+2023,17,Qatar Grand Prix,ALO,Aston Martin,4,-0.08169220608834848
+2023,17,Qatar Grand Prix,OCO,Alpine,8,0.2944290481936065
+2023,17,Qatar Grand Prix,BOT,Alfa Romeo,9,0.12322089911327794
+2023,17,Qatar Grand Prix,ZHO,Alfa Romeo,19,-0.22681385758978934
+2023,17,Qatar Grand Prix,PER,Red Bull Racing,20,-0.32476713160971826
+2023,17,Qatar Grand Prix,STR,Aston Martin,16,0.15748167977254468
+2023,17,Qatar Grand Prix,GAS,Alpine,7,-0.3258484156831116
+2023,17,Qatar Grand Prix,ALB,Williams,13,0.08169220608834848
+2023,17,Qatar Grand Prix,MAG,Haas F1 Team,18,0.7484975128173659
+2023,17,Qatar Grand Prix,TSU,AlphaTauri,11,0.6850196081500428
+2023,17,Qatar Grand Prix,HUL,Haas F1 Team,14,0.44804592393950315
+2023,17,Qatar Grand Prix,LAW,AlphaTauri,17,0.91522129633276
+2023,17,Qatar Grand Prix,SAR,Williams,15,0.913218521877809
+2023,18,United States Grand Prix,VER,Red Bull Racing,6,-1.0413024917761362
+2023,18,United States Grand Prix,NOR,McLaren,2,-0.6929665920702348
+2023,18,United States Grand Prix,SAI,Ferrari,4,-0.5474225592397204
+2023,18,United States Grand Prix,PER,Red Bull Racing,9,-0.6376107559671595
+2023,18,United States Grand Prix,RUS,Mercedes,5,-0.4535646208197477
+2023,18,United States Grand Prix,GAS,Alpine,7,-0.11028618077804708
+2023,18,United States Grand Prix,STR,Aston Martin,20,-0.3212384901386258
+2023,18,United States Grand Prix,TSU,AlphaTauri,11,0.13582651647752186
+2023,18,United States Grand Prix,ALB,Williams,15,0.18976075696295425
+2023,18,United States Grand Prix,SAR,Williams,16,0.4082606336026231
+2023,18,United States Grand Prix,HUL,Haas F1 Team,18,0.1411781136381336
+2023,18,United States Grand Prix,BOT,Alfa Romeo,13,0.3447054066463977
+2023,18,United States Grand Prix,ZHO,Alfa Romeo,12,0.23799919073897513
+2023,18,United States Grand Prix,MAG,Haas F1 Team,17,0.8195939114789894
+2023,18,United States Grand Prix,RIC,AlphaTauri,14,0.4482898779090476
+2023,18,United States Grand Prix,ALO,Aston Martin,19,-0.22006726494809925
+2023,18,United States Grand Prix,PIA,McLaren,10,0.11028618077803287
+2023,18,United States Grand Prix,OCO,Alpine,8,4.702284332212514
+2023,18,United States Grand Prix,HAM,Mercedes,3,-0.8314318020672857
+2023,18,United States Grand Prix,LEC,Ferrari,1,-0.605929552073917
+2023,19,Mexico City Grand Prix,VER,Red Bull Racing,3,-1.130875480085919
+2023,19,Mexico City Grand Prix,HAM,Mercedes,6,-1.0534463280273911
+2023,19,Mexico City Grand Prix,LEC,Ferrari,1,-0.9119368863913166
+2023,19,Mexico City Grand Prix,SAI,Ferrari,2,-0.7583180835733003
+2023,19,Mexico City Grand Prix,NOR,McLaren,17,-0.88357249254355
+2023,19,Mexico City Grand Prix,RUS,Mercedes,8,-0.6219013255720398
+2023,19,Mexico City Grand Prix,RIC,AlphaTauri,4,-0.5567228045658936
+2023,19,Mexico City Grand Prix,PIA,McLaren,7,-0.5113291273498533
+2023,19,Mexico City Grand Prix,ALB,Williams,14,0.12019249661638298
+2023,19,Mexico City Grand Prix,OCO,Alpine,15,0.41319415229769163
+2023,19,Mexico City Grand Prix,GAS,Alpine,11,-0.30903718853224404
+2023,19,Mexico City Grand Prix,TSU,AlphaTauri,18,0.11532367028489432
+2023,19,Mexico City Grand Prix,HUL,Haas F1 Team,12,0.1057335839355602
+2023,19,Mexico City Grand Prix,ZHO,Alfa Romeo,10,0.0
+2023,19,Mexico City Grand Prix,BOT,Alfa Romeo,9,0.45261357382942435
+2023,19,Mexico City Grand Prix,SAR,Williams,19,0.22502083243919913
+2023,19,Mexico City Grand Prix,STR,Aston Martin,25,0.1620424822979203
+2023,19,Mexico City Grand Prix,ALO,Aston Martin,13,0.34952283406384765
+2023,19,Mexico City Grand Prix,MAG,Haas F1 Team,16,0.9931802977799293
+2023,20,São Paulo Grand Prix,VER,Red Bull Racing,1,-0.7735824699990701
+2023,20,São Paulo Grand Prix,NOR,McLaren,6,-0.7094734898278574
+2023,20,São Paulo Grand Prix,ALO,Aston Martin,4,-0.1935211267605581
+2023,20,São Paulo Grand Prix,PER,Red Bull Racing,9,-0.13343458267512176
+2023,20,São Paulo Grand Prix,STR,Aston Martin,3,-0.22505581176848466
+2023,20,São Paulo Grand Prix,SAI,Ferrari,7,-0.09814741784036585
+2023,20,São Paulo Grand Prix,GAS,Alpine,15,0.0
+2023,20,São Paulo Grand Prix,HAM,Mercedes,5,0.163981158059471
+2023,20,São Paulo Grand Prix,TSU,AlphaTauri,16,0.11683120321922047
+2023,20,São Paulo Grand Prix,OCO,Alpine,14,0.3476425039123683
+2023,20,São Paulo Grand Prix,SAR,Williams,19,0.8199355868544558
+2023,20,São Paulo Grand Prix,HUL,Haas F1 Team,11,0.45048488262911235
+2023,20,São Paulo Grand Prix,RIC,AlphaTauri,17,-0.19753079272430796
+2023,20,São Paulo Grand Prix,PIA,McLaren,10,-0.030447386541467836
+2023,20,São Paulo Grand Prix,RUS,Mercedes,8,0.827549883468393
+2023,20,São Paulo Grand Prix,BOT,Alfa Romeo,18,0.4128762441314535
+2023,20,São Paulo Grand Prix,ZHO,Alfa Romeo,20,0.37930336733110437
+2023,21,Las Vegas Grand Prix,VER,Red Bull Racing,2,-0.884868804978268
+2023,21,Las Vegas Grand Prix,LEC,Ferrari,1,-1.276405558834739
+2023,21,Las Vegas Grand Prix,PER,Red Bull Racing,11,-1.184235806990344
+2023,21,Las Vegas Grand Prix,OCO,Alpine,16,-0.27951105849939495
+2023,21,Las Vegas Grand Prix,STR,Aston Martin,19,-0.5488688049782695
+2023,21,Las Vegas Grand Prix,SAI,Ferrari,12,-0.27799730933776345
+2023,21,Las Vegas Grand Prix,HAM,Mercedes,10,-0.3049999999999926
+2023,21,Las Vegas Grand Prix,RUS,Mercedes,3,-0.489079804307579
+2023,21,Las Vegas Grand Prix,ALO,Aston Martin,9,0.5213971909975754
+2023,21,Las Vegas Grand Prix,PIA,McLaren,18,-0.8690523059843116
+2023,21,Las Vegas Grand Prix,GAS,Alpine,4,0.0
+2023,21,Las Vegas Grand Prix,ALB,Williams,5,0.4190851856320563
+2023,21,Las Vegas Grand Prix,MAG,Haas F1 Team,8,0.24492019569241563
+2023,21,Las Vegas Grand Prix,RIC,AlphaTauri,14,0.625947694015693
+2023,21,Las Vegas Grand Prix,ZHO,Alfa Romeo,17,1.146030188985506
+2023,21,Las Vegas Grand Prix,SAR,Williams,6,0.43303018898551215
+2023,21,Las Vegas Grand Prix,BOT,Alfa Romeo,7,2.1357916913329262
+2023,21,Las Vegas Grand Prix,TSU,AlphaTauri,20,1.0767628476785376
+2023,21,Las Vegas Grand Prix,HUL,Haas F1 Team,13,0.24206694284197283
+2023,22,Abu Dhabi Grand Prix,VER,Red Bull Racing,1,-0.6584118982481186
+2023,22,Abu Dhabi Grand Prix,LEC,Ferrari,2,-0.316930344777532
+2023,22,Abu Dhabi Grand Prix,RUS,Mercedes,4,-0.36341189824813114
+2023,22,Abu Dhabi Grand Prix,PER,Red Bull Racing,9,-0.5657839656813763
+2023,22,Abu Dhabi Grand Prix,NOR,McLaren,5,-0.3823445214987231
+2023,22,Abu Dhabi Grand Prix,PIA,McLaren,3,-0.10930116869892004
+2023,22,Abu Dhabi Grand Prix,ALO,Aston Martin,7,-0.24593034477753406
+2023,22,Abu Dhabi Grand Prix,TSU,AlphaTauri,6,-0.07779371642995159
+2023,22,Abu Dhabi Grand Prix,HAM,Mercedes,11,-0.19135296956039838
+2023,22,Abu Dhabi Grand Prix,STR,Aston Martin,13,0.07779371642995159
+2023,22,Abu Dhabi Grand Prix,RIC,AlphaTauri,15,-0.21867168572612172
+2023,22,Abu Dhabi Grand Prix,OCO,Alpine,12,0.29266384983941407
+2023,22,Abu Dhabi Grand Prix,GAS,Alpine,10,0.5054832181552626
+2023,22,Abu Dhabi Grand Prix,ALB,Williams,14,0.3535610153519144
+2023,22,Abu Dhabi Grand Prix,HUL,Haas F1 Team,8,0.713638659101477
+2023,22,Abu Dhabi Grand Prix,SAR,Williams,20,0.4597247509127129
+2023,22,Abu Dhabi Grand Prix,ZHO,Alfa Romeo,19,0.608754927713619
+2023,22,Abu Dhabi Grand Prix,SAI,Ferrari,16,0.22425489455517322
+2023,22,Abu Dhabi Grand Prix,BOT,Alfa Romeo,18,0.7755881017518789
+2023,22,Abu Dhabi Grand Prix,MAG,Haas F1 Team,17,0.8370691948811952
+2024,1,Bahrain Grand Prix,VER,Red Bull Racing,1,-1.342640105203742
+2024,1,Bahrain Grand Prix,PER,Red Bull Racing,5,-1.046184290766405
+2024,1,Bahrain Grand Prix,SAI,Ferrari,4,-0.7979758447501553
+2024,1,Bahrain Grand Prix,LEC,Ferrari,2,-0.6586067996076679
+2024,1,Bahrain Grand Prix,RUS,Mercedes,3,-0.3720790276085211
+2024,1,Bahrain Grand Prix,NOR,McLaren,7,-0.34118533091618986
+2024,1,Bahrain Grand Prix,HAM,Mercedes,9,-0.49350049630001536
+2024,1,Bahrain Grand Prix,PIA,McLaren,8,-0.35252597996966983
+2024,1,Bahrain Grand Prix,ALO,Aston Martin,6,-0.04081628577370111
+2024,1,Bahrain Grand Prix,STR,Aston Martin,12,0.061920556331571674
+2024,1,Bahrain Grand Prix,ZHO,Kick Sauber,17,0.4159220125412446
+2024,1,Bahrain Grand Prix,MAG,Haas F1 Team,15,0.5186561502571152
+2024,1,Bahrain Grand Prix,RIC,RB,14,-0.1255228119706544
+2024,1,Bahrain Grand Prix,TSU,RB,11,0.5743403607834239
+2024,1,Bahrain Grand Prix,ALB,Williams,13,0.42939611281167345
+2024,1,Bahrain Grand Prix,HUL,Haas F1 Team,10,0.04081628577371532
+2024,1,Bahrain Grand Prix,OCO,Alpine,19,0.8524479122708044
+2024,1,Bahrain Grand Prix,GAS,Alpine,20,0.21313658652557876
+2024,1,Bahrain Grand Prix,BOT,Kick Sauber,16,1.0586576064667952
+2024,1,Bahrain Grand Prix,SAR,Williams,18,0.5811843383161772
+2024,2,Saudi Arabian Grand Prix,VER,Red Bull Racing,1,-1.1570682536555381
+2024,2,Saudi Arabian Grand Prix,PER,Red Bull Racing,3,-1.0150682536555422
+2024,2,Saudi Arabian Grand Prix,LEC,Ferrari,2,-0.6450682536555519
+2024,2,Saudi Arabian Grand Prix,PIA,McLaren,5,-0.40906825365554766
+2024,2,Saudi Arabian Grand Prix,ALO,Aston Martin,4,-0.19706825365554437
+2024,2,Saudi Arabian Grand Prix,RUS,Mercedes,7,-0.2030682536555446
+2024,2,Saudi Arabian Grand Prix,BEA,Ferrari,11,-0.23906825365553175
+2024,2,Saudi Arabian Grand Prix,NOR,McLaren,6,-0.9326790649470524
+2024,2,Saudi Arabian Grand Prix,HAM,Mercedes,8,0.5799639161916588
+2024,2,Saudi Arabian Grand Prix,HUL,Haas F1 Team,15,1.3269639161916587
+2024,2,Saudi Arabian Grand Prix,ALB,Williams,12,-0.001068253655532203
+2024,2,Saudi Arabian Grand Prix,MAG,Haas F1 Team,13,0.7439317463444581
+2024,2,Saudi Arabian Grand Prix,OCO,Alpine,17,0.9359317463444512
+2024,2,Saudi Arabian Grand Prix,SAR,Williams,19,0.8229317463444517
+2024,2,Saudi Arabian Grand Prix,TSU,RB,9,0.7379317463444579
+2024,2,Saudi Arabian Grand Prix,RIC,RB,14,1.3809317463444586
+2024,2,Saudi Arabian Grand Prix,BOT,Kick Sauber,16,0.0
+2024,2,Saudi Arabian Grand Prix,ZHO,Kick Sauber,20,1.666963916191662
+2024,2,Saudi Arabian Grand Prix,STR,Aston Martin,10,1.1714639161916551
+2024,3,Australian Grand Prix,SAI,Ferrari,2,-0.967762384524633
+2024,3,Australian Grand Prix,LEC,Ferrari,4,-0.9968586092525413
+2024,3,Australian Grand Prix,NOR,McLaren,3,-0.9384144013474156
+2024,3,Australian Grand Prix,PIA,McLaren,5,-0.9239585978154139
+2024,3,Australian Grand Prix,PER,Red Bull Racing,6,-0.4753297722463685
+2024,3,Australian Grand Prix,STR,Aston Martin,9,0.0
+2024,3,Australian Grand Prix,TSU,RB,8,0.2437742842734565
+2024,3,Australian Grand Prix,ALO,Aston Martin,10,-0.029790873663955608
+2024,3,Australian Grand Prix,HUL,Haas F1 Team,16,0.5018009352401691
+2024,3,Australian Grand Prix,MAG,Haas F1 Team,14,0.0872714899900302
+2024,3,Australian Grand Prix,ALB,Williams,12,0.34991160706397295
+2024,3,Australian Grand Prix,RIC,RB,18,-0.019666768040664806
+2024,3,Australian Grand Prix,GAS,Alpine,17,0.15348275862068306
+2024,3,Australian Grand Prix,BOT,Kick Sauber,13,0.008245143145288125
+2024,3,Australian Grand Prix,ZHO,Kick Sauber,19,0.19073603767986924
+2024,3,Australian Grand Prix,OCO,Alpine,15,0.2972752538250063
+2024,3,Australian Grand Prix,RUS,Mercedes,7,-0.4111811579509492
+2024,3,Australian Grand Prix,HAM,Mercedes,11,-0.1488255553713742
+2024,3,Australian Grand Prix,VER,Red Bull Racing,1,0.256436909803881
+2024,4,Japanese Grand Prix,VER,Red Bull Racing,1,-1.4364630058750265
+2024,4,Japanese Grand Prix,PER,Red Bull Racing,2,-1.3220311554965463
+2024,4,Japanese Grand Prix,SAI,Ferrari,4,-1.1750088740853641
+2024,4,Japanese Grand Prix,LEC,Ferrari,8,-1.37340012603579
+2024,4,Japanese Grand Prix,NOR,McLaren,3,-0.82873718103383
+2024,4,Japanese Grand Prix,ALO,Aston Martin,5,-0.7259502696808653
+2024,4,Japanese Grand Prix,RUS,Mercedes,9,-0.4393112526043126
+2024,4,Japanese Grand Prix,PIA,McLaren,6,-0.5476247639075495
+2024,4,Japanese Grand Prix,HAM,Mercedes,7,-0.21134737231537315
+2024,4,Japanese Grand Prix,TSU,RB,10,0.21134737231535894
+2024,4,Japanese Grand Prix,HUL,Haas F1 Team,12,0.3401158362053991
+2024,4,Japanese Grand Prix,STR,Aston Martin,16,0.3162246143860443
+2024,4,Japanese Grand Prix,MAG,Haas F1 Team,18,0.7912457211285755
+2024,4,Japanese Grand Prix,BOT,Kick Sauber,13,0.5901325135814091
+2024,4,Japanese Grand Prix,OCO,Alpine,15,1.1472401620032286
+2024,4,Japanese Grand Prix,GAS,Alpine,17,1.151188993464018
+2024,4,Japanese Grand Prix,SAR,Williams,19,0.47560640224313033
+2024,4,Japanese Grand Prix,ZHO,Kick Sauber,20,1.3470174954266838
+2024,5,Chinese Grand Prix,VER,Red Bull Racing,1,-1.921036987265552
+2024,5,Chinese Grand Prix,NOR,McLaren,4,-1.4927173666774252
+2024,5,Chinese Grand Prix,PER,Red Bull Racing,2,-1.3509285257270847
+2024,5,Chinese Grand Prix,LEC,Ferrari,6,-1.3764743747792636
+2024,5,Chinese Grand Prix,SAI,Ferrari,7,-1.456013800452368
+2024,5,Chinese Grand Prix,RUS,Mercedes,8,-0.6203608334193973
+2024,5,Chinese Grand Prix,ALO,Aston Martin,3,-0.5092204868779646
+2024,5,Chinese Grand Prix,PIA,McLaren,5,-0.020081492760056108
+2024,5,Chinese Grand Prix,HAM,Mercedes,18,-0.21705643781500328
+2024,5,Chinese Grand Prix,HUL,Haas F1 Team,9,0.06950378196522422
+2024,5,Chinese Grand Prix,OCO,Alpine,13,0.15988224350368796
+2024,5,Chinese Grand Prix,ALB,Williams,14,0.5774630127344551
+2024,5,Chinese Grand Prix,GAS,Alpine,15,0.020081492760041897
+2024,5,Chinese Grand Prix,ZHO,Kick Sauber,16,0.28798136438280153
+2024,5,Chinese Grand Prix,STR,Aston Martin,11,-0.11840326061194162
+2024,5,Chinese Grand Prix,MAG,Haas F1 Team,17,0.2929591457443337
+2024,5,Chinese Grand Prix,SAR,Williams,20,0.9939202478774831
+2024,5,Chinese Grand Prix,RIC,RB,12,0.8217773907346242
+2024,5,Chinese Grand Prix,TSU,RB,19,0.4692795131220464
+2024,5,Chinese Grand Prix,BOT,Kick Sauber,10,0.8034368588882899
+2024,6,Miami Grand Prix,NOR,McLaren,5,-1.0788022630928396
+2024,6,Miami Grand Prix,VER,Red Bull Racing,1,-0.9975387089390608
+2024,6,Miami Grand Prix,LEC,Ferrari,2,-0.984862869911936
+2024,6,Miami Grand Prix,PER,Red Bull Racing,4,-0.6660270569241362
+2024,6,Miami Grand Prix,SAI,Ferrari,3,-0.85296711741114
+2024,6,Miami Grand Prix,HAM,Mercedes,8,-0.3917779411134177
+2024,6,Miami Grand Prix,TSU,RB,10,-0.181838547932486
+2024,6,Miami Grand Prix,RUS,Mercedes,7,-0.11872890089547639
+2024,6,Miami Grand Prix,ALO,Aston Martin,15,0.1782140836464663
+2024,6,Miami Grand Prix,OCO,Alpine,13,0.0822346841960524
+2024,6,Miami Grand Prix,HUL,Haas F1 Team,9,0.12018537778790517
+2024,6,Miami Grand Prix,GAS,Alpine,12,-0.0822346841960524
+2024,6,Miami Grand Prix,PIA,McLaren,6,-0.7504530065809121
+2024,6,Miami Grand Prix,ZHO,Kick Sauber,19,0.5441774833672781
+2024,6,Miami Grand Prix,RIC,RB,20,0.45397294307586833
+2024,6,Miami Grand Prix,BOT,Kick Sauber,16,0.4573308149293638
+2024,6,Miami Grand Prix,STR,Aston Martin,11,0.30032513010492323
+2024,6,Miami Grand Prix,ALB,Williams,14,0.138642635189143
+2024,6,Miami Grand Prix,MAG,Haas F1 Team,18,0.10026637557011497
+2024,6,Miami Grand Prix,SAR,Williams,17,0.2886245719194278
+2024,7,Emilia Romagna Grand Prix,VER,Red Bull Racing,1,-0.6556806122583083
+2024,7,Emilia Romagna Grand Prix,NOR,McLaren,2,-0.8583654862079015
+2024,7,Emilia Romagna Grand Prix,LEC,Ferrari,3,-0.5762996598773498
+2024,7,Emilia Romagna Grand Prix,PIA,McLaren,5,-0.49404335735636096
+2024,7,Emilia Romagna Grand Prix,SAI,Ferrari,4,-0.3434705282246995
+2024,7,Emilia Romagna Grand Prix,HAM,Mercedes,8,-0.3036091836868877
+2024,7,Emilia Romagna Grand Prix,RUS,Mercedes,6,-0.40514699881293836
+2024,7,Emilia Romagna Grand Prix,PER,Red Bull Racing,11,-0.3717709340627806
+2024,7,Emilia Romagna Grand Prix,STR,Aston Martin,13,-0.3994204960735743
+2024,7,Emilia Romagna Grand Prix,TSU,RB,7,0.20317232891814285
+2024,7,Emilia Romagna Grand Prix,HUL,Haas F1 Team,10,0.39651126449237495
+2024,7,Emilia Romagna Grand Prix,MAG,Haas F1 Team,18,0.205110822876307
+2024,7,Emilia Romagna Grand Prix,RIC,RB,9,0.37640482191534375
+2024,7,Emilia Romagna Grand Prix,OCO,Alpine,12,0.4632109183116029
+2024,7,Emilia Romagna Grand Prix,ZHO,Kick Sauber,17,0.6490336734559605
+2024,7,Emilia Romagna Grand Prix,GAS,Alpine,15,0.5887619647724875
+2024,7,Emilia Romagna Grand Prix,SAR,Williams,19,0.7810210684139491
+2024,7,Emilia Romagna Grand Prix,BOT,Kick Sauber,16,0.552946838722093
+2024,7,Emilia Romagna Grand Prix,ALO,Aston Martin,20,0.5701975390021943
+2024,7,Emilia Romagna Grand Prix,ALB,Williams,14,-0.20317232891815706
+2024,8,Monaco Grand Prix,LEC,Ferrari,1,-0.18649999999999523
+2024,8,Monaco Grand Prix,PIA,McLaren,2,-0.1241153846153793
+2024,8,Monaco Grand Prix,SAI,Ferrari,3,-0.03226923076923072
+2024,8,Monaco Grand Prix,NOR,McLaren,4,-0.08726923076923754
+2024,8,Monaco Grand Prix,RUS,Mercedes,5,-0.27698697826309626
+2024,8,Monaco Grand Prix,VER,Red Bull Racing,6,-0.3309485167246322
+2024,8,Monaco Grand Prix,HAM,Mercedes,7,-0.4202562090323312
+2024,8,Monaco Grand Prix,TSU,RB,8,1.3260769230769114
+2024,8,Monaco Grand Prix,ALB,Williams,9,1.6814230769230818
+2024,8,Monaco Grand Prix,GAS,Alpine,10,1.1832053294292137
+2024,8,Monaco Grand Prix,ALO,Aston Martin,14,1.4299745601984455
+2024,8,Monaco Grand Prix,RIC,RB,12,1.700192307692305
+2024,8,Monaco Grand Prix,BOT,Kick Sauber,17,0.6847692307692199
+2024,8,Monaco Grand Prix,STR,Aston Martin,13,0.03226923076923072
+2024,8,Monaco Grand Prix,SAR,Williams,15,-0.06771774749387305
+2024,8,Monaco Grand Prix,ZHO,Kick Sauber,18,1.518653846153839
+2024,9,Canadian Grand Prix,VER,Red Bull Racing,2,-2.1436967561301117
+2024,9,Canadian Grand Prix,NOR,McLaren,3,-2.0456253275586818
+2024,9,Canadian Grand Prix,RUS,Mercedes,1,-1.566339613272973
+2024,9,Canadian Grand Prix,HAM,Mercedes,7,1.2692318152984683
+2024,9,Canadian Grand Prix,PIA,McLaren,4,-1.5374110418443934
+2024,9,Canadian Grand Prix,ALO,Aston Martin,6,-1.188285714285712
+2024,9,Canadian Grand Prix,STR,Aston Martin,9,-1.0907142857142844
+2024,9,Canadian Grand Prix,RIC,RB,5,-0.3755538989872491
+2024,9,Canadian Grand Prix,GAS,Alpine,15,0.0
+2024,9,Canadian Grand Prix,OCO,Alpine,18,-0.45526818470153785
+2024,9,Canadian Grand Prix,HUL,Haas F1 Team,17,-0.11741104184440587
+2024,9,Canadian Grand Prix,MAG,Haas F1 Team,14,0.8678746724413315
+2024,9,Canadian Grand Prix,BOT,Kick Sauber,19,1.0575889581556055
+2024,9,Canadian Grand Prix,TSU,RB,8,0.6030889581555954
+2024,9,Canadian Grand Prix,ZHO,Kick Sauber,20,1.0651603867270296
+2024,9,Canadian Grand Prix,SAI,Ferrari,12,2.482231815298462
+2024,9,Canadian Grand Prix,ALB,Williams,10,2.1253032438698938
+2024,9,Canadian Grand Prix,PER,Red Bull Racing,16,2.1447318152984565
+2024,9,Canadian Grand Prix,LEC,Ferrari,11,24.425500000000014
+2024,10,Barcelona Grand Prix,VER,Red Bull Racing,2,-1.001887905918963
+2024,10,Barcelona Grand Prix,NOR,McLaren,1,-1.3185186699935372
+2024,10,Barcelona Grand Prix,HAM,Mercedes,3,-1.1847182517645507
+2024,10,Barcelona Grand Prix,RUS,Mercedes,4,-0.7054235580928747
+2024,10,Barcelona Grand Prix,LEC,Ferrari,5,-0.8547687754841746
+2024,10,Barcelona Grand Prix,SAI,Ferrari,6,-0.5859057320059122
+2024,10,Barcelona Grand Prix,PIA,McLaren,9,-0.9118879059189737
+2024,10,Barcelona Grand Prix,PER,Red Bull Racing,11,-0.6110783407015674
+2024,10,Barcelona Grand Prix,GAS,Alpine,7,-0.10171477908846782
+2024,10,Barcelona Grand Prix,OCO,Alpine,8,0.01088325199486917
+2024,10,Barcelona Grand Prix,HUL,Haas F1 Team,13,0.13407688683329866
+2024,10,Barcelona Grand Prix,ALO,Aston Martin,10,0.28151182189675694
+2024,10,Barcelona Grand Prix,ZHO,Kick Sauber,15,-0.01088325199486917
+2024,10,Barcelona Grand Prix,STR,Aston Martin,14,0.24272250307349452
+2024,10,Barcelona Grand Prix,RIC,RB,18,0.3842852209115364
+2024,10,Barcelona Grand Prix,BOT,Kick Sauber,12,0.6862477824878965
+2024,10,Barcelona Grand Prix,MAG,Haas F1 Team,16,0.4848860071245298
+2024,10,Barcelona Grand Prix,ALB,Williams,20,0.5158286154033789
+2024,10,Barcelona Grand Prix,TSU,RB,17,0.5690629512429695
+2024,10,Barcelona Grand Prix,SAR,Williams,19,1.3818507381529201
+2024,11,Austrian Grand Prix,RUS,Mercedes,3,-0.841493691410534
+2024,11,Austrian Grand Prix,PIA,McLaren,7,-0.7835500294387003
+2024,11,Austrian Grand Prix,SAI,Ferrari,4,-0.6539280832019045
+2024,11,Austrian Grand Prix,HAM,Mercedes,5,-0.567393852893531
+2024,11,Austrian Grand Prix,VER,Red Bull Racing,1,-1.206912516599914
+2024,11,Austrian Grand Prix,HUL,Haas F1 Team,9,-0.05663958593478924
+2024,11,Austrian Grand Prix,PER,Red Bull Racing,8,-0.35315818796843246
+2024,11,Austrian Grand Prix,MAG,Haas F1 Team,12,-0.005306954128599273
+2024,11,Austrian Grand Prix,RIC,RB,11,0.1591512009320013
+2024,11,Austrian Grand Prix,GAS,Alpine,13,0.40288975871551713
+2024,11,Austrian Grand Prix,LEC,Ferrari,6,-0.5365808959855372
+2024,11,Austrian Grand Prix,OCO,Alpine,10,0.005306954128585062
+2024,11,Austrian Grand Prix,STR,Aston Martin,17,0.2633981500597429
+2024,11,Austrian Grand Prix,TSU,RB,14,0.3225976227579963
+2024,11,Austrian Grand Prix,ALB,Williams,16,0.24943224736387037
+2024,11,Austrian Grand Prix,BOT,Kick Sauber,18,0.3606913999807091
+2024,11,Austrian Grand Prix,ZHO,Kick Sauber,20,0.42803916858467517
+2024,11,Austrian Grand Prix,ALO,Aston Martin,15,0.5124574213965616
+2024,11,Austrian Grand Prix,SAR,Williams,19,0.5151409902425996
+2024,11,Austrian Grand Prix,NOR,McLaren,2,-1.243395570115709
+2024,12,British Grand Prix,HAM,Mercedes,2,-0.7202232863927662
+2024,12,British Grand Prix,VER,Red Bull Racing,4,-0.48213648989212743
+2024,12,British Grand Prix,NOR,McLaren,3,-0.624723286392765
+2024,12,British Grand Prix,PIA,McLaren,5,-1.1112848095296215
+2024,12,British Grand Prix,SAI,Ferrari,7,0.021825048569425576
+2024,12,British Grand Prix,HUL,Haas F1 Team,6,-0.18546454513403887
+2024,12,British Grand Prix,STR,Aston Martin,8,-0.21015238535031244
+2024,12,British Grand Prix,ALO,Aston Martin,10,0.0
+2024,12,British Grand Prix,ALB,Williams,9,-0.403272152376303
+2024,12,British Grand Prix,TSU,RB,13,0.7086498404803621
+2024,12,British Grand Prix,SAR,Williams,12,0.8536498404803581
+2024,12,British Grand Prix,MAG,Haas F1 Team,17,0.7697767136072287
+2024,12,British Grand Prix,RIC,RB,15,0.5907622280927569
+2024,12,British Grand Prix,LEC,Ferrari,11,-0.1587979567614326
+2024,12,British Grand Prix,BOT,Kick Sauber,16,1.0430628051200586
+2024,12,British Grand Prix,OCO,Alpine,18,1.1296521590387982
+2024,12,British Grand Prix,PER,Red Bull Racing,20,0.16513972819699063
+2024,12,British Grand Prix,ZHO,Kick Sauber,14,1.020932557763075
+2024,12,British Grand Prix,RUS,Mercedes,1,-1.1803675758206822
+2024,13,Hungarian Grand Prix,PIA,McLaren,2,-0.61859333498046
+2024,13,Hungarian Grand Prix,NOR,McLaren,1,-0.6920176147488064
+2024,13,Hungarian Grand Prix,HAM,Mercedes,5,-0.7279133078276772
+2024,13,Hungarian Grand Prix,LEC,Ferrari,6,-0.2685339943211318
+2024,13,Hungarian Grand Prix,VER,Red Bull Racing,3,-0.5832761225567964
+2024,13,Hungarian Grand Prix,SAI,Ferrari,4,-0.45405578067646957
+2024,13,Hungarian Grand Prix,PER,Red Bull Racing,16,-0.6092988294859651
+2024,13,Hungarian Grand Prix,RUS,Mercedes,17,-0.5369935668895778
+2024,13,Hungarian Grand Prix,TSU,RB,10,-0.057436192123333285
+2024,13,Hungarian Grand Prix,STR,Aston Martin,8,0.057436192123333285
+2024,13,Hungarian Grand Prix,ALO,Aston Martin,7,0.17375790867511398
+2024,13,Hungarian Grand Prix,RIC,RB,9,-0.33033053551227454
+2024,13,Hungarian Grand Prix,HUL,Haas F1 Team,11,0.13860409208236035
+2024,13,Hungarian Grand Prix,ALB,Williams,13,0.17907611701649273
+2024,13,Hungarian Grand Prix,MAG,Haas F1 Team,15,0.49825675579290873
+2024,13,Hungarian Grand Prix,BOT,Kick Sauber,12,0.2615583133711823
+2024,13,Hungarian Grand Prix,SAR,Williams,14,0.3871811925257731
+2024,13,Hungarian Grand Prix,OCO,Alpine,19,0.3619933447010908
+2024,13,Hungarian Grand Prix,ZHO,Kick Sauber,18,0.666768483830964
+2024,13,Hungarian Grand Prix,GAS,Alpine,20,0.23644421932354476
+2024,14,Belgian Grand Prix,HAM,Mercedes,3,-0.7201998269771934
+2024,14,Belgian Grand Prix,PIA,McLaren,5,-0.6482554660749429
+2024,14,Belgian Grand Prix,LEC,Ferrari,1,-0.4085321578043022
+2024,14,Belgian Grand Prix,VER,Red Bull Racing,11,-1.4094134249024535
+2024,14,Belgian Grand Prix,NOR,McLaren,4,-0.5271998269771956
+2024,14,Belgian Grand Prix,SAI,Ferrari,7,-0.4932547141952597
+2024,14,Belgian Grand Prix,PER,Red Bull Racing,2,-0.1994765187065468
+2024,14,Belgian Grand Prix,ALO,Aston Martin,8,-0.3137384249024677
+2024,14,Belgian Grand Prix,OCO,Alpine,9,0.04330092490248205
+2024,14,Belgian Grand Prix,RIC,RB,13,0.46119428021168574
+2024,14,Belgian Grand Prix,STR,Aston Martin,15,-0.04330092490246784
+2024,14,Belgian Grand Prix,ALB,Williams,10,0.4283365750975321
+2024,14,Belgian Grand Prix,GAS,Alpine,12,0.5720783685115123
+2024,14,Belgian Grand Prix,MAG,Haas F1 Team,17,0.6446888948273113
+2024,14,Belgian Grand Prix,BOT,Kick Sauber,14,0.39978657509753646
+2024,14,Belgian Grand Prix,TSU,RB,20,1.2333819308268232
+2024,14,Belgian Grand Prix,SAR,Williams,18,0.8645227294137783
+2024,14,Belgian Grand Prix,HUL,Haas F1 Team,16,0.6907615750975395
+2024,14,Belgian Grand Prix,ZHO,Kick Sauber,19,2.5252445339250613
+2024,14,Belgian Grand Prix,RUS,Mercedes,6,-1.0879757668268724
+2024,15,Dutch Grand Prix,NOR,McLaren,1,-1.0794787423215553
+2024,15,Dutch Grand Prix,VER,Red Bull Racing,2,-0.7187180767112693
+2024,15,Dutch Grand Prix,LEC,Ferrari,6,-0.8462290817976452
+2024,15,Dutch Grand Prix,PIA,McLaren,3,-1.0516503532469699
+2024,15,Dutch Grand Prix,SAI,Ferrari,10,-0.6142909873255462
+2024,15,Dutch Grand Prix,PER,Red Bull Racing,5,-0.6038585709665938
+2024,15,Dutch Grand Prix,RUS,Mercedes,4,-0.43387232765715567
+2024,15,Dutch Grand Prix,HAM,Mercedes,14,-0.5480432772711339
+2024,15,Dutch Grand Prix,GAS,Alpine,9,-0.06107901390242887
+2024,15,Dutch Grand Prix,ALO,Aston Martin,7,0.1308425807105067
+2024,15,Dutch Grand Prix,HUL,Haas F1 Team,12,-0.1993871096024833
+2024,15,Dutch Grand Prix,RIC,RB,13,0.09692255736732136
+2024,15,Dutch Grand Prix,STR,Aston Martin,8,0.18435186796607184
+2024,15,Dutch Grand Prix,ALB,Williams,19,0.06107901390241466
+2024,15,Dutch Grand Prix,OCO,Alpine,15,0.3272875169737972
+2024,15,Dutch Grand Prix,SAR,Williams,18,0.4934123472357612
+2024,15,Dutch Grand Prix,TSU,RB,11,0.5343040655143341
+2024,15,Dutch Grand Prix,MAG,Haas F1 Team,20,0.11921180407401266
+2024,15,Dutch Grand Prix,BOT,Kick Sauber,16,0.9961022490363973
+2024,15,Dutch Grand Prix,ZHO,Kick Sauber,17,1.3580460575985
+2024,16,Italian Grand Prix,LEC,Ferrari,4,-0.9697020871275441
+2024,16,Italian Grand Prix,PIA,McLaren,2,-1.156905889852112
+2024,16,Italian Grand Prix,NOR,McLaren,1,-1.2877964631747574
+2024,16,Italian Grand Prix,SAI,Ferrari,5,-0.5749752130837038
+2024,16,Italian Grand Prix,HAM,Mercedes,6,-0.8002379536443556
+2024,16,Italian Grand Prix,VER,Red Bull Racing,7,-0.672350072657423
+2024,16,Italian Grand Prix,RUS,Mercedes,3,-0.7119790303780889
+2024,16,Italian Grand Prix,PER,Red Bull Racing,8,-0.37918424637577175
+2024,16,Italian Grand Prix,ALB,Williams,9,0.1739653141036257
+2024,16,Italian Grand Prix,MAG,Haas F1 Team,13,-0.38758322648794774
+2024,16,Italian Grand Prix,ALO,Aston Martin,11,0.027019556348790275
+2024,16,Italian Grand Prix,COL,Williams,18,0.24234663334532058
+2024,16,Italian Grand Prix,RIC,RB,12,0.009998393676696082
+2024,16,Italian Grand Prix,OCO,Alpine,15,0.8723144132002716
+2024,16,Italian Grand Prix,GAS,Alpine,14,0.39890302688131385
+2024,16,Italian Grand Prix,BOT,Kick Sauber,19,0.9008579852010143
+2024,16,Italian Grand Prix,HUL,Haas F1 Team,10,-0.009998393676696082
+2024,16,Italian Grand Prix,ZHO,Kick Sauber,20,1.0141187040140096
+2024,16,Italian Grand Prix,STR,Aston Martin,17,0.21447710959429855
+2024,16,Italian Grand Prix,TSU,RB,16,1.6894761309827118
+2024,17,Azerbaijan Grand Prix,PIA,McLaren,2,-0.5443688880311015
+2024,17,Azerbaijan Grand Prix,LEC,Ferrari,1,-0.7033279587026868
+2024,17,Azerbaijan Grand Prix,RUS,Mercedes,5,-0.7709972984731053
+2024,17,Azerbaijan Grand Prix,NOR,McLaren,15,-0.6982785751033731
+2024,17,Azerbaijan Grand Prix,VER,Red Bull Racing,6,-0.8896983638323093
+2024,17,Azerbaijan Grand Prix,ALO,Aston Martin,7,0.10649883138368921
+2024,17,Azerbaijan Grand Prix,ALB,Williams,9,0.031140636165204683
+2024,17,Azerbaijan Grand Prix,COL,Williams,8,0.08493314814768382
+2024,17,Azerbaijan Grand Prix,HAM,Mercedes,19,-0.37159516775470536
+2024,17,Azerbaijan Grand Prix,BEA,Haas F1 Team,10,-0.08794971459576573
+2024,17,Azerbaijan Grand Prix,HUL,Haas F1 Team,12,-0.031140636165218893
+2024,17,Azerbaijan Grand Prix,GAS,Alpine,18,0.05673850544680192
+2024,17,Azerbaijan Grand Prix,RIC,RB,14,0.1945705729837357
+2024,17,Azerbaijan Grand Prix,ZHO,Kick Sauber,17,1.0844294270162607
+2024,17,Azerbaijan Grand Prix,OCO,Alpine,20,0.604495692808527
+2024,17,Azerbaijan Grand Prix,BOT,Kick Sauber,16,0.6945256906332702
+2024,17,Azerbaijan Grand Prix,PER,Red Bull Racing,4,-0.48213994782197744
+2024,17,Azerbaijan Grand Prix,SAI,Ferrari,3,-0.7706216997471955
+2024,17,Azerbaijan Grand Prix,STR,Aston Martin,13,0.35920055555692443
+2024,17,Azerbaijan Grand Prix,TSU,RB,11,2.202264956085614
+2024,18,Singapore Grand Prix,NOR,McLaren,1,-1.5995000562426185
+2024,18,Singapore Grand Prix,VER,Red Bull Racing,2,-1.2908967268836449
+2024,18,Singapore Grand Prix,PIA,McLaren,5,-1.0921936046297134
+2024,18,Singapore Grand Prix,RUS,Mercedes,4,-0.712673113516658
+2024,18,Singapore Grand Prix,LEC,Ferrari,9,-1.1424177109041267
+2024,18,Singapore Grand Prix,HAM,Mercedes,3,-0.5626064043030112
+2024,18,Singapore Grand Prix,SAI,Ferrari,10,-0.7380077847504225
+2024,18,Singapore Grand Prix,ALO,Aston Martin,7,-0.05413485595890677
+2024,18,Singapore Grand Prix,HUL,Haas F1 Team,6,-0.03555130778673288
+2024,18,Singapore Grand Prix,PER,Red Bull Racing,13,0.03555130778673288
+2024,18,Singapore Grand Prix,COL,Williams,12,-0.15882627726998066
+2024,18,Singapore Grand Prix,TSU,RB,8,0.07135594694351255
+2024,18,Singapore Grand Prix,OCO,Alpine,15,0.5196089103704224
+2024,18,Singapore Grand Prix,STR,Aston Martin,17,0.3600236084798638
+2024,18,Singapore Grand Prix,ZHO,Kick Sauber,20,0.6497257502090008
+2024,18,Singapore Grand Prix,BOT,Kick Sauber,19,0.564598524746458
+2024,18,Singapore Grand Prix,GAS,Alpine,18,0.3917996873429246
+2024,18,Singapore Grand Prix,RIC,RB,16,0.07206970980975314
+2024,18,Singapore Grand Prix,MAG,Haas F1 Team,14,0.7453366923852229
+2024,18,Singapore Grand Prix,ALB,Williams,11,0.05021441652588976
+2024,19,United States Grand Prix,LEC,Ferrari,4,-1.1616589770177228
+2024,19,United States Grand Prix,SAI,Ferrari,3,-1.0955970234725356
+2024,19,United States Grand Prix,VER,Red Bull Racing,2,-0.8232130347077629
+2024,19,United States Grand Prix,NOR,McLaren,1,-0.7219784754814782
+2024,19,United States Grand Prix,PIA,McLaren,5,-0.6632240889050109
+2024,19,United States Grand Prix,RUS,Mercedes,20,-0.7235561232746619
+2024,19,United States Grand Prix,PER,Red Bull Racing,9,-0.15506859839386777
+2024,19,United States Grand Prix,HUL,Haas F1 Team,11,0.0
+2024,19,United States Grand Prix,LAW,RB,19,0.06388028680511582
+2024,19,United States Grand Prix,COL,Williams,15,-0.10421588097932499
+2024,19,United States Grand Prix,MAG,Haas F1 Team,8,0.4637802926964838
+2024,19,United States Grand Prix,GAS,Alpine,6,0.5022869652922424
+2024,19,United States Grand Prix,ALO,Aston Martin,7,0.4584917759803062
+2024,19,United States Grand Prix,TSU,RB,10,-0.021177927070183955
+2024,19,United States Grand Prix,STR,Aston Martin,13,0.8887381056913597
+2024,19,United States Grand Prix,ALB,Williams,14,1.189844866252045
+2024,19,United States Grand Prix,BOT,Kick Sauber,16,0.681416399481293
+2024,19,United States Grand Prix,OCO,Alpine,12,0.5081535831756128
+2024,19,United States Grand Prix,ZHO,Kick Sauber,18,1.268834820706104
+2024,20,Mexico City Grand Prix,SAI,Ferrari,1,-0.9475171757922425
+2024,20,Mexico City Grand Prix,NOR,McLaren,3,-1.0134651688391898
+2024,20,Mexico City Grand Prix,LEC,Ferrari,4,-0.9274789805258195
+2024,20,Mexico City Grand Prix,HAM,Mercedes,6,-0.6583447706375267
+2024,20,Mexico City Grand Prix,RUS,Mercedes,5,-0.4215716608980813
+2024,20,Mexico City Grand Prix,VER,Red Bull Racing,2,-0.5567221229902088
+2024,20,Mexico City Grand Prix,MAG,Haas F1 Team,7,-0.30255541085347204
+2024,20,Mexico City Grand Prix,PIA,McLaren,17,-0.7578138484909971
+2024,20,Mexico City Grand Prix,HUL,Haas F1 Team,10,-0.03461964939123163
+2024,20,Mexico City Grand Prix,GAS,Alpine,8,0.23007464632395624
+2024,20,Mexico City Grand Prix,STR,Aston Martin,14,0.1141258348157379
+2024,20,Mexico City Grand Prix,COL,Williams,16,0.14048571159116818
+2024,20,Mexico City Grand Prix,OCO,Alpine,25,0.3986613189037769
+2024,20,Mexico City Grand Prix,BOT,Kick Sauber,15,0.43720357724183145
+2024,20,Mexico City Grand Prix,ZHO,Kick Sauber,19,0.6469937111918398
+2024,20,Mexico City Grand Prix,LAW,RB,12,0.47499058830713636
+2024,20,Mexico City Grand Prix,PER,Red Bull Racing,18,0.26184253441203964
+2024,20,Mexico City Grand Prix,ALO,Aston Martin,13,0.034619649391245844
+2024,22,Las Vegas Grand Prix,RUS,Mercedes,1,-0.7673734363379197
+2024,22,Las Vegas Grand Prix,HAM,Mercedes,10,-1.1888441052369103
+2024,22,Las Vegas Grand Prix,SAI,Ferrari,2,-0.7108844996417929
+2024,22,Las Vegas Grand Prix,LEC,Ferrari,4,-0.44840008430428213
+2024,22,Las Vegas Grand Prix,VER,Red Bull Racing,5,-0.4432920899143653
+2024,22,Las Vegas Grand Prix,NOR,McLaren,6,-0.4308867603211013
+2024,22,Las Vegas Grand Prix,PIA,McLaren,8,-0.13967077154127594
+2024,22,Las Vegas Grand Prix,HUL,Haas F1 Team,9,0.23677523126376343
+2024,22,Las Vegas Grand Prix,TSU,RB,7,0.43122123406881485
+2024,22,Las Vegas Grand Prix,PER,Red Bull Racing,15,-0.045410574882268406
+2024,22,Las Vegas Grand Prix,ALO,Aston Martin,16,0.2998025804923685
+2024,22,Las Vegas Grand Prix,MAG,Haas F1 Team,12,0.057221234068805416
+2024,22,Las Vegas Grand Prix,ZHO,Kick Sauber,13,0.8740052452889984
+2024,22,Las Vegas Grand Prix,COL,Williams,20,-0.09547534146210523
+2024,22,Las Vegas Grand Prix,STR,Aston Martin,18,0.36696457207722233
+2024,22,Las Vegas Grand Prix,LAW,RB,14,0.5214105748822675
+2024,22,Las Vegas Grand Prix,OCO,Alpine,11,0.7373152032133135
+2024,22,Las Vegas Grand Prix,BOT,Kick Sauber,19,0.4657892565091828
+2024,22,Las Vegas Grand Prix,ALB,Williams,17,0.045410574882268406
+2024,22,Las Vegas Grand Prix,GAS,Alpine,3,-0.06921074349082801
+2024,23,Qatar Grand Prix,VER,Red Bull Racing,2,-1.0813793861839258
+2024,23,Qatar Grand Prix,LEC,Ferrari,5,-0.7996842105263227
+2024,23,Qatar Grand Prix,PIA,McLaren,4,-1.415952694454603
+2024,23,Qatar Grand Prix,RUS,Mercedes,1,-0.6484210526315763
+2024,23,Qatar Grand Prix,GAS,Alpine,11,-0.9093311718982022
+2024,23,Qatar Grand Prix,SAI,Ferrari,7,-0.6206052631578984
+2024,23,Qatar Grand Prix,ALO,Aston Martin,8,0.06863157894736105
+2024,23,Qatar Grand Prix,ZHO,Kick Sauber,12,0.1618684210526311
+2024,23,Qatar Grand Prix,MAG,Haas F1 Team,10,0.3291578947368521
+2024,23,Qatar Grand Prix,NOR,McLaren,3,-0.9098684210526358
+2024,23,Qatar Grand Prix,BOT,Kick Sauber,13,1.5252105263157887
+2024,23,Qatar Grand Prix,HAM,Mercedes,6,-0.1987368421052622
+2024,23,Qatar Grand Prix,TSU,RB,14,1.1142105263157873
+2024,23,Qatar Grand Prix,LAW,RB,17,1.0783157894736917
+2024,23,Qatar Grand Prix,ALB,Williams,16,1.3361157713562761
+2024,23,Qatar Grand Prix,HUL,Haas F1 Team,18,0.9276174183273582
+2024,23,Qatar Grand Prix,PER,Red Bull Racing,9,-0.06863157894736105
+2024,23,Qatar Grand Prix,STR,Aston Martin,15,3.412745989755919
+2024,24,Abu Dhabi Grand Prix,NOR,McLaren,1,-1.186613705292288
+2024,24,Abu Dhabi Grand Prix,SAI,Ferrari,3,-1.0481252178391571
+2024,24,Abu Dhabi Grand Prix,LEC,Ferrari,19,-0.8149930156371141
+2024,24,Abu Dhabi Grand Prix,HAM,Mercedes,16,-0.7829005070248769
+2024,24,Abu Dhabi Grand Prix,RUS,Mercedes,6,-0.5024115015704638
+2024,24,Abu Dhabi Grand Prix,VER,Red Bull Racing,4,-0.8590930266135075
+2024,24,Abu Dhabi Grand Prix,GAS,Alpine,5,-0.057602247627400516
+2024,24,Abu Dhabi Grand Prix,HUL,Haas F1 Team,7,0.04162309095210048
+2024,24,Abu Dhabi Grand Prix,ALO,Aston Martin,8,0.0
+2024,24,Abu Dhabi Grand Prix,PIA,McLaren,2,-0.6872695054712921
+2024,24,Abu Dhabi Grand Prix,ALB,Williams,18,0.11231378212706034
+2024,24,Abu Dhabi Grand Prix,TSU,RB,11,0.407509221013882
+2024,24,Abu Dhabi Grand Prix,ZHO,Kick Sauber,15,0.23365173511432147
+2024,24,Abu Dhabi Grand Prix,STR,Aston Martin,13,0.3883057617616288
+2024,24,Abu Dhabi Grand Prix,DOO,Alpine,17,0.5844621348238803
+2024,24,Abu Dhabi Grand Prix,MAG,Haas F1 Team,14,0.22091786916834621
+2024,24,Abu Dhabi Grand Prix,LAW,RB,12,0.04140577273803103
+2024,24,Abu Dhabi Grand Prix,BOT,Kick Sauber,9,-0.22017355955959772
+2024,24,Abu Dhabi Grand Prix,COL,Williams,20,0.00902875392617375
+2025,1,Australian Grand Prix,NOR,McLaren,1,-4.472052631578947
+2025,1,Australian Grand Prix,VER,Red Bull Racing,3,5.472662603678131
+2025,1,Australian Grand Prix,RUS,Mercedes,4,-1.752052631578934
+2025,1,Australian Grand Prix,ANT,Mercedes,16,-1.2510526315789576
+2025,1,Australian Grand Prix,ALB,Williams,6,7.085662603678131
+2025,1,Australian Grand Prix,STR,Aston Martin,13,-1.0845526315789442
+2025,1,Australian Grand Prix,HUL,Kick Sauber,17,7.5811626036781234
+2025,1,Australian Grand Prix,LEC,Ferrari,7,-0.6269999999999953
+2025,1,Australian Grand Prix,PIA,McLaren,2,-3.541552631578938
+2025,1,Australian Grand Prix,HAM,Ferrari,8,0.0
+2025,1,Australian Grand Prix,GAS,Alpine,9,-0.9730526315789518
+2025,1,Australian Grand Prix,TSU,Racing Bulls,5,8.365715235257085
+2025,1,Australian Grand Prix,OCO,Haas F1 Team,19,9.158162603678122
+2025,1,Australian Grand Prix,BEA,Haas F1 Team,20,
+2025,1,Australian Grand Prix,LAW,Red Bull Racing,18,4.757662603678128
+2025,1,Australian Grand Prix,BOR,Kick Sauber,15,5.7046626036781305
+2025,2,Chinese Grand Prix,PIA,McLaren,1,-0.8246749137800151
+2025,2,Chinese Grand Prix,NOR,McLaren,3,-0.769709707267566
+2025,2,Chinese Grand Prix,RUS,Mercedes,2,-0.6686238553883186
+2025,2,Chinese Grand Prix,VER,Red Bull Racing,4,-0.46775755563774624
+2025,2,Chinese Grand Prix,OCO,Haas F1 Team,11,-0.1426900175453767
+2025,2,Chinese Grand Prix,ANT,Mercedes,8,0.08177060301024142
+2025,2,Chinese Grand Prix,ALB,Williams,10,-0.009023580201258596
+2025,2,Chinese Grand Prix,BEA,Haas F1 Team,17,-1.462195014270037
+2025,2,Chinese Grand Prix,STR,Aston Martin,14,0.25358127343253045
+2025,2,Chinese Grand Prix,SAI,Williams,15,0.37205769323125537
+2025,2,Chinese Grand Prix,HAD,Racing Bulls,7,0.13315521654770635
+2025,2,Chinese Grand Prix,LAW,Red Bull Racing,20,0.05938370502570933
+2025,2,Chinese Grand Prix,DOO,Alpine,18,0.26006158371032484
+2025,2,Chinese Grand Prix,BOR,Kick Sauber,19,0.6648571428571444
+2025,2,Chinese Grand Prix,HUL,Kick Sauber,12,0.8580386839666119
+2025,2,Chinese Grand Prix,TSU,Racing Bulls,9,0.19398351278921666
+2025,2,Chinese Grand Prix,LEC,Ferrari,6,-0.33906227167798875
+2025,2,Chinese Grand Prix,HAM,Ferrari,5,-0.5438939934435041
+2025,2,Chinese Grand Prix,GAS,Alpine,16,0.0
+2025,3,Japanese Grand Prix,VER,Red Bull Racing,1,-0.49784537699770226
+2025,3,Japanese Grand Prix,NOR,McLaren,2,-0.3557559976722331
+2025,3,Japanese Grand Prix,PIA,McLaren,3,-0.4421025692749936
+2025,3,Japanese Grand Prix,LEC,Ferrari,4,-0.3114165439955343
+2025,3,Japanese Grand Prix,RUS,Mercedes,5,-0.4360829590370372
+2025,3,Japanese Grand Prix,ANT,Mercedes,6,-0.45006428389932296
+2025,3,Japanese Grand Prix,HAM,Ferrari,8,-0.09894340011257441
+2025,3,Japanese Grand Prix,HAD,Racing Bulls,7,-0.14482944539955156
+2025,3,Japanese Grand Prix,ALB,Williams,9,-0.1313145243582028
+2025,3,Japanese Grand Prix,BEA,Haas F1 Team,10,0.34791877394567905
+2025,3,Japanese Grand Prix,ALO,Aston Martin,12,0.21315972450774723
+2025,3,Japanese Grand Prix,TSU,Red Bull Racing,14,0.3959038529043255
+2025,3,Japanese Grand Prix,GAS,Alpine,11,0.0964645476265531
+2025,3,Japanese Grand Prix,SAI,Williams,15,-0.09646454762656731
+2025,3,Japanese Grand Prix,DOO,Alpine,19,0.5927964692885155
+2025,3,Japanese Grand Prix,HUL,Kick Sauber,16,0.809788654913234
+2025,3,Japanese Grand Prix,LAW,Racing Bulls,13,0.7258229496961803
+2025,3,Japanese Grand Prix,OCO,Haas F1 Team,18,0.6688098526070121
+2025,3,Japanese Grand Prix,BOR,Kick Sauber,17,0.929956317007921
+2025,3,Japanese Grand Prix,STR,Aston Martin,20,0.6041061340722251
+2025,4,Bahrain Grand Prix,PIA,McLaren,1,-0.796846970074796
+2025,4,Bahrain Grand Prix,RUS,Mercedes,3,-0.2530575576211902
+2025,4,Bahrain Grand Prix,NOR,McLaren,6,-0.49623505026585235
+2025,4,Bahrain Grand Prix,LEC,Ferrari,2,0.0025375759637569217
+2025,4,Bahrain Grand Prix,HAM,Ferrari,9,-0.0611880464049932
+2025,4,Bahrain Grand Prix,VER,Red Bull Racing,7,-0.10316574732406991
+2025,4,Bahrain Grand Prix,GAS,Alpine,4,-0.038720317695108974
+2025,4,Bahrain Grand Prix,OCO,Haas F1 Team,14,-0.0025375759637569217
+2025,4,Bahrain Grand Prix,TSU,Red Bull Racing,10,-0.21472448203651595
+2025,4,Bahrain Grand Prix,BEA,Haas F1 Team,20,0.277264895986562
+2025,4,Bahrain Grand Prix,ANT,Mercedes,5,-0.3960972093092181
+2025,4,Bahrain Grand Prix,ALB,Williams,15,0.6865589070976483
+2025,4,Bahrain Grand Prix,HAD,Racing Bulls,12,0.30237494705947654
+2025,4,Bahrain Grand Prix,DOO,Alpine,11,0.3424835697920656
+2025,4,Bahrain Grand Prix,ALO,Aston Martin,13,0.8825277770098552
+2025,4,Bahrain Grand Prix,LAW,Racing Bulls,17,-0.09798572605564004
+2025,4,Bahrain Grand Prix,STR,Aston Martin,19,1.0390166555797862
+2025,4,Bahrain Grand Prix,BOR,Kick Sauber,18,1.2655602628985179
+2025,4,Bahrain Grand Prix,SAI,Williams,8,0.7708737057202057
+2025,4,Bahrain Grand Prix,HUL,Kick Sauber,16,0.7430267851527361
+2025,5,Saudi Arabian Grand Prix,PIA,McLaren,2,-1.3635132783882682
+2025,5,Saudi Arabian Grand Prix,VER,Red Bull Racing,1,-1.3109171245421294
+2025,5,Saudi Arabian Grand Prix,LEC,Ferrari,4,-1.3016303110090064
+2025,5,Saudi Arabian Grand Prix,NOR,McLaren,10,-1.261616025294714
+2025,5,Saudi Arabian Grand Prix,RUS,Mercedes,3,-0.9717614468864468
+2025,5,Saudi Arabian Grand Prix,ANT,Mercedes,5,-0.69756272893774
+2025,5,Saudi Arabian Grand Prix,HAM,Ferrari,7,-0.6057715201465186
+2025,5,Saudi Arabian Grand Prix,SAI,Williams,6,0.00338415750914578
+2025,5,Saudi Arabian Grand Prix,ALB,Williams,11,-0.00338415750914578
+2025,5,Saudi Arabian Grand Prix,HAD,Racing Bulls,14,0.1768232604195532
+2025,5,Saudi Arabian Grand Prix,ALO,Aston Martin,13,0.0455804032767162
+2025,5,Saudi Arabian Grand Prix,LAW,Racing Bulls,12,-0.32109935897435093
+2025,5,Saudi Arabian Grand Prix,BEA,Haas F1 Team,15,0.022986721611715666
+2025,5,Saudi Arabian Grand Prix,OCO,Haas F1 Team,19,0.2735892857142943
+2025,5,Saudi Arabian Grand Prix,HUL,Kick Sauber,18,0.6392625461338497
+2025,5,Saudi Arabian Grand Prix,STR,Aston Martin,16,0.4341918498168553
+2025,5,Saudi Arabian Grand Prix,DOO,Alpine,17,0.8173841575091529
+2025,5,Saudi Arabian Grand Prix,BOR,Kick Sauber,20,0.7871158424908486
+2025,7,Emilia Romagna Grand Prix,VER,Red Bull Racing,2,-1.0771757551331547
+2025,7,Emilia Romagna Grand Prix,NOR,McLaren,4,-1.0678498775593255
+2025,7,Emilia Romagna Grand Prix,PIA,McLaren,1,-0.6880190294791646
+2025,7,Emilia Romagna Grand Prix,HAM,Ferrari,12,-0.5586108269262411
+2025,7,Emilia Romagna Grand Prix,ALB,Williams,7,-0.2165485683763393
+2025,7,Emilia Romagna Grand Prix,LEC,Ferrari,11,-0.518344907053006
+2025,7,Emilia Romagna Grand Prix,RUS,Mercedes,3,-0.08989998186011405
+2025,7,Emilia Romagna Grand Prix,SAI,Williams,6,-0.02612793646682121
+2025,7,Emilia Romagna Grand Prix,HAD,Racing Bulls,9,-0.0073891730737614125
+2025,7,Emilia Romagna Grand Prix,TSU,Red Bull Racing,20,0.0073891730737614125
+2025,7,Emilia Romagna Grand Prix,ALO,Aston Martin,5,0.513967102009687
+2025,7,Emilia Romagna Grand Prix,HUL,Kick Sauber,17,0.34186296590962684
+2025,7,Emilia Romagna Grand Prix,GAS,Alpine,10,0.642513678049454
+2025,7,Emilia Romagna Grand Prix,LAW,Racing Bulls,15,0.5571000181398773
+2025,7,Emilia Romagna Grand Prix,STR,Aston Martin,8,0.7138581950220413
+2025,7,Emilia Romagna Grand Prix,COL,Alpine,16,0.665396492824911
+2025,7,Emilia Romagna Grand Prix,BEA,Haas F1 Team,19,-0.26943124714341593
+2025,7,Emilia Romagna Grand Prix,BOR,Kick Sauber,14,0.6682519153579562
+2025,7,Emilia Romagna Grand Prix,ANT,Mercedes,13,0.1693754383740611
+2025,7,Emilia Romagna Grand Prix,OCO,Haas F1 Team,18,0.22711473004014238
+2025,8,Monaco Grand Prix,NOR,McLaren,1,-1.6579856591336295
+2025,8,Monaco Grand Prix,LEC,Ferrari,2,-1.8079761843034987
+2025,8,Monaco Grand Prix,PIA,McLaren,3,-1.2699278420926703
+2025,8,Monaco Grand Prix,VER,Red Bull Racing,4,-0.8763624429798256
+2025,8,Monaco Grand Prix,HAM,Ferrari,7,-0.7672257319158433
+2025,8,Monaco Grand Prix,HAD,Racing Bulls,5,0.8794570907948014
+2025,8,Monaco Grand Prix,OCO,Haas F1 Team,8,-0.09334132064022072
+2025,8,Monaco Grand Prix,LAW,Racing Bulls,9,-0.11020680731009236
+2025,8,Monaco Grand Prix,ALB,Williams,10,0.44485119116107796
+2025,8,Monaco Grand Prix,SAI,Williams,11,1.1844116247881544
+2025,8,Monaco Grand Prix,RUS,Mercedes,14,-0.6050337644051922
+2025,8,Monaco Grand Prix,BEA,Haas F1 Team,20,0.19894832180546018
+2025,8,Monaco Grand Prix,COL,Alpine,18,0.6480947770644718
+2025,8,Monaco Grand Prix,BOR,Kick Sauber,16,1.4283005792622703
+2025,8,Monaco Grand Prix,STR,Aston Martin,19,0.09334132064023493
+2025,8,Monaco Grand Prix,HUL,Kick Sauber,13,-0.4911059832837026
+2025,8,Monaco Grand Prix,TSU,Red Bull Racing,12,0.1387009685871874
+2025,8,Monaco Grand Prix,ANT,Mercedes,15,2.051543861713796
+2025,8,Monaco Grand Prix,ALO,Aston Martin,6,-0.28809144537348175
+2025,8,Monaco Grand Prix,GAS,Alpine,17,1.1069877754945736
+2025,9,Barcelona Grand Prix,PIA,McLaren,1,-1.0970935005569373
+2025,9,Barcelona Grand Prix,NOR,McLaren,2,-1.152385491026422
+2025,9,Barcelona Grand Prix,LEC,Ferrari,7,-0.785631867460836
+2025,9,Barcelona Grand Prix,RUS,Mercedes,4,-0.385370463952043
+2025,9,Barcelona Grand Prix,HUL,Kick Sauber,15,-0.14724484155308915
+2025,9,Barcelona Grand Prix,HAM,Ferrari,5,-0.7220398607101828
+2025,9,Barcelona Grand Prix,HAD,Racing Bulls,9,-0.17232530132321244
+2025,9,Barcelona Grand Prix,GAS,Alpine,8,0.5384593606093517
+2025,9,Barcelona Grand Prix,ALO,Aston Martin,10,0.09799653775726824
+2025,9,Barcelona Grand Prix,VER,Red Bull Racing,3,-0.8743324662230236
+2025,9,Barcelona Grand Prix,LAW,Racing Bulls,13,0.0
+2025,9,Barcelona Grand Prix,BOR,Kick Sauber,12,0.3298892580637727
+2025,9,Barcelona Grand Prix,TSU,Red Bull Racing,19,0.3738453255216143
+2025,9,Barcelona Grand Prix,SAI,Williams,17,0.24596038515829832
+2025,9,Barcelona Grand Prix,COL,Alpine,18,1.2620137791365664
+2025,9,Barcelona Grand Prix,OCO,Haas F1 Team,16,0.3648796795196887
+2025,9,Barcelona Grand Prix,BEA,Haas F1 Team,14,0.2879869592131854
+2025,9,Barcelona Grand Prix,ANT,Mercedes,6,-0.376771661476468
+2025,9,Barcelona Grand Prix,ALB,Williams,11,0.5739365535918068
+2025,10,Canadian Grand Prix,RUS,Mercedes,1,-1.1263310182860522
+2025,10,Canadian Grand Prix,VER,Red Bull Racing,2,-0.840768867816351
+2025,10,Canadian Grand Prix,ANT,Mercedes,4,-1.1122018688662507
+2025,10,Canadian Grand Prix,PIA,McLaren,3,-1.0549016116064678
+2025,10,Canadian Grand Prix,LEC,Ferrari,8,-0.8841740531226066
+2025,10,Canadian Grand Prix,HAM,Ferrari,5,-0.3274700809098334
+2025,10,Canadian Grand Prix,ALO,Aston Martin,6,0.04609143445762243
+2025,10,Canadian Grand Prix,HUL,Kick Sauber,11,0.03392076157112456
+2025,10,Canadian Grand Prix,OCO,Haas F1 Team,14,-0.04003246618425749
+2025,10,Canadian Grand Prix,SAI,Williams,16,-0.03613866443522795
+2025,10,Canadian Grand Prix,BEA,Haas F1 Team,13,-0.028080508633379964
+2025,10,Canadian Grand Prix,TSU,Red Bull Racing,18,0.1170294841366939
+2025,10,Canadian Grand Prix,COL,Alpine,10,0.3308082444864908
+2025,10,Canadian Grand Prix,BOR,Kick Sauber,15,0.5002330213959709
+2025,10,Canadian Grand Prix,GAS,Alpine,20,0.3412406107586037
+2025,10,Canadian Grand Prix,HAD,Racing Bulls,12,0.24124819947229525
+2025,10,Canadian Grand Prix,STR,Aston Martin,17,0.028080508633394174
+2025,10,Canadian Grand Prix,NOR,McLaren,7,-0.9542360034435546
+2025,10,Canadian Grand Prix,LAW,Racing Bulls,19,1.7717525155205038
+2025,10,Canadian Grand Prix,ALB,Williams,9,0.07753346790144633
+2025,11,Austrian Grand Prix,NOR,McLaren,1,-0.9618031184739237
+2025,11,Austrian Grand Prix,PIA,McLaren,3,-0.9036438129530922
+2025,11,Austrian Grand Prix,LEC,Ferrari,2,-0.7260212274291717
+2025,11,Austrian Grand Prix,HAM,Ferrari,4,-0.4053097572063109
+2025,11,Austrian Grand Prix,RUS,Mercedes,5,0.051268310097498215
+2025,11,Austrian Grand Prix,LAW,Racing Bulls,6,-0.12583209218696823
+2025,11,Austrian Grand Prix,ALO,Aston Martin,11,0.808262575236057
+2025,11,Austrian Grand Prix,BOR,Kick Sauber,8,-0.17152782300669855
+2025,11,Austrian Grand Prix,HUL,Kick Sauber,20,-0.2378310415273006
+2025,11,Austrian Grand Prix,OCO,Haas F1 Team,17,0.0
+2025,11,Austrian Grand Prix,BEA,Haas F1 Team,15,0.22789510189450368
+2025,11,Austrian Grand Prix,HAD,Racing Bulls,13,0.3195289737130622
+2025,11,Austrian Grand Prix,GAS,Alpine,10,0.35221525999723724
+2025,11,Austrian Grand Prix,STR,Aston Martin,16,0.28673551314348344
+2025,11,Austrian Grand Prix,COL,Alpine,14,0.3332158246499972
+2025,11,Austrian Grand Prix,TSU,Red Bull Racing,18,0.08029939325530222
+2025,11,Austrian Grand Prix,ALB,Williams,12,-0.5207243221597082
+2025,12,British Grand Prix,NOR,McLaren,3,-1.3688076923076977
+2025,12,British Grand Prix,PIA,McLaren,2,-0.9860000000000042
+2025,12,British Grand Prix,HUL,Kick Sauber,19,0.0
+2025,12,British Grand Prix,HAM,Ferrari,5,2.8289692102383555
+2025,12,British Grand Prix,VER,Red Bull Racing,1,-0.2641538461538602
+2025,12,British Grand Prix,GAS,Alpine,8,0.04069230769231069
+2025,12,British Grand Prix,STR,Aston Martin,17,4.860238441007581
+2025,12,British Grand Prix,ALB,Williams,13,-1.3402692307692377
+2025,12,British Grand Prix,ALO,Aston Martin,7,-0.34473076923077883
+2025,12,British Grand Prix,RUS,Mercedes,4,-3.1846882578586104
+2025,12,British Grand Prix,BEA,Haas F1 Team,18,0.3078076923076907
+2025,12,British Grand Prix,SAI,Williams,9,-0.18430769230769783
+2025,12,British Grand Prix,OCO,Haas F1 Team,14,-0.38611538461539396
+2025,12,British Grand Prix,LEC,Ferrari,6,3.4412769025460506
+2025,12,British Grand Prix,TSU,Red Bull Racing,11,0.6769615384615264
+2025,12,British Grand Prix,ANT,Mercedes,10,7.838773280602922
+2025,12,British Grand Prix,HAD,Racing Bulls,12,8.558000000000007
+2025,13,Belgian Grand Prix,PIA,McLaren,2,-1.1255334895916036
+2025,13,Belgian Grand Prix,NOR,McLaren,1,-49.50615681303566
+2025,13,Belgian Grand Prix,LEC,Ferrari,3,-0.9052320832671228
+2025,13,Belgian Grand Prix,VER,Red Bull Racing,4,-0.8961662760209776
+2025,13,Belgian Grand Prix,RUS,Mercedes,6,-0.4338325520419488
+2025,13,Belgian Grand Prix,ALB,Williams,5,0.0
+2025,13,Belgian Grand Prix,HAM,Ferrari,18,-0.2958983592880884
+2025,13,Belgian Grand Prix,LAW,Racing Bulls,9,-0.08603231765454211
+2025,13,Belgian Grand Prix,BOR,Kick Sauber,10,0.03083372397904327
+2025,13,Belgian Grand Prix,GAS,Alpine,13,0.3052009375496567
+2025,13,Belgian Grand Prix,BEA,Haas F1 Team,12,0.31546885428254257
+2025,13,Belgian Grand Prix,HUL,Kick Sauber,14,0.20827026060703702
+2025,13,Belgian Grand Prix,TSU,Red Bull Racing,7,0.3548337239790271
+2025,13,Belgian Grand Prix,STR,Aston Martin,16,0.24306697918322584
+2025,13,Belgian Grand Prix,OCO,Haas F1 Team,11,-0.01653348959160894
+2025,13,Belgian Grand Prix,ANT,Mercedes,19,0.36143653662801967
+2025,13,Belgian Grand Prix,ALO,Aston Martin,20,0.8912021094867271
+2025,13,Belgian Grand Prix,SAI,Williams,17,
+2025,13,Belgian Grand Prix,COL,Alpine,15,1.3244042189734841
+2025,13,Belgian Grand Prix,HAD,Racing Bulls,8,-47.04889759892988
+2025,14,Hungarian Grand Prix,NOR,McLaren,3,-1.1787360200348331
+2025,14,Hungarian Grand Prix,PIA,McLaren,2,-0.9769524672053649
+2025,14,Hungarian Grand Prix,RUS,Mercedes,4,-0.7561496477458576
+2025,14,Hungarian Grand Prix,LEC,Ferrari,1,-0.39473801310069234
+2025,14,Hungarian Grand Prix,ALO,Aston Martin,5,0.20720509883207683
+2025,14,Hungarian Grand Prix,BOR,Kick Sauber,7,0.5489121232040475
+2025,14,Hungarian Grand Prix,STR,Aston Martin,6,-0.24868902742596788
+2025,14,Hungarian Grand Prix,LAW,Racing Bulls,9,0.12415062486360284
+2025,14,Hungarian Grand Prix,VER,Red Bull Racing,8,-0.5294011516839845
+2025,14,Hungarian Grand Prix,ANT,Mercedes,15,-1.119529347249312
+2025,14,Hungarian Grand Prix,HAD,Racing Bulls,10,0.25333324708033444
+2025,14,Hungarian Grand Prix,HAM,Ferrari,12,-0.35611869708993993
+2025,14,Hungarian Grand Prix,HUL,Kick Sauber,18,0.4982884694751135
+2025,14,Hungarian Grand Prix,SAI,Williams,13,0.042790061292492965
+2025,14,Hungarian Grand Prix,ALB,Williams,19,0.27083127920212746
+2025,14,Hungarian Grand Prix,OCO,Haas F1 Team,17,-0.19457878345443191
+2025,14,Hungarian Grand Prix,TSU,Red Bull Racing,20,0.7525062238248381
+2025,14,Hungarian Grand Prix,COL,Alpine,14,-0.042790061292478754
+2025,14,Hungarian Grand Prix,GAS,Alpine,16,0.48707577557820514
+2025,14,Hungarian Grand Prix,BEA,Haas F1 Team,11,1.2816736215444706
+2025,15,Dutch Grand Prix,PIA,McLaren,1,-1.293070055845618
+2025,15,Dutch Grand Prix,VER,Red Bull Racing,3,-0.7616461733315276
+2025,15,Dutch Grand Prix,HAD,Racing Bulls,4,-0.47540499686093085
+2025,15,Dutch Grand Prix,RUS,Mercedes,5,-0.24306877795790172
+2025,15,Dutch Grand Prix,ALB,Williams,15,0.0009851423390472291
+2025,15,Dutch Grand Prix,BEA,Haas F1 Team,20,0.32699260389034634
+2025,15,Dutch Grand Prix,STR,Aston Martin,19,0.004975125012293802
+2025,15,Dutch Grand Prix,ALO,Aston Martin,10,-0.19205002119211656
+2025,15,Dutch Grand Prix,TSU,Red Bull Racing,12,0.4702479427348436
+2025,15,Dutch Grand Prix,OCO,Haas F1 Team,18,0.07767439943465604
+2025,15,Dutch Grand Prix,COL,Alpine,16,0.7408253952959427
+2025,15,Dutch Grand Prix,LAW,Racing Bulls,8,-0.0009851423390472291
+2025,15,Dutch Grand Prix,SAI,Williams,9,0.3008594623426717
+2025,15,Dutch Grand Prix,HUL,Kick Sauber,17,0.903181860985967
+2025,15,Dutch Grand Prix,BOR,Kick Sauber,13,0.7330501517786274
+2025,15,Dutch Grand Prix,ANT,Mercedes,11,-0.4191928195421042
+2025,15,Dutch Grand Prix,GAS,Alpine,14,0.39864306956667406
+2025,15,Dutch Grand Prix,NOR,McLaren,2,-1.626346907044919
+2025,15,Dutch Grand Prix,LEC,Ferrari,6,-0.4425875347236712
+2025,15,Dutch Grand Prix,HAM,Ferrari,7,-0.4804674952802088
+2025,16,Italian Grand Prix,VER,Red Bull Racing,1,-0.7459474761859042
+2025,16,Italian Grand Prix,NOR,McLaren,2,-0.4603716601779553
+2025,16,Italian Grand Prix,PIA,McLaren,3,-0.3601647103710093
+2025,16,Italian Grand Prix,LEC,Ferrari,4,-0.20514752890382226
+2025,16,Italian Grand Prix,RUS,Mercedes,5,-0.22397949618942903
+2025,16,Italian Grand Prix,HAM,Ferrari,10,-0.06671644782275621
+2025,16,Italian Grand Prix,ALB,Williams,14,-0.30890934664444103
+2025,16,Italian Grand Prix,BOR,Kick Sauber,7,0.14914520674807363
+2025,16,Italian Grand Prix,ANT,Mercedes,6,0.0
+2025,16,Italian Grand Prix,HAD,Racing Bulls,19,0.3642881198176582
+2025,16,Italian Grand Prix,SAI,Williams,13,0.42314558563928983
+2025,16,Italian Grand Prix,BEA,Haas F1 Team,11,-0.027727647532373112
+2025,16,Italian Grand Prix,TSU,Red Bull Racing,9,0.6012368742471352
+2025,16,Italian Grand Prix,LAW,Racing Bulls,18,-0.056820351268996205
+2025,16,Italian Grand Prix,OCO,Haas F1 Team,15,0.21456255871626695
+2025,16,Italian Grand Prix,GAS,Alpine,20,0.28983223906030275
+2025,16,Italian Grand Prix,COL,Alpine,17,0.6835938481875559
+2025,16,Italian Grand Prix,STR,Aston Martin,16,0.31294258933043295
+2025,16,Italian Grand Prix,ALO,Aston Martin,8,0.447847007411454
+2025,17,Azerbaijan Grand Prix,VER,Red Bull Racing,1,-0.8262234530175618
+2025,17,Azerbaijan Grand Prix,RUS,Mercedes,5,-0.6238769534700452
+2025,17,Azerbaijan Grand Prix,SAI,Williams,2,-0.00812761963426567
+2025,17,Azerbaijan Grand Prix,ANT,Mercedes,4,-0.536456531703621
+2025,17,Azerbaijan Grand Prix,LAW,Racing Bulls,3,0.0
+2025,17,Azerbaijan Grand Prix,TSU,Red Bull Racing,6,-0.24437994652406303
+2025,17,Azerbaijan Grand Prix,NOR,McLaren,7,0.10694638224576636
+2025,17,Azerbaijan Grand Prix,HAM,Ferrari,12,-0.10340916730325489
+2025,17,Azerbaijan Grand Prix,LEC,Ferrari,10,-0.051498701298697824
+2025,17,Azerbaijan Grand Prix,HAD,Racing Bulls,8,-0.31258342245988047
+2025,17,Azerbaijan Grand Prix,BOR,Kick Sauber,13,0.5866499619015002
+2025,17,Azerbaijan Grand Prix,BEA,Haas F1 Team,15,0.8511505729564419
+2025,17,Azerbaijan Grand Prix,ALB,Williams,19,-0.12082352941177987
+2025,17,Azerbaijan Grand Prix,OCO,Haas F1 Team,20,0.5965408708937474
+2025,17,Azerbaijan Grand Prix,ALO,Aston Martin,11,0.7011650114591674
+2025,17,Azerbaijan Grand Prix,HUL,Kick Sauber,17,0.747962261268114
+2025,17,Azerbaijan Grand Prix,STR,Aston Martin,14,1.2997087716870368
+2025,17,Azerbaijan Grand Prix,GAS,Alpine,18,1.21665187165776
+2025,17,Azerbaijan Grand Prix,COL,Alpine,16,1.1047915408461506
+2025,18,Singapore Grand Prix,RUS,Mercedes,1,-1.2039204518422792
+2025,18,Singapore Grand Prix,VER,Red Bull Racing,2,-1.2931915910346845
+2025,18,Singapore Grand Prix,NOR,McLaren,5,-1.1107432560517765
+2025,18,Singapore Grand Prix,PIA,McLaren,3,-1.0356731523492755
+2025,18,Singapore Grand Prix,ANT,Mercedes,4,-0.7546091473192718
+2025,18,Singapore Grand Prix,LEC,Ferrari,7,-0.8454132253086613
+2025,18,Singapore Grand Prix,ALO,Aston Martin,10,0.603508242485205
+2025,18,Singapore Grand Prix,HAM,Ferrari,6,-0.9153271791333566
+2025,18,Singapore Grand Prix,BEA,Haas F1 Team,9,-1.162829302227081
+2025,18,Singapore Grand Prix,SAI,Williams,18,0.6537281406742323
+2025,18,Singapore Grand Prix,HAD,Racing Bulls,8,0.5724077533812562
+2025,18,Singapore Grand Prix,TSU,Red Bull Racing,13,-0.7305464297443649
+2025,18,Singapore Grand Prix,STR,Aston Martin,15,1.39108297938391
+2025,18,Singapore Grand Prix,ALB,Williams,20,0.9385897936961243
+2025,18,Singapore Grand Prix,LAW,Racing Bulls,12,0.9624751746790992
+2025,18,Singapore Grand Prix,COL,Alpine,16,1.4129618890146531
+2025,18,Singapore Grand Prix,BOR,Kick Sauber,14,-0.22249197094056683
+2025,18,Singapore Grand Prix,OCO,Haas F1 Team,17,0.6818546236718106
+2025,18,Singapore Grand Prix,GAS,Alpine,19,0.6554811066693702
+2025,18,Singapore Grand Prix,HUL,Kick Sauber,11,0.22249197094056683
+2025,19,United States Grand Prix,VER,Red Bull Racing,1,-0.8130725381763426
+2025,19,United States Grand Prix,NOR,McLaren,2,-1.0415451819627606
+2025,19,United States Grand Prix,LEC,Ferrari,3,-0.8451166105341912
+2025,19,United States Grand Prix,HAM,Ferrari,5,-0.41650887094078826
+2025,19,United States Grand Prix,PIA,McLaren,6,-0.4359206297083489
+2025,19,United States Grand Prix,RUS,Mercedes,4,-0.29605924315734455
+2025,19,United States Grand Prix,TSU,Red Bull Racing,13,0.049618955318692315
+2025,19,United States Grand Prix,HUL,Kick Sauber,11,-0.08725491381798633
+2025,19,United States Grand Prix,BEA,Haas F1 Team,8,0.14886640455507916
+2025,19,United States Grand Prix,ALO,Aston Martin,10,0.22029402409948773
+2025,19,United States Grand Prix,LAW,Racing Bulls,12,0.26219113993043663
+2025,19,United States Grand Prix,STR,Aston Martin,19,0.29488794332488055
+2025,19,United States Grand Prix,ANT,Mercedes,7,-0.32603368145841216
+2025,19,United States Grand Prix,ALB,Williams,18,-0.049618955318692315
+2025,19,United States Grand Prix,OCO,Haas F1 Team,17,0.2959817962306346
+2025,19,United States Grand Prix,HAD,Racing Bulls,20,0.15102022396611403
+2025,19,United States Grand Prix,COL,Alpine,15,0.7183566350561108
+2025,19,United States Grand Prix,BOR,Kick Sauber,16,0.33261895531869357
+2025,19,United States Grand Prix,GAS,Alpine,14,0.9661705431182241
+2025,19,United States Grand Prix,SAI,Williams,9,-0.10411242456002867
+2025,20,Mexico City Grand Prix,NOR,McLaren,1,-0.6823760846756244
+2025,20,Mexico City Grand Prix,LEC,Ferrari,2,-0.3069656681567636
+2025,20,Mexico City Grand Prix,VER,Red Bull Racing,5,-0.4690262129377061
+2025,20,Mexico City Grand Prix,BEA,Haas F1 Team,9,-0.1577278784695153
+2025,20,Mexico City Grand Prix,PIA,McLaren,7,-0.4219353609964145
+2025,20,Mexico City Grand Prix,ANT,Mercedes,6,-0.19083566378883177
+2025,20,Mexico City Grand Prix,RUS,Mercedes,4,-0.13672538170504822
+2025,20,Mexico City Grand Prix,HAM,Ferrari,3,-0.18599527977791297
+2025,20,Mexico City Grand Prix,OCO,Haas F1 Team,11,-0.09276763522618126
+2025,20,Mexico City Grand Prix,BOR,Kick Sauber,16,0.1423334465759325
+2025,20,Mexico City Grand Prix,TSU,Red Bull Racing,10,0.290556086043793
+2025,20,Mexico City Grand Prix,ALB,Williams,17,0.2064579624273648
+2025,20,Mexico City Grand Prix,HAD,Racing Bulls,8,0.25757103709996443
+2025,20,Mexico City Grand Prix,STR,Aston Martin,19,0.4905988891382407
+2025,20,Mexico City Grand Prix,GAS,Alpine,18,0.8708870121592298
+2025,20,Mexico City Grand Prix,COL,Alpine,20,0.7420284666030312
+2025,20,Mexico City Grand Prix,SAI,Williams,12,0.06086566552833972
+2025,20,Mexico City Grand Prix,ALO,Aston Martin,14,-0.06086566552833972
+2025,20,Mexico City Grand Prix,HUL,Kick Sauber,13,0.9703673240157542
+2025,20,Mexico City Grand Prix,LAW,Racing Bulls,15,1.261248263541205
+2025,21,São Paulo Grand Prix,NOR,McLaren,1,-0.7355404077499941
+2025,21,São Paulo Grand Prix,ANT,Mercedes,2,-0.060346808389482476
+2025,21,São Paulo Grand Prix,VER,Red Bull Racing,19,-0.16559159951597735
+2025,21,São Paulo Grand Prix,RUS,Mercedes,6,-0.4186671683133909
+2025,21,São Paulo Grand Prix,PIA,McLaren,4,-0.6530733492753598
+2025,21,São Paulo Grand Prix,BEA,Haas F1 Team,8,-0.06133427878479836
+2025,21,São Paulo Grand Prix,LAW,Racing Bulls,7,-0.13963435201063135
+2025,21,São Paulo Grand Prix,HAD,Racing Bulls,5,0.28543844807099106
+2025,21,São Paulo Grand Prix,HUL,Kick Sauber,10,-0.745609476005697
+2025,21,São Paulo Grand Prix,GAS,Alpine,9,0.35478306197863674
+2025,21,São Paulo Grand Prix,ALB,Williams,12,-0.3702156588624206
+2025,21,São Paulo Grand Prix,OCO,Haas F1 Team,20,0.1551605999932093
+2025,21,São Paulo Grand Prix,SAI,Williams,15,0.6186782508198831
+2025,21,São Paulo Grand Prix,ALO,Aston Martin,11,0.5123222056950283
+2025,21,São Paulo Grand Prix,COL,Alpine,16,0.4019942618057968
+2025,21,São Paulo Grand Prix,STR,Aston Martin,14,0.060346808389482476
+2025,21,São Paulo Grand Prix,TSU,Red Bull Racing,17,0.6211451888412256
+2025,21,São Paulo Grand Prix,HAM,Ferrari,13,0.8045182000204107
+2025,22,Las Vegas Grand Prix,VER,Red Bull Racing,2,-0.6371019414245609
+2025,22,Las Vegas Grand Prix,RUS,Mercedes,4,-0.1820276682110631
+2025,22,Las Vegas Grand Prix,ANT,Mercedes,17,-0.6671362382166421
+2025,22,Las Vegas Grand Prix,LEC,Ferrari,9,-0.08621803848538434
+2025,22,Las Vegas Grand Prix,SAI,Williams,3,-0.11373204678636739
+2025,22,Las Vegas Grand Prix,HAD,Racing Bulls,8,-0.059781961514616455
+2025,22,Las Vegas Grand Prix,HUL,Kick Sauber,11,0.059781961514616455
+2025,22,Las Vegas Grand Prix,HAM,Ferrari,19,0.3460038002022401
+2025,22,Las Vegas Grand Prix,OCO,Haas F1 Team,13,0.14935517517625385
+2025,22,Las Vegas Grand Prix,BEA,Haas F1 Team,14,0.5187694751204077
+2025,22,Las Vegas Grand Prix,ALO,Aston Martin,7,1.0912751718559406
+2025,22,Las Vegas Grand Prix,TSU,Red Bull Racing,20,0.4244509293888541
+2025,22,Las Vegas Grand Prix,GAS,Alpine,10,0.7220237684239663
+2025,22,Las Vegas Grand Prix,LAW,Racing Bulls,6,0.33921803848538445
+2025,22,Las Vegas Grand Prix,COL,Alpine,15,1.2931216231687443
+2025,22,Las Vegas Grand Prix,ALB,Williams,16,-0.42691340146993184
+2025,22,Las Vegas Grand Prix,NOR,McLaren,1,-0.4623351073696682
+2025,22,Las Vegas Grand Prix,PIA,McLaren,5,-0.34431911480699284
+2025,23,Qatar Grand Prix,VER,Red Bull Racing,3,-0.6110436075811663
+2025,23,Qatar Grand Prix,PIA,McLaren,1,-0.9992148994472245
+2025,23,Qatar Grand Prix,SAI,Williams,7,-0.5047238043478188
+2025,23,Qatar Grand Prix,NOR,McLaren,2,-0.6741976745667984
+2025,23,Qatar Grand Prix,ANT,Mercedes,5,-0.9367708695652226
+2025,23,Qatar Grand Prix,RUS,Mercedes,4,-0.5971563043478199
+2025,23,Qatar Grand Prix,ALO,Aston Martin,8,0.14638543478261568
+2025,23,Qatar Grand Prix,LEC,Ferrari,10,-0.20515630434782395
+2025,23,Qatar Grand Prix,LAW,Racing Bulls,12,-0.8192913043478285
+2025,23,Qatar Grand Prix,TSU,Red Bull Racing,15,0.9393063924188283
+2025,23,Qatar Grand Prix,ALB,Williams,14,0.2213793589260149
+2025,23,Qatar Grand Prix,HAM,Ferrari,17,0.7082975407441978
+2025,23,Qatar Grand Prix,BOR,Kick Sauber,19,0.5258227454519897
+2025,23,Qatar Grand Prix,COL,Alpine,20,0.9753657225623726
+2025,23,Qatar Grand Prix,OCO,Haas F1 Team,16,1.1257346690614867
+2025,23,Qatar Grand Prix,GAS,Alpine,9,0.7354884498351169
+2025,23,Qatar Grand Prix,STR,Aston Martin,18,0.37833055509825897
+2025,23,Qatar Grand Prix,HAD,Racing Bulls,6,-0.5141456521739087
+2025,23,Qatar Grand Prix,BEA,Haas F1 Team,13,-0.14638543478261568
+2025,23,Qatar Grand Prix,HUL,Kick Sauber,11,1.0424259491133228
+2025,24,Abu Dhabi Grand Prix,VER,Red Bull Racing,1,-0.9086966297818577
+2025,24,Abu Dhabi Grand Prix,PIA,McLaren,3,-0.7319033931389356
+2025,24,Abu Dhabi Grand Prix,NOR,McLaren,2,-0.9881532479240889
+2025,24,Abu Dhabi Grand Prix,LEC,Ferrari,5,-0.9171160558804843
+2025,24,Abu Dhabi Grand Prix,RUS,Mercedes,4,-0.20816209640334193
+2025,24,Abu Dhabi Grand Prix,ALO,Aston Martin,6,0.212699466363091
+2025,24,Abu Dhabi Grand Prix,OCO,Haas F1 Team,8,-0.12751607618822902
+2025,24,Abu Dhabi Grand Prix,HAM,Ferrari,16,-0.3643009300101312
+2025,24,Abu Dhabi Grand Prix,HUL,Kick Sauber,18,0.17833754925730716
+2025,24,Abu Dhabi Grand Prix,STR,Aston Martin,15,-0.13841767885320166
+2025,24,Abu Dhabi Grand Prix,BOR,Kick Sauber,7,0.475699466363082
+2025,24,Abu Dhabi Grand Prix,BEA,Haas F1 Team,11,0.03006239586706272
+2025,24,Abu Dhabi Grand Prix,SAI,Williams,12,0.17384685331572314
+2025,24,Abu Dhabi Grand Prix,TSU,Red Bull Racing,10,0.23064192705811593
+2025,24,Abu Dhabi Grand Prix,ANT,Mercedes,14,-0.17665093008476163
+2025,24,Abu Dhabi Grand Prix,ALB,Williams,17,-0.03006239586707693
+2025,24,Abu Dhabi Grand Prix,HAD,Racing Bulls,9,0.36606239586706124
+2025,24,Abu Dhabi Grand Prix,LAW,Racing Bulls,13,0.39333825793603694
+2025,24,Abu Dhabi Grand Prix,GAS,Alpine,19,0.2515535980077317
+2025,24,Abu Dhabi Grand Prix,COL,Alpine,20,0.4015071979940785
+2026,1,Australian Grand Prix,RUS,Mercedes,1,-2.084216970288651
+2026,1,Australian Grand Prix,ANT,Mercedes,2,-2.1216793320010225
+2026,1,Australian Grand Prix,LEC,Ferrari,4,-1.2668246947002615
+2026,1,Australian Grand Prix,HAM,Ferrari,7,-1.2116581576134706
+2026,1,Australian Grand Prix,NOR,McLaren,6,-0.26661143900957995
+2026,1,Australian Grand Prix,VER,Red Bull Racing,20,-0.6229045424578743
+2026,1,Australian Grand Prix,BEA,Haas F1 Team,12,-0.20516131314248298
+2026,1,Australian Grand Prix,LIN,Racing Bulls,9,-0.03521614719731758
+2026,1,Australian Grand Prix,BOR,Audi,10,-0.042591524533904135
+2026,1,Australian Grand Prix,GAS,Alpine,14,-0.16422911244086436
+2026,1,Australian Grand Prix,OCO,Haas F1 Team,13,0.34635777002372947
+2026,1,Australian Grand Prix,ALB,Williams,15,1.407305612254845
+2026,1,Australian Grand Prix,LAW,Racing Bulls,8,0.6955541438968282
+2026,1,Australian Grand Prix,COL,Alpine,16,0.3313394643367502
+2026,1,Australian Grand Prix,SAI,Williams,21,1.0511325671488692
+2026,1,Australian Grand Prix,PER,Cadillac,18,3.2745954575421337
+2026,1,Australian Grand Prix,STR,Aston Martin,22,2.602593081303951
+2026,1,Australian Grand Prix,ALO,Aston Martin,17,1.897649808528186
+2026,1,Australian Grand Prix,BOT,Cadillac,19,2.058160441970216
+2026,1,Australian Grand Prix,HAD,Red Bull Racing,3,0.03521614719731758
+2026,2,Chinese Grand Prix,ANT,Mercedes,1,-1.8518803288015704
+2026,2,Chinese Grand Prix,RUS,Mercedes,2,-1.9132015277457128
+2026,2,Chinese Grand Prix,HAM,Ferrari,3,-1.2641464974596062
+2026,2,Chinese Grand Prix,LEC,Ferrari,4,-1.1630882523914892
+2026,2,Chinese Grand Prix,BEA,Haas F1 Team,10,-0.6013730481680568
+2026,2,Chinese Grand Prix,GAS,Alpine,7,-0.5868948900686064
+2026,2,Chinese Grand Prix,LAW,Racing Bulls,14,-0.09159691078873777
+2026,2,Chinese Grand Prix,HAD,Red Bull Racing,9,-0.1207452115468044
+2026,2,Chinese Grand Prix,SAI,Williams,17,0.5488043751240781
+2026,2,Chinese Grand Prix,COL,Alpine,12,0.17994964120164525
+2026,2,Chinese Grand Prix,HUL,Audi,11,0.3084438509936831
+2026,2,Chinese Grand Prix,LIN,Racing Bulls,15,0.09159691078873777
+2026,2,Chinese Grand Prix,BOT,Cadillac,19,1.5872766303537418
+2026,2,Chinese Grand Prix,OCO,Haas F1 Team,13,0.16682667627920011
+2026,2,Chinese Grand Prix,PER,Cadillac,21,1.7161396760806724
+2026,2,Chinese Grand Prix,VER,Red Bull Racing,8,-0.6287943389631181
+2026,2,Chinese Grand Prix,ALO,Aston Martin,18,1.3019981967015468
+2026,2,Chinese Grand Prix,STR,Aston Martin,20,1.730392201980834
+2026,3,Japanese Grand Prix,ANT,Mercedes,1,-1.9872820558290272
+2026,3,Japanese Grand Prix,PIA,McLaren,3,-1.4671572102244
+2026,3,Japanese Grand Prix,LEC,Ferrari,4,-1.1944305173674792
+2026,3,Japanese Grand Prix,RUS,Mercedes,2,-1.4342256269594174
+2026,3,Japanese Grand Prix,NOR,McLaren,5,-1.3470281208068542
+2026,3,Japanese Grand Prix,HAM,Ferrari,6,-1.2506884325377712
+2026,3,Japanese Grand Prix,GAS,Alpine,7,-0.6748772843171622
+2026,3,Japanese Grand Prix,VER,Red Bull Racing,11,-0.7076582096751736
+2026,3,Japanese Grand Prix,LAW,Racing Bulls,14,0.03926982833179693
+2026,3,Japanese Grand Prix,OCO,Haas F1 Team,12,-0.029152189715787813
+2026,3,Japanese Grand Prix,HUL,Audi,13,-0.4241234120291466
+2026,3,Japanese Grand Prix,HAD,Red Bull Racing,8,-0.39895305928099845
+2026,3,Japanese Grand Prix,BOR,Audi,9,0.20501069789702342
+2026,3,Japanese Grand Prix,LIN,Racing Bulls,10,0.029152189715787813
+2026,3,Japanese Grand Prix,SAI,Williams,16,0.3978018795624223
+2026,3,Japanese Grand Prix,COL,Alpine,15,0.247578638832195
+2026,3,Japanese Grand Prix,PER,Cadillac,19,1.43079717494021
+2026,3,Japanese Grand Prix,ALO,Aston Martin,21,2.23983491078927
+2026,3,Japanese Grand Prix,BOT,Cadillac,20,1.9226675813262801
+2026,3,Japanese Grand Prix,ALB,Williams,17,0.5152604581577549
+2026,3,Japanese Grand Prix,STR,Aston Martin,22,2.067876405709441
+2026,3,Japanese Grand Prix,BEA,Haas F1 Team,18,0.34995563647866845
+2026,4,Miami Grand Prix,ANT,Mercedes,1,-1.4713952816920397
+2026,4,Miami Grand Prix,NOR,McLaren,4,-2.2750103991328814
+2026,4,Miami Grand Prix,PIA,McLaren,7,-1.2403359295601462
+2026,4,Miami Grand Prix,RUS,Mercedes,5,-0.8439355922572673
+2026,4,Miami Grand Prix,VER,Red Bull Racing,2,-1.4307317864944054
+2026,4,Miami Grand Prix,HAM,Ferrari,6,-0.4544210310592405
+2026,4,Miami Grand Prix,COL,Alpine,8,-0.1763910781583462
+2026,4,Miami Grand Prix,LEC,Ferrari,3,-1.19531073386284
+2026,4,Miami Grand Prix,SAI,Williams,13,0.29728977209150287
+2026,4,Miami Grand Prix,ALB,Williams,15,0.5760392120454156
+2026,4,Miami Grand Prix,BEA,Haas F1 Team,12,0.6594513039397611
+2026,4,Miami Grand Prix,BOR,Audi,21,0.31035948188772977
+2026,4,Miami Grand Prix,OCO,Haas F1 Team,14,0.9388482809661696
+2026,4,Miami Grand Prix,LIN,Racing Bulls,16,0.9582990096636905
+2026,4,Miami Grand Prix,ALO,Aston Martin,17,1.1360627158317982
+2026,4,Miami Grand Prix,PER,Cadillac,20,1.870251978545511
+2026,4,Miami Grand Prix,STR,Aston Martin,18,2.1940459465374005
+2026,4,Miami Grand Prix,BOT,Cadillac,19,3.7636229435301374
+2026,4,Miami Grand Prix,HUL,Audi,10,-0.45787156466711565
+2026,4,Miami Grand Prix,LAW,Racing Bulls,11,-0.06484436701981622
+2026,4,Miami Grand Prix,GAS,Alpine,9,-0.19845899001273892
+2026,4,Miami Grand Prix,HAD,Red Bull Racing,22,0.06484436701981622
+2026,5,Canadian Grand Prix,ANT,Mercedes,2,-1.2237647058823597
+2026,5,Canadian Grand Prix,HAM,Ferrari,5,-0.9561947294637747
+2026,5,Canadian Grand Prix,VER,Red Bull Racing,6,-1.0922058823529568
+2026,5,Canadian Grand Prix,LEC,Ferrari,8,-0.9312424001040256
+2026,5,Canadian Grand Prix,HAD,Red Bull Racing,7,-0.6897424001040093
+2026,5,Canadian Grand Prix,COL,Alpine,10,-0.2078429858779458
+2026,5,Canadian Grand Prix,LAW,Racing Bulls,12,0.24369877636657122
+2026,5,Canadian Grand Prix,GAS,Alpine,14,-0.2508529411764613
+2026,5,Canadian Grand Prix,SAI,Williams,15,0.0
+2026,5,Canadian Grand Prix,BEA,Haas F1 Team,16,0.43817647058823184
+2026,5,Canadian Grand Prix,PIA,McLaren,4,-0.11285294117647027
+2026,5,Canadian Grand Prix,HUL,Audi,11,0.2816470588235376
+2026,5,Canadian Grand Prix,BOR,Audi,13,0.4004705882352937
+2026,5,Canadian Grand Prix,OCO,Haas F1 Team,17,1.374198776366569
+2026,5,Canadian Grand Prix,STR,Aston Martin,22,3.5842941176470617
+2026,5,Canadian Grand Prix,BOT,Cadillac,21,2.483422917595064
+2026,5,Canadian Grand Prix,PER,Cadillac,20,0.7991176470588215
+2026,5,Canadian Grand Prix,NOR,McLaren,3,-0.7902941176470648
+2026,5,Canadian Grand Prix,RUS,Mercedes,1,-1.8020659295157913
+2026,5,Canadian Grand Prix,ALO,Aston Martin,19,2.8203458351901105
+2026,5,Canadian Grand Prix,ALB,Williams,18,0.9342281881312715
+2026,6,Monaco Grand Prix,ANT,Mercedes,1,-1.9995090012915568
+2026,6,Monaco Grand Prix,HAM,Ferrari,3,-0.7318075870964691
+2026,6,Monaco Grand Prix,HAD,Red Bull Racing,5,0.14467254040816613
+2026,6,Monaco Grand Prix,PIA,McLaren,7,-0.6827820741669086
+2026,6,Monaco Grand Prix,LAW,Racing Bulls,10,-0.27896437619239123
+2026,6,Monaco Grand Prix,LIN,Racing Bulls,15,-0.251869043387984
+2026,6,Monaco Grand Prix,GAS,Alpine,9,-0.5427382093934909
+2026,6,Monaco Grand Prix,ALB,Williams,11,0.3009448529577412
+2026,6,Monaco Grand Prix,OCO,Haas F1 Team,17,0.41438472059583376
+2026,6,Monaco Grand Prix,ALO,Aston Martin,21,0.9844874693064156
+2026,6,Monaco Grand Prix,BOR,Audi,16,0.9331539513650711
+2026,6,Monaco Grand Prix,RUS,Mercedes,6,-0.1731922024810899
+2026,6,Monaco Grand Prix,HUL,Audi,13,0.24079516161410197
+2026,6,Monaco Grand Prix,COL,Alpine,14,0.0
+2026,6,Monaco Grand Prix,PER,Cadillac,18,0.7446340383923626
+2026,6,Monaco Grand Prix,SAI,Williams,12,-0.1190551470422605
+2026,6,Monaco Grand Prix,LEC,Ferrari,4,-1.4391443972406108
+2026,6,Monaco Grand Prix,STR,Aston Martin,22,0.8611797769987248
+2026,6,Monaco Grand Prix,NOR,McLaren,8,-0.7943282199175883
+2026,6,Monaco Grand Prix,BEA,Haas F1 Team,19,1.1421154898266082
+2026,6,Monaco Grand Prix,BOT,Cadillac,20,2.141750264288177
+2026,7,Barcelona Grand Prix,HAM,Ferrari,2,-2.121134246260951
+2026,7,Barcelona Grand Prix,RUS,Mercedes,1,-1.8422520097002035
+2026,7,Barcelona Grand Prix,NOR,McLaren,4,-1.7803725837207054
+2026,7,Barcelona Grand Prix,VER,Red Bull Racing,5,-1.7909205611839951
+2026,7,Barcelona Grand Prix,PIA,McLaren,7,-1.3921604916092463
+2026,7,Barcelona Grand Prix,HAD,Red Bull Racing,6,-1.0337944192453534
+2026,7,Barcelona Grand Prix,GAS,Alpine,14,0.025522544572709194
+2026,7,Barcelona Grand Prix,LAW,Racing Bulls,8,-0.025522544572709194
+2026,7,Barcelona Grand Prix,LIN,Racing Bulls,11,-0.17788727713647745
+2026,7,Barcelona Grand Prix,COL,Alpine,13,-0.08015915180909872
+2026,7,Barcelona Grand Prix,BOR,Audi,12,0.5099021173754039
+2026,7,Barcelona Grand Prix,SAI,Williams,16,0.7008408481909072
+2026,7,Barcelona Grand Prix,OCO,Haas F1 Team,17,0.8155238843728512
+2026,7,Barcelona Grand Prix,PER,Cadillac,19,1.648294419245346
+2026,7,Barcelona Grand Prix,LEC,Ferrari,10,-1.4549761156271614
+2026,7,Barcelona Grand Prix,ANT,Mercedes,3,-1.718627904416536
+2026,7,Barcelona Grand Prix,BEA,Haas F1 Team,15,0.9672042409545156
+2026,7,Barcelona Grand Prix,ALB,Williams,18,0.947914238587515
+2026,7,Barcelona Grand Prix,ALO,Aston Martin,22,2.135023884372842
+2026,7,Barcelona Grand Prix,HUL,Audi,9,0.19888393555721962
+2026,7,Barcelona Grand Prix,BOT,Cadillac,20,2.506894594768994
+2026,7,Barcelona Grand Prix,STR,Aston Martin,21,2.0185703133184063
+2026,8,Austrian Grand Prix,RUS,Mercedes,1,-1.1614336742686646
+2026,8,Austrian Grand Prix,VER,Red Bull Racing,5,-1.2140313179446025
+2026,8,Austrian Grand Prix,ANT,Mercedes,4,-1.3271164646533151
+2026,8,Austrian Grand Prix,PIA,McLaren,7,-0.9804967463434622
+2026,8,Austrian Grand Prix,HAM,Ferrari,3,-0.8003424331798072
+2026,8,Austrian Grand Prix,HAD,Red Bull Racing,8,-0.8631489020587537
+2026,8,Austrian Grand Prix,NOR,McLaren,6,-0.997858675135177
+2026,8,Austrian Grand Prix,LEC,Ferrari,2,-0.8306063419883003
+2026,8,Austrian Grand Prix,LAW,Racing Bulls,9,-0.23068103524069272
+2026,8,Austrian Grand Prix,LIN,Racing Bulls,10,-0.17833615585672646
+2026,8,Austrian Grand Prix,BOR,Audi,12,0.0
+2026,8,Austrian Grand Prix,HUL,Audi,14,0.018590949978047888
+2026,8,Austrian Grand Prix,GAS,Alpine,11,0.08153725534918976
+2026,8,Austrian Grand Prix,BEA,Haas F1 Team,13,0.7906787868497531
+2026,8,Austrian Grand Prix,COL,Alpine,16,0.3547821226540435
+2026,8,Austrian Grand Prix,OCO,Haas F1 Team,15,0.9012675155196916
+2026,8,Austrian Grand Prix,ALB,Williams,18,1.09141447822293
+2026,8,Austrian Grand Prix,ALO,Aston Martin,21,1.8672736799533851
+2026,8,Austrian Grand Prix,STR,Aston Martin,22,1.6098092777794761
+2026,8,Austrian Grand Prix,SAI,Williams,17,0.6444810848482518
+2026,8,Austrian Grand Prix,PER,Cadillac,19,1.2726215963382401
+2026,9,British Grand Prix,LEC,Ferrari,2,-1.5515292969571135
+2026,9,British Grand Prix,RUS,Mercedes,4,-1.5718690390194467
+2026,9,British Grand Prix,HAM,Ferrari,3,-1.4502280009194521
+2026,9,British Grand Prix,NOR,McLaren,6,-1.1559860382160991
+2026,9,British Grand Prix,HAD,Red Bull Racing,5,-0.6749812410135547
+2026,9,British Grand Prix,LAW,Racing Bulls,10,-0.24128253705120528
+2026,9,British Grand Prix,LIN,Racing Bulls,9,-0.09767119480625297
+2026,9,British Grand Prix,BOR,Audi,11,-0.06877604069136112
+2026,9,British Grand Prix,COL,Alpine,19,0.21430551857413604
+2026,9,British Grand Prix,GAS,Alpine,15,0.0687760406913469
+2026,9,British Grand Prix,PIA,McLaren,8,-0.7124491757451494
+2026,9,British Grand Prix,BEA,Haas F1 Team,13,0.8760378145021406
+2026,9,British Grand Prix,OCO,Haas F1 Team,17,0.9608848403032084
+2026,9,British Grand Prix,PER,Cadillac,20,1.3331694070052578
+2026,9,British Grand Prix,ANT,Mercedes,1,-2.1444747608253465
+2026,9,British Grand Prix,BOT,Cadillac,18,1.8631966750711229
+2026,9,British Grand Prix,SAI,Williams,14,0.7105246444951092
+2026,9,British Grand Prix,ALO,Aston Martin,21,2.879387021742758
+2026,9,British Grand Prix,STR,Aston Martin,22,3.0440187589864394
+2026,9,British Grand Prix,VER,Red Bull Racing,7,-0.8711060151289303
+2026,9,British Grand Prix,ALB,Williams,16,1.1120850754351466
+2026,9,British Grand Prix,HUL,Audi,12,0.5464707030428997
+2026,10,Belgian Grand Prix,ANT,Mercedes,1,-1.397873028516699
+2026,10,Belgian Grand Prix,LEC,Ferrari,4,-1.5246043632973283
+2026,10,Belgian Grand Prix,VER,Red Bull Racing,2,-1.6788781018720158
+2026,10,Belgian Grand Prix,HAM,Ferrari,5,-1.3911498693948658
+2026,10,Belgian Grand Prix,PIA,McLaren,6,-1.1861585764040115
+2026,10,Belgian Grand Prix,HAD,Red Bull Racing,21,-1.4494390509359931
+2026,10,Belgian Grand Prix,NOR,McLaren,13,-1.1340699982136897
+2026,10,Belgian Grand Prix,BOR,Audi,8,-0.469165312361298
+2026,10,Belgian Grand Prix,LIN,Racing Bulls,7,-0.7035976273400308
+2026,10,Belgian Grand Prix,COL,Alpine,11,0.0
+2026,10,Belgian Grand Prix,GAS,Alpine,10,-0.26260633434915803
+2026,10,Belgian Grand Prix,LAW,Racing Bulls,9,0.014271767522856749
+2026,10,Belgian Grand Prix,HUL,Audi,12,0.3778414235959815
+2026,10,Belgian Grand Prix,BEA,Haas F1 Team,14,0.3210609490639911
+2026,10,Belgian Grand Prix,ALB,Williams,15,0.8510957771005536
+2026,10,Belgian Grand Prix,SAI,Williams,19,0.14312189812798692
+2026,10,Belgian Grand Prix,OCO,Haas F1 Team,16,0.44705224205486616
+2026,10,Belgian Grand Prix,BOT,Cadillac,17,1.9103849586416857
+2026,10,Belgian Grand Prix,ALO,Aston Martin,22,3.583020278440145
+2026,10,Belgian Grand Prix,STR,Aston Martin,20,3.050020278440144
+2026,10,Belgian Grand Prix,PER,Cadillac,18,1.5397559503769003
+2026,11,Hungarian Grand Prix,NOR,McLaren,1,-1.6809971983661285
+2026,11,Hungarian Grand Prix,VER,Red Bull Racing,4,-1.470050612693754
+2026,11,Hungarian Grand Prix,ANT,Mercedes,7,-1.7675813476016629
+2026,11,Hungarian Grand Prix,LEC,Ferrari,2,-1.2741855637517858
+2026,11,Hungarian Grand Prix,HAM,Ferrari,5,-1.3398405584439814
+2026,11,Hungarian Grand Prix,HAD,Red Bull Racing,8,-0.940043838659335
+2026,11,Hungarian Grand Prix,RUS,Mercedes,6,-1.2625971909603493
+2026,11,Hungarian Grand Prix,LAW,Racing Bulls,11,-0.08306056242145132
+2026,11,Hungarian Grand Prix,HUL,Audi,10,0.17125995189678633
+2026,11,Hungarian Grand Prix,LIN,Racing Bulls,9,-0.12722874665389838
+2026,11,Hungarian Grand Prix,BOR,Audi,14,-0.3864342901833595
+2026,11,Hungarian Grand Prix,GAS,Alpine,12,0.23434012643335222
+2026,11,Hungarian Grand Prix,STR,Aston Martin,20,0.08306056242145132
+2026,11,Hungarian Grand Prix,ALO,Aston Martin,16,0.26301850609335986
+2026,11,Hungarian Grand Prix,COL,Alpine,13,0.4990990184835198
+2026,11,Hungarian Grand Prix,OCO,Haas F1 Team,15,0.7353982899720535
+2026,11,Hungarian Grand Prix,ALB,Williams,19,1.136965199475867
+2026,11,Hungarian Grand Prix,SAI,Williams,18,1.0961476269724812
+2026,11,Hungarian Grand Prix,BEA,Haas F1 Team,17,1.3301772256563567
+2026,11,Hungarian Grand Prix,PIA,McLaren,3,-1.41343204335719
+2026,11,Hungarian Grand Prix,PER,Cadillac,22,2.2705597148845698
+2026,11,Hungarian Grand Prix,BOT,Cadillac,21,1.854584440159286
+2026,12,Dutch Grand Prix,NOR,McLaren,1,-1.5737775557775535
+2026,12,Dutch Grand Prix,ANT,Mercedes,3,-1.5964988344988598
+2026,12,Dutch Grand Prix,RUS,Mercedes,2,-1.3759162504162532
+2026,12,Dutch Grand Prix,HAM,Ferrari,5,-1.5623328338328264
+2026,12,Dutch Grand Prix,LEC,Ferrari,6,-1.6934991674991835
+2026,12,Dutch Grand Prix,PIA,McLaren,4,-1.3954563371992919
+2026,12,Dutch Grand Prix,LAW,Red Bull Racing,8,-0.849115493998724
+2026,12,Dutch Grand Prix,HUL,Audi,13,-0.4733346749967353
+2026,12,Dutch Grand Prix,ALO,Aston Martin,18,0.03955527805528902
+2026,12,Dutch Grand Prix,GAS,Alpine,11,-0.16855971150187088
+2026,12,Dutch Grand Prix,TSU,Racing Bulls,12,-0.03955527805528902
+2026,12,Dutch Grand Prix,LIN,Racing Bulls,10,0.38866749916749654
+2026,12,Dutch Grand Prix,BOR,Audi,9,0.26133399933398493
+2026,12,Dutch Grand Prix,COL,Alpine,14,0.5828338328338276
+2026,12,Dutch Grand Prix,PER,Cadillac,22,1.5031673326673314
+2026,12,Dutch Grand Prix,SAI,Williams,17,0.8116465464755578
+2026,12,Dutch Grand Prix,ALB,Williams,16,1.4635949547446927
+2026,12,Dutch Grand Prix,BOT,Cadillac,21,1.656167332667323
+2026,12,Dutch Grand Prix,OCO,Haas F1 Team,15,0.72400116550115
+2026,12,Dutch Grand Prix,STR,Aston Martin,19,0.7952787212787058
+2026,13,Italian Grand Prix,ANT,Mercedes,19,-1.0568159971844864
+2026,13,Italian Grand Prix,RUS,Mercedes,2,-1.35960840662419
+2026,13,Italian Grand Prix,VER,Red Bull Racing,5,-0.8161914579933978
+2026,13,Italian Grand Prix,NOR,McLaren,8,-1.1828780193133923
+2026,13,Italian Grand Prix,PIA,McLaren,6,-1.0422151367808397
+2026,13,Italian Grand Prix,HAM,Ferrari,4,-0.8101712345819863
+2026,13,Italian Grand Prix,GAS,Alpine,1,-0.7957207113760489
+2026,13,Italian Grand Prix,LIN,Racing Bulls,9,-0.3508949463109161
+2026,13,Italian Grand Prix,COL,Alpine,7,-0.5502601399663263
+2026,13,Italian Grand Prix,TSU,Racing Bulls,15,0.0
+2026,13,Italian Grand Prix,BOR,Audi,10,0.10280202234113744
+2026,13,Italian Grand Prix,HUL,Audi,12,0.23185236799740494
+2026,13,Italian Grand Prix,SAI,Williams,13,0.4154299635778216
+2026,13,Italian Grand Prix,LAW,Red Bull Racing,22,-0.3769923959450381
+2026,13,Italian Grand Prix,BEA,Haas F1 Team,11,0.6081725584673165
+2026,13,Italian Grand Prix,OCO,Haas F1 Team,14,0.6302218742132624
+2026,13,Italian Grand Prix,ALB,Williams,20,0.3043354409998642
+2026,13,Italian Grand Prix,PER,Cadillac,17,1.8120340082601132
+2026,13,Italian Grand Prix,BOT,Cadillac,16,1.6799100645621365
+2026,13,Italian Grand Prix,STR,Aston Martin,18,1.9833804441853573
+2026,13,Italian Grand Prix,ALO,Aston Martin,21,1.1938098349463928
+2026,14,Spanish Grand Prix,ANT,Mercedes,2,-1.2570271298073266
+2026,14,Spanish Grand Prix,VER,Red Bull Racing,3,-1.4670060037152979
+2026,14,Spanish Grand Prix,NOR,McLaren,1,-1.6811818409111083
+2026,14,Spanish Grand Prix,LEC,Ferrari,5,-1.3404497049842377
+2026,14,Spanish Grand Prix,RUS,Mercedes,6,-1.3846543520685515
+2026,14,Spanish Grand Prix,LAW,Red Bull Racing,8,-0.3768181921408882
+2026,14,Spanish Grand Prix,COL,Alpine,9,0.10781504367130879
+2026,14,Spanish Grand Prix,PIA,McLaren,7,-0.7643738399814026
+2026,14,Spanish Grand Prix,LIN,Racing Bulls,10,0.15426231293633919
+2026,14,Spanish Grand Prix,HUL,Audi,11,-0.11503176777024748
+2026,14,Spanish Grand Prix,OCO,Haas F1 Team,13,0.3007948265089908
+2026,14,Spanish Grand Prix,GAS,Alpine,14,-0.13917729999275252
+2026,14,Spanish Grand Prix,BOR,Audi,12,-0.05637383998140422
+2026,14,Spanish Grand Prix,TSU,Racing Bulls,15,0.5227908731439328
+2026,14,Spanish Grand Prix,ALB,Williams,16,1.7360982865203312
+2026,14,Spanish Grand Prix,BEA,Haas F1 Team,22,0.05637383998140422
+2026,14,Spanish Grand Prix,ALO,Aston Martin,17,0.5766166085200268
+2026,14,Spanish Grand Prix,BOT,Cadillac,19,3.4347577720179743
+2026,14,Spanish Grand Prix,SAI,Williams,20,2.619233013937304
+2026,14,Spanish Grand Prix,PER,Cadillac,18,1.7354234222467824
+2026,14,Spanish Grand Prix,STR,Aston Martin,21,3.488875430742212
+2026,14,Spanish Grand Prix,HAM,Ferrari,4,-0.4067338791085149
+2026,15,Azerbaijan Grand Prix,RUS,Mercedes,1,-1.7870726555773473
+2026,15,Azerbaijan Grand Prix,VER,Red Bull Racing,8,-1.9427706303858798
+2026,15,Azerbaijan Grand Prix,HAD,Red Bull Racing,4,-1.4885216265169419
+2026,15,Azerbaijan Grand Prix,LEC,Ferrari,2,-1.064533475523973
+2026,15,Azerbaijan Grand Prix,ANT,Mercedes,16,-1.2378140722309894
+2026,15,Azerbaijan Grand Prix,HAM,Ferrari,6,-0.7141505423506516
+2026,15,Azerbaijan Grand Prix,LIN,Racing Bulls,15,0.1451792972505075
+2026,15,Azerbaijan Grand Prix,OCO,Haas F1 Team,13,-0.06922750886987217
+2026,15,Azerbaijan Grand Prix,BEA,Haas F1 Team,10,0.06922750886985796
+2026,15,Azerbaijan Grand Prix,SAI,Williams,14,0.2687679941474528
+2026,15,Azerbaijan Grand Prix,HUL,Audi,18,0.30052656665998256
+2026,15,Azerbaijan Grand Prix,LAW,Racing Bulls,11,0.08503848325960917
+2026,15,Azerbaijan Grand Prix,PIA,McLaren,3,-1.0235883474726961
+2026,15,Azerbaijan Grand Prix,PER,Cadillac,20,0.8028320278410348
+2026,15,Azerbaijan Grand Prix,BOR,Audi,17,0.27527470774938934
+2026,15,Azerbaijan Grand Prix,BOT,Cadillac,19,2.4489709356048337
+2026,15,Azerbaijan Grand Prix,COL,Alpine,9,-0.3925428872219072
+2026,15,Azerbaijan Grand Prix,GAS,Alpine,7,-0.7680428872218954
+2026,15,Azerbaijan Grand Prix,NOR,McLaren,5,-0.7860637913361188
+2026,15,Azerbaijan Grand Prix,ALB,Williams,12,0.19435189862575442
+2026,15,Azerbaijan Grand Prix,ALO,Aston Martin,21,2.8303421347201265
+2026,15,Azerbaijan Grand Prix,STR,Aston Martin,22,2.20815066813347
+2026,16,Bahrain Grand Prix (Malaysia),VER,Red Bull Racing,1,-2.2923394548640204
+2026,16,Bahrain Grand Prix (Malaysia),ANT,Mercedes,3,-1.1278413830683007
+2026,16,Bahrain Grand Prix (Malaysia),HAM,Ferrari,2,-1.98138712220684
+2026,16,Bahrain Grand Prix (Malaysia),LEC,Ferrari,4,-0.6554763716997201
+2026,16,Bahrain Grand Prix (Malaysia),HAD,Red Bull Racing,8,-1.2394991911723423
+2026,16,Bahrain Grand Prix (Malaysia),PIA,McLaren,6,-1.0739407559664187
+2026,16,Bahrain Grand Prix (Malaysia),LAW,Racing Bulls,11,-0.7427025380283112
+2026,16,Bahrain Grand Prix (Malaysia),ALO,Aston Martin,12,-0.9578619680876272
+2026,16,Bahrain Grand Prix (Malaysia),NOR,McLaren,5,-1.3364680286937443
+2026,16,Bahrain Grand Prix (Malaysia),LIN,Racing Bulls,22,0.09178954706388254
+2026,16,Bahrain Grand Prix (Malaysia),HUL,Audi,15,0.2560008088276504
+2026,16,Bahrain Grand Prix (Malaysia),STR,Aston Martin,14,-0.08163772566337002
+2026,16,Bahrain Grand Prix (Malaysia),COL,Alpine,21,0.7538695530449218
+2026,16,Bahrain Grand Prix (Malaysia),BEA,Haas F1 Team,16,0.49992140228330584
+2026,16,Bahrain Grand Prix (Malaysia),OCO,Haas F1 Team,17,0.08163772566335581
+2026,16,Bahrain Grand Prix (Malaysia),GAS,Alpine,9,0.33739512374813785
+2026,16,Bahrain Grand Prix (Malaysia),SAI,Williams,13,0.43163803191237093
+2026,16,Bahrain Grand Prix (Malaysia),BOR,Audi,10,0.8272168197911327
+2026,16,Bahrain Grand Prix (Malaysia),PER,Cadillac,20,1.8962508958755677
+2026,16,Bahrain Grand Prix (Malaysia),RUS,Mercedes,7,-0.7007625474628298
+2026,16,Bahrain Grand Prix (Malaysia),ALB,Williams,18,0.36905924403359336
+2026,16,Bahrain Grand Prix (Malaysia),BOT,Cadillac,19,34.919048476170474
+2026,17,Singapore Grand Prix,VER,Red Bull,1,-1.560845165129919
+2026,17,Singapore Grand Prix,LEC,Ferrari,2,-1.2744013273985217
+2026,17,Singapore Grand Prix,ANT,Mercedes,4,-1.0609030466172982
+2026,17,Singapore Grand Prix,NOR,McLaren,5,-1.0001598147299262
+2026,17,Singapore Grand Prix,PIA,McLaren,6,-0.9636702814231768
+2026,17,Singapore Grand Prix,HAM,Ferrari,3,-1.0109308244284705
+2026,17,Singapore Grand Prix,LAW,RB F1 Team,8,-0.2655848890665595
+2026,17,Singapore Grand Prix,HUL,Audi,10,-0.3459505101396019
+2026,17,Singapore Grand Prix,RUS,Mercedes,19,-0.9395585433312874
+2026,17,Singapore Grand Prix,HAD,Red Bull,22,-0.6125548555623652
+2026,17,Singapore Grand Prix,GAS,Alpine F1 Team,7,-0.02940611555008843
+2026,17,Singapore Grand Prix,BEA,Haas F1 Team,11,0.0765138440034292
+2026,17,Singapore Grand Prix,OCO,Haas F1 Team,12,0.2369945228701198
+2026,17,Singapore Grand Prix,SAI,Williams,13,0.6453744622003939
+2026,17,Singapore Grand Prix,LIN,RB F1 Team,9,0.5214451444376351
+2026,17,Singapore Grand Prix,ALO,Aston Martin,20,0.6121836421427957
+2026,17,Singapore Grand Prix,PER,Cadillac F1 Team,17,1.7578920231586466
+2026,17,Singapore Grand Prix,ALB,Williams,16,0.9182234499926665
+2026,17,Singapore Grand Prix,BOT,Cadillac F1 Team,18,2.839819309042497
+2026,17,Singapore Grand Prix,STR,Aston Martin,21,1.626186768833719
+2026,17,Singapore Grand Prix,COL,Alpine F1 Team,15,0.02940611555010264
+2026,17,Singapore Grand Prix,BOR,Audi,14,1.8209915488629633
+2026,18,United States Grand Prix,ANT,Mercedes,1,-1.4224755394737798
+2026,18,United States Grand Prix,LEC,Ferrari,4,-1.5132229524373457
+2026,18,United States Grand Prix,VER,Red Bull,2,-1.3094630850180096
+2026,18,United States Grand Prix,HAM,Ferrari,5,-1.3461515238659274
+2026,18,United States Grand Prix,NOR,McLaren,8,-1.3637473528411448
+2026,18,United States Grand Prix,HAD,Red Bull,3,-0.8294990624293206
+2026,18,United States Grand Prix,PIA,McLaren,7,-0.688582953161287
+2026,18,United States Grand Prix,RUS,Mercedes,6,-0.9062706430462271
+2026,18,United States Grand Prix,LAW,RB F1 Team,9,-0.028198790816375663
+2026,18,United States Grand Prix,GAS,Alpine F1 Team,10,0.028198790816375663
+2026,18,United States Grand Prix,HUL,Audi,11,-0.17951309751701672
+2026,18,United States Grand Prix,LIN,RB F1 Team,14,0.11760720323484009
+2026,18,United States Grand Prix,BOR,Audi,21,-0.06230588715477836
+2026,18,United States Grand Prix,OCO,Haas F1 Team,15,0.5998301690276406
+2026,18,United States Grand Prix,STR,Aston Martin,22,0.8423249977210361
+2026,18,United States Grand Prix,ALO,Aston Martin,12,0.34383192594805223
+2026,18,United States Grand Prix,ALB,Williams,17,1.2697816983193917
+2026,18,United States Grand Prix,SAI,Williams,16,1.0677901606283058
+2026,18,United States Grand Prix,PER,Cadillac F1 Team,18,1.6946320402160922
+2026,18,United States Grand Prix,BOT,Cadillac F1 Team,19,1.7869242458413623
+2026,18,United States Grand Prix,COL,Alpine F1 Team,20,0.42672219490316365
+2026,18,United States Grand Prix,BEA,Haas F1 Team,13,1.6712709270509123
+2026,19,Mexico City Grand Prix,VER,Red Bull,5,-0.9777218294397585
+2026,19,Mexico City Grand Prix,HAM,Ferrari,1,-0.97569396314438
+2026,19,Mexico City Grand Prix,ANT,Mercedes,4,-1.2384724901841935
+2026,19,Mexico City Grand Prix,LEC,Ferrari,3,-1.2235776123532247
+2026,19,Mexico City Grand Prix,NOR,McLaren,6,-1.1028148069306383
+2026,19,Mexico City Grand Prix,RUS,Mercedes,2,-1.134740684108408
+2026,19,Mexico City Grand Prix,LAW,RB F1 Team,22,0.07083343871383363
+2026,19,Mexico City Grand Prix,BOR,Audi,13,0.07261075664914074
+2026,19,Mexico City Grand Prix,HAD,Red Bull,7,-0.3631846263483993
+2026,19,Mexico City Grand Prix,HIR,Haas F1 Team,18,0.5617712228005871
+2026,19,Mexico City Grand Prix,ALB,Williams,16,1.455642513481564
+2026,19,Mexico City Grand Prix,SAI,Williams,15,0.7324691086107862
+2026,19,Mexico City Grand Prix,PIA,McLaren,12,-0.36849001054569896
+2026,19,Mexico City Grand Prix,HUL,Audi,10,0.13612935819482175
+2026,19,Mexico City Grand Prix,COL,Alpine F1 Team,11,-0.07083343871381942
+2026,19,Mexico City Grand Prix,PER,Cadillac F1 Team,20,0.9960450301773136
+2026,19,Mexico City Grand Prix,GAS,Alpine F1 Team,9,0.3891871479060427
+2026,19,Mexico City Grand Prix,LIN,RB F1 Team,8,-0.12700169078669887
+2026,19,Mexico City Grand Prix,BEA,Haas F1 Team,14,-0.1700367315097111
+2026,19,Mexico City Grand Prix,BOT,Cadillac F1 Team,21,1.8529399080082811
+2026,19,Mexico City Grand Prix,STR,Aston Martin,19,1.192157561536078
+2026,19,Mexico City Grand Prix,ALO,Aston Martin,17,1.5237647043932157
+2026,20,São Paulo Grand Prix,NOR,McLaren,1,-0.893911971830974
+2026,20,São Paulo Grand Prix,VER,Red Bull,21,-0.7309542253521073
+2026,20,São Paulo Grand Prix,HAD,Red Bull,5,-0.40616549295772586
+2026,20,São Paulo Grand Prix,RUS,Mercedes,7,-0.9923908450704175
+2026,20,São Paulo Grand Prix,ANT,Mercedes,2,-0.855411971830975
+2026,20,São Paulo Grand Prix,PIA,McLaren,10,-0.8476021126760429
+2026,20,São Paulo Grand Prix,LAW,RB F1 Team,3,-0.07958802816901311
+2026,20,São Paulo Grand Prix,LEC,Ferrari,14,-0.35795422535210264
+2026,20,São Paulo Grand Prix,HAM,Ferrari,20,-1.0522499999999866
+2026,20,São Paulo Grand Prix,HUL,Audi,4,0.07958802816902733
+2026,20,São Paulo Grand Prix,LIN,RB F1 Team,18,-0.2828626760563253
+2026,20,São Paulo Grand Prix,ALO,Aston Martin,8,0.3458133802816974
+2026,20,São Paulo Grand Prix,COL,Alpine F1 Team,13,0.5055739436619859
+2026,20,São Paulo Grand Prix,GAS,Alpine F1 Team,15,0.1707640845070557
+2026,20,São Paulo Grand Prix,ALB,Williams,9,0.7698345070422619
+2026,20,São Paulo Grand Prix,BOR,Audi,19,0.26070774647888584
+2026,20,São Paulo Grand Prix,BEA,Haas F1 Team,6,0.4838133802817026
+2026,20,São Paulo Grand Prix,PER,Cadillac F1 Team,22,1.4428345070422637
+2026,20,São Paulo Grand Prix,SAI,Williams,12,1.1204330985915618
+2026,20,São Paulo Grand Prix,CAM,Haas F1 Team,11,1.054179577464808
+2026,21,Las Vegas Grand Prix,VER,Red Bull,1,-0.07099999999999795
+2026,21,Las Vegas Grand Prix,NOR,McLaren,3,-0.0619999999999834
+2026,21,Las Vegas Grand Prix,PIA,McLaren,17,-0.17599999999998772
+2026,21,Las Vegas Grand Prix,ANT,Mercedes,6,-0.05080859727890186
+2026,21,Las Vegas Grand Prix,GAS,Alpine F1 Team,8,-0.08899999999999864
+2026,21,Las Vegas Grand Prix,COL,Alpine F1 Team,9,-0.032404298639448825
+2026,21,Las Vegas Grand Prix,HAM,Ferrari,11,0.0
+2026,21,Las Vegas Grand Prix,SAI,Williams,20,0.0730000000000075
+2026,21,Las Vegas Grand Prix,RUS,Mercedes,2,-0.08690429863945326
+2026,21,Las Vegas Grand Prix,LEC,Ferrari,10,-0.022999999999981924
+2026,21,Las Vegas Grand Prix,HUL,Audi,12,0.43409570136054754
+2026,21,Las Vegas Grand Prix,BOR,Audi,13,0.5905957013605416
+2026,21,Las Vegas Grand Prix,BEA,Haas F1 Team,22,0.4830000000000041
+2026,21,Las Vegas Grand Prix,LAW,RB F1 Team,7,0.30400000000000205
+2026,21,Las Vegas Grand Prix,HAD,Red Bull,4,-0.17880859727890197
+2026,21,Las Vegas Grand Prix,CAM,Haas F1 Team,15,1.4361914027210787
+2026,21,Las Vegas Grand Prix,STR,Aston Martin,21,2.169095701360547
+2026,21,Las Vegas Grand Prix,BOT,Cadillac F1 Team,19,1.8971914027210914
+2026,21,Las Vegas Grand Prix,ALO,Aston Martin,18,1.2920957013605516
+2026,21,Las Vegas Grand Prix,LIN,RB F1 Team,5,-0.11580859727889958
+2026,21,Las Vegas Grand Prix,PER,Cadillac F1 Team,16,1.074191402721084
+2026,22,Qatar Grand Prix,ANT,Mercedes,2,-1.9708169484264033
+2026,22,Qatar Grand Prix,RUS,Mercedes,1,-1.1636102195329983
+2026,22,Qatar Grand Prix,PIA,McLaren,4,-1.2379878325200764
+2026,22,Qatar Grand Prix,VER,Red Bull Racing,6,-1.1234523247961476
+2026,22,Qatar Grand Prix,NOR,McLaren,3,-1.5825540566988536
+2026,22,Qatar Grand Prix,HAM,Ferrari,9,-0.9972531907475002
+2026,22,Qatar Grand Prix,LEC,Ferrari,7,-1.3166362691552678
+2026,22,Qatar Grand Prix,HAD,Red Bull Racing,5,-1.21434326421587
+2026,22,Qatar Grand Prix,LAW,Racing Bulls,10,0.033305289992057396
+2026,22,Qatar Grand Prix,BOR,Audi,13,-0.05209519651833716
+2026,22,Qatar Grand Prix,BEA,Haas F1 Team,11,-0.03330528999207161
+2026,22,Qatar Grand Prix,HUL,Audi,15,-0.16718536947902862
+2026,22,Qatar Grand Prix,COL,Alpine,14,0.20161156596634555
+2026,22,Qatar Grand Prix,GAS,Alpine,12,0.11875440409724547
+2026,22,Qatar Grand Prix,SAI,Williams,16,0.5414765888473738
+2026,22,Qatar Grand Prix,CAM,Haas F1 Team,18,0.6923599334223525
+2026,22,Qatar Grand Prix,ALB,Williams,17,0.8385663961485648
+2026,22,Qatar Grand Prix,PER,Cadillac,22,2.275393710972992
+2026,22,Qatar Grand Prix,BOT,Cadillac,21,2.7056187615603307
+2026,22,Qatar Grand Prix,ALO,Aston Martin,19,0.7505088503635875
+2026,22,Qatar Grand Prix,STR,Aston Martin,20,1.7527354094082455
+2026,22,Qatar Grand Prix,LIN,Racing Bulls,8,1.236698810558181
+2026,23,Abu Dhabi Grand Prix,VER,Red Bull Racing,4,-1.4015226100122646
+2026,23,Abu Dhabi Grand Prix,PIA,McLaren,5,-1.846604506861766
+2026,23,Abu Dhabi Grand Prix,ANT,Mercedes,2,-1.7232574382318688
+2026,23,Abu Dhabi Grand Prix,RUS,Mercedes,3,-1.4752662147071902
+2026,23,Abu Dhabi Grand Prix,NOR,McLaren,7,-1.8099308066525737
+2026,23,Abu Dhabi Grand Prix,HAM,Ferrari,6,-1.180953783582254
+2026,23,Abu Dhabi Grand Prix,LEC,Ferrari,8,-0.9478919457648658
+2026,23,Abu Dhabi Grand Prix,HAD,Red Bull Racing,1,-1.1372926680050455
+2026,23,Abu Dhabi Grand Prix,GAS,Alpine,11,-0.6910680770552915
+2026,23,Abu Dhabi Grand Prix,BEA,Haas F1 Team,14,0.03784675705855989
+2026,23,Abu Dhabi Grand Prix,COL,Alpine,13,0.1203617688026668
+2026,23,Abu Dhabi Grand Prix,HUL,Audi,12,-0.035459728824321246
+2026,23,Abu Dhabi Grand Prix,LAW,Racing Bulls,10,0.0
+2026,23,Abu Dhabi Grand Prix,SAI,Williams,15,0.4339778410900692
+2026,23,Abu Dhabi Grand Prix,CAM,Haas F1 Team,18,0.17383640224993258
+2026,23,Abu Dhabi Grand Prix,ALO,Aston Martin,19,0.5006112705673615
+2026,23,Abu Dhabi Grand Prix,ALB,Williams,17,0.3185923068849519
+2026,23,Abu Dhabi Grand Prix,STR,Aston Martin,20,0.711685484656357
+2026,23,Abu Dhabi Grand Prix,PER,Cadillac,22,1.7011046307336528
+2026,23,Abu Dhabi Grand Prix,BOR,Audi,16,0.5405723890187204
+2026,23,Abu Dhabi Grand Prix,BOT,Cadillac,21,1.0588311171958935

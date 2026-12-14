@@ -23,7 +23,7 @@ predictions, standings, race analysis, the calendar, and the news, with a
 
 | Model | Scored against reality |
 |---|---|
-| Strategy engine (stop count) | **16/23** races match the field's dominant strategy over the full 2026 season (walk-forward: the whole engine rebuilt before each race from earlier races only; official stint caps applied): **level with the dumb baselines**: calling one stop every time, or repeating what the field did at this circuit last time, also score 16/23. Each component (safety-car model, tyre cliff, per-stop penalty) earns one or two races in ablation ([§27](docs/METHODOLOGY.md)). On the old cars the engine beats that baseline (41/65 vs 37/65). Of two pre-registered strategy calls, Abu Dhabi was right to the exact tyres; Qatar missed a stint cap nobody entered ([§18](docs/METHODOLOGY.md)–[§25](docs/METHODOLOGY.md)) |
+| Strategy engine (stop count) | A **multi-car forecaster** that races the whole field with traffic, from pre-race inputs only, matches the field's stop count in **18/23** races of 2026 (walk-forward), the first strategy model here to beat the baselines (always one stop, and the field here last time: 16/23; the single-car engine: 16/23). It also led on the 2024–25 development seasons (26/41 vs 24). Small margins, held twice ([§28](docs/METHODOLOGY.md), [§29](docs/METHODOLOGY.md)) |
 | Podium model | ROC-AUC **0.939** forward-tested on all 23 races of 2026, hitting **44 of 69** podium slots against the naive grid baseline's 41, after fixing a team-form feature that leaked same-race results (it had *cost* three slots); across five pre-registered calls the two are level at **8/15**. All published, [§12](docs/METHODOLOGY.md), [§26](docs/METHODOLOGY.md) |
 | Degradation model | **0.043 s/lap** MAE, walk-forward over all 23 races of 2026: each race predicted by an engine rebuilt from earlier races only, plus that weekend's practice. The 2026-aware blend **failed** its pre-registered probation as originally specified (−0.3% vs the old-car prior on rounds 17–23); the revised version passes (+2.0%) but helped choose itself, so it is not claimed as a clean pass ([§7](docs/METHODOLOGY.md), [§25](docs/METHODOLOGY.md), [§26](docs/METHODOLOGY.md)) |
 | LSTM next-lap forecast | **+7.5%** vs exponential smoothing over **all 23 unseen 2026 races, better in 22** (+12.5% and 23/23 vs repeating the last lap; +8.5% on the held-out 2025 split) ([§27](docs/METHODOLOGY.md)) |
@@ -111,7 +111,7 @@ Two processes — the API and the frontend. **Backend:**
 ```bash
 py -3.12 -m venv .venv && .venv\Scripts\Activate.ps1   # (or python3.12 -m venv on unix)
 pip install -e ".[app,dev]" scikit-learn   # scikit-learn powers the outcome predictor
-pytest                                     # 279 no-network tests (network ones opt-in via -m network)
+pytest                                     # 288 no-network tests (network ones opt-in via -m network)
 uvicorn f1se.api:app --reload              # REST API + Swagger at localhost:8000/docs
 pip install -e ".[models]"                 # optional: torch etc. to retrain the LSTM (heavy)
 ```
