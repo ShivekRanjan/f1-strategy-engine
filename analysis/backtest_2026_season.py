@@ -98,7 +98,10 @@ def main() -> None:
         eng = replace(base, deg_model_2026=loo,
                       stint_caps=AvoidancePrior().track_caps(era_loo))
         temp = track_temp(2026, int(rnd))
-        rec = eng.recommend(track, season=2026, n_runs=3000, track_temp=temp)["best"]
+        from f1se.data.race_rules import max_stint_laps   # official caps (Qatar)
+        cap = max_stint_laps(2026, str(race["event_name"].iloc[0]))
+        rec = eng.recommend(track, season=2026, n_runs=3000, track_temp=temp,
+                            max_stint_laps=cap, max_stops=3 if cap else 2)["best"]
 
         # Degradation: actual (this race) vs leave-one-out model, per compound.
         slopes = fit_stint_slopes(race.assign(race=track))

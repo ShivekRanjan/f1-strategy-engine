@@ -206,5 +206,12 @@
       "RUS": 4,
       "HAD": 8
     }
+  },
+  "strategy_result": {
+    "field_stops": 2,
+    "winner": "VER",
+    "winner_stops": 2,
+    "matches_field": true,
+    "matches_winner": true
   }
 }

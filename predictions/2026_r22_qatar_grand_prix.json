@@ -204,5 +204,12 @@
       "RUS": 2,
       "NOR": 5
     }
+  },
+  "strategy_result": {
+    "field_stops": 2,
+    "winner": "ANT",
+    "winner_stops": 2,
+    "matches_field": false,
+    "matches_winner": false
   }
 }
