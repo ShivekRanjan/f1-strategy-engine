@@ -204,9 +204,10 @@ and the frontend build on every push.
 
 The 2026 season is handled across the regulation reset (era shrinkage +
 recency weighting) and validated the honest way: a leave-one-race-out season
-backtest — 14 of 21 races match the field's stop count. Wear prediction
-improved 28% across METHODOLOGY §19–22 (including practice long runs) without
-moving that number; the remaining misses come from compound pace and the cliff. A temperature prior
+backtest over the full season — 16 of 23 races match the field's stop count,
+level with simply calling one stop every time, while wear prediction improved 30%
+(METHODOLOGY §19–25). The stop count is the open problem, and 2027 is the
+first season it can be developed on one year and tested on the next. A temperature prior
 once credited with fixing over-stopping turned out to have no effect on races it
 wasn't tuned on, and was removed (METHODOLOGY §17).
 
