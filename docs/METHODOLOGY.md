@@ -1500,3 +1500,26 @@ and cost 2023–25 three races. Kept: the Qatar stint caps of 2023 (18 laps) and
 Pit loss is the same in both eras (22.6 s median), and misses are no more
 common in safety-car races, so neither explains the 2026 over-stops.
 
+---
+
+## 25. Season's end — the verdicts
+
+| Pre-registered or deferred | Result |
+|---|---|
+| Podium calls (5 races) | model **8/15**, grid baseline **8/15** — a tie |
+| Strategy calls (Qatar, Abu Dhabi) | Qatar **missed**: Pirelli capped stints at 27 laps on 23 Nov and the cap was never entered before the call locked. Abu Dhabi **correct**, S-M-S, the winner's exact tyres |
+| Era-shrinkage probation (§17, rounds 17–23) | the blend as pre-registered **fails** (−0.3% vs the old-car prior); the version adopted on 23 Nov passes (+2.0%) but helped choose itself on rounds 17–21. Clean evidence for it is two races (+7.5%) |
+| Safety-car transferability (§14, 23 races) | full SC: no era difference (−20%, intervals overlap). **SC + VSC: +60%, intervals disjoint** — now acted on |
+
+**The VSC fix.** 2026 VSCs ran at 1.93× the pooled rate. Each track keeps its
+own pattern, scaled by that measured ratio for current-era sims
+(`vsc_era_ratio`); the full-SC rate stays pooled. No 2026 stop count changed.
+The sensitivity path had been dropping the VSC and red-flag states whenever it
+rescaled the SC risk; fixed in the same change.
+
+**Season backtest, 23 races, official caps applied:** stop count **16/23**,
+level with "always one stop" (16/23); winner's stop count 14/23; exact tyres
+8/23; wear error 0.038 s/lap. For 2027, the regulations carry over, so 2026
+becomes the same-era prior and the strategy fixes of §19–24 can be developed on
+2026 and tested on 2027, the separation this season never had.
+

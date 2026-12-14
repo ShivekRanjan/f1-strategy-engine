@@ -127,8 +127,10 @@ cron + a boot warm-up thread cover the free tier's cold starts.
       LSTM figure that was the best of eleven races rather than the mean, and an
       ingest path that silently dropped seasons
 
-**Remaining:** the safety-car transferability re-run is blocked until the 2026
-season ends. A second hand-written NLU evaluation set is
+**Remaining:** the 2026 season is closed out (METHODOLOGY §25). The strategy
+engine ties "always one stop" on 2026 stop counts, so 2027 is the first season
+where strategy fixes can be developed on one season and tested on the next. A
+second hand-written NLU evaluation set is
 needed before four queued parser improvements can be judged honestly — the
 first set has been used for decisions and no longer measures quality.
 
@@ -190,14 +192,14 @@ f1-strategy-engine/
 ├── data/processed/        # small committed datasets (app + CI run offline)
 ├── analysis/              # EDA + phase scripts + 2026 backtests
 ├── docs/METHODOLOGY.md    # the receipts — every accepted/rejected model
-└── tests/                 # 274 no-network tests; network ones opt-in
+└── tests/                 # 276 no-network tests; network ones opt-in
 ```
 
 ## Where things stand
 
 **v2.0.0 is tagged, released, and live** (August 2026): the validated engine
 (degradation + priors + LSTM + Monte-Carlo optimiser), the FastAPI service, and
-a 13-view React app — 274 no-network tests green, CI runs both the Python suite
+a 13-view React app — 276 no-network tests green, CI runs both the Python suite
 and the frontend build on every push.
 
 The 2026 season is handled across the regulation reset (era shrinkage +
@@ -208,9 +210,8 @@ moving that number; the remaining misses come from compound pace and the cliff. 
 once credited with fixing over-stopping turned out to have no effect on races it
 wasn't tuned on, and was removed (METHODOLOGY §17).
 
-**Open work is model work, not shipping work.** The safety-car transferability
-re-run waits for the season to finish, and the
-NLU queue waits on a fresh evaluation set. Nothing is blocked on engineering.
+**Open work is model work, not shipping work.** The strategy stop count needs
+2027 to test against, and the NLU queue waits on a fresh evaluation set. Nothing is blocked on engineering.
 
 **On keeping this file true.** It was a month stale before anyone noticed —
 still describing a nine-view app that had not been deployed, at 136 tests.

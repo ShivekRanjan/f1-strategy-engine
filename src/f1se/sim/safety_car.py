@@ -320,3 +320,21 @@ def safety_car_summary(status: pd.DataFrame) -> dict:
         "total_race_laps": total_race_laps,
         "pct_races_with_sc": 100.0 * races_with_sc / n_races if n_races else 0.0,
     }
+
+
+def vsc_era_ratio(status: pd.DataFrame, min_year: int) -> float:
+    """VSC hazard from ``min_year`` on, relative to the pooled hazard.
+
+    The per-track models pool every season. Over all of 2026 the VSC rate ran
+    about twice the pooled one, with intervals clear of each other, while the
+    full-SC rate did not move; this ratio carries that shift into
+    current-era sims without giving up each track's own pattern. 1.0 when
+    there is no current-era data.
+    """
+    era = status[status["year"] >= min_year]
+    if era.empty:
+        return 1.0
+    e, a = vsc_summary(era), vsc_summary(status)
+    if not e["total_race_laps"] or not a["total_race_laps"] or not a["n_periods"]:
+        return 1.0
+    return float((e["n_periods"] / e["total_race_laps"]) / (a["n_periods"] / a["total_race_laps"]))

@@ -28,7 +28,7 @@ from f1se.models.degradation import DegradationModel, fit_linear_baseline
 from f1se.models.overtaking import OvertakingPrior
 from f1se.models.thermal import ThermalPrior
 from f1se.sim.optimize import recommend_strategy
-from f1se.sim.safety_car import SafetyCarModel, calibrate_per_track
+from f1se.sim.safety_car import SafetyCarModel, calibrate_per_track, vsc_era_ratio
 from f1se.sim.simulate import Strategy, pace_fn_from_model, simulate_race
 
 DEFAULT_PIT_LOSS_S = 21.0
@@ -69,6 +69,8 @@ class StrategyEngine:
     # and era; None plans every stint on a new set (the original behaviour).
     start_age: dict | None = None
     start_age_2026: dict | None = None
+    # Current-era VSC hazard relative to the pooled one (measured, §25).
+    vsc_scale_2026: float = 1.0
     stint_caps_min_year: int = 2026
 
     # ---- construction --------------------------------------------------------
@@ -115,11 +117,13 @@ class StrategyEngine:
 
         sc_models: dict[str, SafetyCarModel] = {}
         global_sc = SafetyCarModel()
+        vsc_scale_2026 = 1.0
         status_fp = data_dir / "track_status.parquet"
         if status_fp.exists():
             status = pd.read_parquet(status_fp)
             sc_models = calibrate_per_track(status)
             global_sc = SafetyCarModel.from_track_status(status)
+            vsc_scale_2026 = vsc_era_ratio(status, 2026)
 
         pit_by_track: dict[str, float] = {}
         global_pit = DEFAULT_PIT_LOSS_S
@@ -178,6 +182,7 @@ class StrategyEngine:
             deg_model_2026=deg_model_2026,
             total_laps_by_track={str(k): int(v) for k, v in total_laps.items()},
             sc_models=sc_models,
+            vsc_scale_2026=vsc_scale_2026,
             pit_loss_by_track=pit_by_track,
             stint_limits=limits,
             set_limits=set_limits,
@@ -205,14 +210,23 @@ class StrategyEngine:
             raise KeyError(f"unknown track: {track!r}")
         return self.total_laps_by_track[track]
 
-    def _sc_model(self, track: str, scale: float = 1.0) -> SafetyCarModel:
-        """The track's calibrated SC hazard, optionally scaled (0 = no safety car,
-        2 = doubled risk) — used for 'what would change this call' sensitivity."""
+    def _sc_model(self, track: str, scale: float = 1.0, season: int | None = None) -> SafetyCarModel:
+        """The track's calibrated neutralisation hazards, for this era and scale.
+
+        ``scale`` multiplies every neutralisation (0 = assume none, 2 = double)
+        for 'what would change this call' sensitivity. It used to rebuild the
+        model from the SC rate alone, silently dropping the VSC and red flag.
+        For a current-era race the VSC hazard is scaled by ``vsc_scale_2026``:
+        over the full 2026 season VSCs ran far above the pooled rate, with
+        disjoint intervals, while the full-SC rate did not move (METHODOLOGY §25).
+        """
+        from dataclasses import replace as _replace
         sc = self.sc_models.get(track, self.global_sc)
-        if scale == 1.0:
+        vsc = sc.vsc_prob_per_lap * (self.vsc_scale_2026 if season is not None and season >= 2026 else 1.0)
+        if scale == 1.0 and vsc == sc.vsc_prob_per_lap:
             return sc
-        return SafetyCarModel(prob_per_lap=sc.prob_per_lap * scale,
-                              mean_duration=sc.mean_duration)
+        return _replace(sc, prob_per_lap=sc.prob_per_lap * scale, vsc_prob_per_lap=vsc * scale,
+                        red_prob_per_lap=sc.red_prob_per_lap * scale)
 
     def _pit_loss(self, track: str) -> float:
         return self.pit_loss_by_track.get(track, self.global_pit_loss)
@@ -309,7 +323,7 @@ class StrategyEngine:
         pit_loss = self._pit_loss(track)
         res = recommend_strategy(
             total_laps, pace_fn,
-            sc_model=self._sc_model(track, sc_scale), objective=objective,
+            sc_model=self._sc_model(track, sc_scale, season), objective=objective,
             n_runs=n_runs, top_k=top_k, seed=seed,
             max_stops=max_stops, max_stint=self._stint_limits_for(track, season, max_stint_laps),
             max_sets=self.set_limits or None,
@@ -355,7 +369,7 @@ class StrategyEngine:
         state = RaceState(total_laps, current_lap, current_compound, tyre_age, used,
                           stints_used=tuple(stints_used or ()))
         rec = recommend_remaining(
-            state, pace_fn, sc_model=self._sc_model(track), objective=objective,
+            state, pace_fn, sc_model=self._sc_model(track, season=season), objective=objective,
             n_runs=n_runs, top_k=top_k, seed=seed,
             max_stint=self._stint_limits_for(track, season),
             max_sets=self.set_limits or None,
@@ -411,7 +425,7 @@ class StrategyEngine:
             # A neutralisation during the duel window can hand the rival a cheap
             # stop and wipe out an undercut that was working. The duel used to
             # model none, so it answered a strictly green-flag question.
-            sc_model=self._sc_model(track),
+            sc_model=self._sc_model(track, season=season),
         )
 
     def simulate(
@@ -432,7 +446,7 @@ class StrategyEngine:
         pit_loss = self._pit_loss(track)
         strat = Strategy(compounds=tuple(compounds), pit_laps=tuple(pit_laps))
         result = simulate_race(
-            strat, total_laps, pace_fn, sc_model=self._sc_model(track),
+            strat, total_laps, pace_fn, sc_model=self._sc_model(track, season=season),
             n_runs=n_runs, seed=seed,
             pit_loss_s=pit_loss, pit_loss_sc_s=round(pit_loss * 0.5, 1),
         )
