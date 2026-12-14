@@ -18,9 +18,44 @@ import numpy as np
 import pandas as pd
 
 from f1se.config import PROJECT_ROOT
-from f1se.models.lap_time import NumpyLapForecaster, build_sequence_windows
+from f1se.models.lap_time import (
+    STINT_KEYS,
+    TARGET_COL,
+    NumpyLapForecaster,
+    _stint_arrays,
+    build_sequence_windows,
+)
 
 PROC = PROJECT_ROOT / "data" / "processed"
+
+
+def smoothing_preds(laps: pd.DataFrame, window: int, alpha: float) -> tuple[np.ndarray, np.ndarray]:
+    """Exponential smoothing over each stint's pace so far, at exactly the
+    windows build_sequence_windows produces (same stints, same lap t)."""
+    laps = laps.dropna(subset=["tyre_life", TARGET_COL])
+    pred, true = [], []
+    for _, grp in laps.groupby(list(STINT_KEYS), observed=True):
+        if len(grp) < window + 1:
+            continue
+        pace = _stint_arrays(grp)[1]
+        level = pace[0]
+        for t in range(1, len(pace)):
+            if t - 1 >= window - 1:                  # window ends at t-1, predicts t
+                pred.append(level)
+                true.append(pace[t])
+            level = alpha * pace[t] + (1 - alpha) * level
+    return np.asarray(pred), np.asarray(true)
+
+
+def choose_alpha(laps: pd.DataFrame, window: int) -> float:
+    """Smoothing weight chosen on 2023-25 only, before 2026 is looked at."""
+    best = None
+    for a in (0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9):
+        p, y = smoothing_preds(laps, window, a)
+        mae = float(np.mean(np.abs(p - y)))
+        if best is None or mae < best[1]:
+            best = (a, mae)
+    return best[0]
 
 
 def main() -> int:
@@ -31,6 +66,8 @@ def main() -> int:
         print("no 2026 laps")
         return 1
 
+    alpha = choose_alpha(dry[dry.year < 2026], model.window)
+    print(f"exponential smoothing weight chosen on 2023-25: alpha = {alpha}\n")
     rows = []
     for rnd, race in d26.groupby("round"):
         w = build_sequence_windows(race, window=model.window)
@@ -40,13 +77,17 @@ def main() -> int:
         mae_lstm = float(np.mean(np.abs(pred - w.y_next)))
         mae_pers = float(np.mean(np.abs(w.y_curr - w.y_next)))          # repeat last lap
         mae_slope = float(np.mean(np.abs(w.slope_next - w.y_next)))     # extrapolate trend
+        es_p, es_y = smoothing_preds(race, model.window, alpha)
+        assert len(es_y) == len(w.y_next) and np.allclose(np.sort(es_y), np.sort(w.y_next))
+        mae_es = float(np.mean(np.abs(es_p - es_y)))                    # exponential smoothing
         rows.append({
             "round": int(rnd),
             "event": str(race["event_name"].iloc[0])[:26],
             "n": len(w.y_next),
-            "lstm": mae_lstm, "persist": mae_pers, "slope": mae_slope,
+            "lstm": mae_lstm, "persist": mae_pers, "slope": mae_slope, "smooth": mae_es,
             "vs_persist_%": 100 * (mae_pers - mae_lstm) / mae_pers,
             "vs_slope_%": 100 * (mae_slope - mae_lstm) / mae_slope,
+            "vs_smooth_%": 100 * (mae_es - mae_lstm) / mae_es,
         })
 
     t = pd.DataFrame(rows)
@@ -68,6 +109,9 @@ def main() -> int:
     best = t.loc[vp.idxmax()]
     print(f"\nthe headline single race was the best case: {best['event']} "
           f"at {best['vs_persist_%']:+.1f}%")
+    vsm = t["vs_smooth_%"]
+    print(f"\nvs exponential smoothing (alpha {alpha}): mean {vsm.mean():+.1f}%, "
+          f"beats it in {int((vsm > 0).sum())}/{len(t)} races")
     return 0
 
 

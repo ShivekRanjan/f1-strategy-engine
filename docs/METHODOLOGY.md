@@ -1563,3 +1563,57 @@ correction. The 2023–25 development runs (`strategy_dev.py`) remain
 leave-one-out for wear with pooled calibrations; they choose between variants
 but are no longer quoted as headline results.
 
+---
+
+## 27. Stronger baselines, ablations, calibration
+
+The rest of the review's first phase, everything walk-forward.
+
+**Strategy stop count, 2026 (23 races).**
+
+| | matches field |
+|---|---|
+| engine | 16/23 |
+| always one stop | 16/23 |
+| the field at this circuit last time | 16/23 |
+| the field's usual choice at this circuit | 14/23 |
+| the field at the previous race | 18/23 |
+
+"Previous race" leads on 2026 only because the season ran in long one-stop
+streaks: on 2024–25 it is the *worst* of these (20/46, against 24–25 for the
+others). The engine beats none of the steady baselines.
+
+**Ablations** (one component off, everything else unchanged):
+
+| switched off | matches field | calls changed |
+|---|---|---|
+| nothing | 16/23 | |
+| safety-car model | 15/23 | Barcelona |
+| tyre cliff | 14/23 | Barcelona, Abu Dhabi |
+| per-stop penalty | 15/23 | Spa, Zandvoort, Las Vegas |
+
+Each component earns one or two races. None of them touches the six
+over-stops of §19, which is consistent with those coming from something the
+engine does not model.
+
+**Podium calibration** (model trained before 2026, scored on 2026): Brier 0.070
+against 0.118 for the base rate, and each race's probabilities sum to 3.08 on
+average (range 2.29–3.67). Mildly overconfident above 70% (0.84 predicted, 0.71
+observed). Isotonic calibration fitted on 2025 made it worse (Brier 0.0701);
+rescaling each race to sum to three improved Brier (0.0685) but worsened log
+loss (0.217 → 0.233). Neither is adopted. An Elo rating (K fixed at 16) hits 29
+of 69 podium slots, against the model's 44 and the grid's 41.
+
+**LSTM** against exponential smoothing (weight 0.7, chosen on 2023–25): **+7.5%,
+better in 22 of 23 races**. Smaller than the +12.5% against repeating the last
+lap, and the fairer figure.
+
+**Not built: strategy regret.** Time lost against the best strategy can only be
+estimated in a simulator, and scoring the engine's choices in its own
+free-air simulator would grade its own homework. It waits for the multi-car
+simulator.
+
+*Reproduce: `analysis/backtest_2026_season.py [full|no_safety_car|no_cliff|no_stop_penalty]`,
+`analysis/strategy_baselines.py`, `analysis/podium_calibration.py`,
+`analysis/phase_2026_lstm_perrace.py`.*
+

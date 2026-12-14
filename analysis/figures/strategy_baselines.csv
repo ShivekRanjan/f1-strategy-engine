@@ -1,0 +1,92 @@
+year,round,race,field,always_one,last_here,history_here,previous_race
+2023,1,Bahrain Grand Prix,2,1,1,1,1
+2023,2,Saudi Arabian Grand Prix,1,1,1,1,2
+2023,3,Australian Grand Prix,1,1,1,1,1
+2023,4,Azerbaijan Grand Prix,1,1,1,1,1
+2023,5,Miami Grand Prix,1,1,1,1,1
+2023,6,Monaco Grand Prix,0,1,1,1,1
+2023,7,Barcelona Grand Prix,2,1,1,1,0
+2023,8,Canadian Grand Prix,2,1,1,1,2
+2023,9,Austrian Grand Prix,2,1,1,1,2
+2023,10,British Grand Prix,1,1,1,1,2
+2023,11,Hungarian Grand Prix,2,1,1,1,1
+2023,12,Belgian Grand Prix,2,1,1,1,2
+2023,13,Dutch Grand Prix,1,1,1,1,2
+2023,14,Italian Grand Prix,1,1,1,1,1
+2023,15,Singapore Grand Prix,1,1,1,1,1
+2023,16,Japanese Grand Prix,2,1,1,1,1
+2023,17,Qatar Grand Prix,3,1,1,1,2
+2023,18,United States Grand Prix,2,1,1,1,3
+2023,19,Mexico City Grand Prix,2,1,1,1,2
+2023,20,São Paulo Grand Prix,2,1,1,1,2
+2023,21,Las Vegas Grand Prix,1,1,1,1,2
+2023,22,Abu Dhabi Grand Prix,2,1,1,1,1
+2024,1,Bahrain Grand Prix,2,1,2,2,2
+2024,2,Saudi Arabian Grand Prix,1,1,1,1,2
+2024,3,Australian Grand Prix,2,1,1,1,1
+2024,4,Japanese Grand Prix,2,1,2,2,2
+2024,5,Chinese Grand Prix,2,1,1,1,2
+2024,6,Miami Grand Prix,1,1,1,1,2
+2024,7,Emilia Romagna Grand Prix,1,1,1,1,1
+2024,8,Monaco Grand Prix,0,1,0,0,1
+2024,9,Canadian Grand Prix,0,1,2,2,0
+2024,10,Barcelona Grand Prix,2,1,2,2,0
+2024,11,Austrian Grand Prix,2,1,2,2,2
+2024,12,British Grand Prix,1,1,1,1,2
+2024,13,Hungarian Grand Prix,2,1,2,2,1
+2024,14,Belgian Grand Prix,2,1,2,2,2
+2024,15,Dutch Grand Prix,1,1,1,1,2
+2024,16,Italian Grand Prix,1,1,1,1,1
+2024,17,Azerbaijan Grand Prix,1,1,1,1,1
+2024,18,Singapore Grand Prix,1,1,1,1,1
+2024,19,United States Grand Prix,1,1,2,2,1
+2024,20,Mexico City Grand Prix,1,1,2,2,1
+2024,22,Las Vegas Grand Prix,2,1,1,1,1
+2024,23,Qatar Grand Prix,1,1,3,3,2
+2024,24,Abu Dhabi Grand Prix,1,1,2,2,1
+2025,1,Australian Grand Prix,0,1,2,1,1
+2025,2,Chinese Grand Prix,1,1,2,2,0
+2025,3,Japanese Grand Prix,1,1,2,2,1
+2025,4,Bahrain Grand Prix,2,1,2,2,1
+2025,5,Saudi Arabian Grand Prix,1,1,1,1,2
+2025,7,Emilia Romagna Grand Prix,2,1,1,1,1
+2025,8,Monaco Grand Prix,2,1,0,0,2
+2025,9,Barcelona Grand Prix,3,1,2,2,2
+2025,10,Canadian Grand Prix,1,1,0,2,3
+2025,11,Austrian Grand Prix,2,1,2,2,1
+2025,12,British Grand Prix,0,1,1,1,2
+2025,13,Belgian Grand Prix,0,1,2,2,0
+2025,14,Hungarian Grand Prix,1,1,2,2,0
+2025,15,Dutch Grand Prix,2,1,1,1,1
+2025,16,Italian Grand Prix,1,1,1,1,2
+2025,17,Azerbaijan Grand Prix,1,1,1,1,1
+2025,18,Singapore Grand Prix,1,1,1,1,1
+2025,19,United States Grand Prix,1,1,1,2,1
+2025,20,Mexico City Grand Prix,1,1,1,2,1
+2025,21,São Paulo Grand Prix,2,1,2,2,1
+2025,22,Las Vegas Grand Prix,1,1,2,1,2
+2025,23,Qatar Grand Prix,2,1,1,3,1
+2025,24,Abu Dhabi Grand Prix,1,1,1,2,2
+2026,1,Australian Grand Prix,1,1,0,1,1
+2026,2,Chinese Grand Prix,1,1,1,2,1
+2026,3,Japanese Grand Prix,1,1,1,2,1
+2026,4,Miami Grand Prix,1,1,1,1,1
+2026,5,Canadian Grand Prix,1,1,1,2,1
+2026,6,Monaco Grand Prix,2,1,2,0,1
+2026,7,Barcelona Grand Prix,2,1,3,2,2
+2026,8,Austrian Grand Prix,2,1,2,2,2
+2026,9,British Grand Prix,1,1,0,1,2
+2026,10,Belgian Grand Prix,1,1,0,2,1
+2026,11,Hungarian Grand Prix,2,1,1,2,1
+2026,12,Dutch Grand Prix,2,1,2,1,2
+2026,13,Italian Grand Prix,1,1,1,1,2
+2026,14,Spanish Grand Prix,1,1,1,1,1
+2026,15,Azerbaijan Grand Prix,1,1,1,1,1
+2026,16,Bahrain Grand Prix (Malaysia),1,1,1,1,1
+2026,17,Singapore Grand Prix,1,1,1,1,1
+2026,18,United States Grand Prix,1,1,1,1,1
+2026,19,Mexico City Grand Prix,1,1,1,1,1
+2026,20,São Paulo Grand Prix,1,1,2,2,1
+2026,21,Las Vegas Grand Prix,1,1,1,1,1
+2026,22,Qatar Grand Prix,2,1,2,3,1
+2026,23,Abu Dhabi Grand Prix,2,1,1,1,2

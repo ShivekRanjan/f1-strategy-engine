@@ -49,7 +49,17 @@ def winner_strategy(race_laps: pd.DataFrame, driver: str):
     return seq, pits[:-1]  # drop the final stint's last lap (the flag, not a pit)
 
 
-def main() -> None:
+# Ablations: switch one component off to measure what it contributes (§27).
+VARIANTS = {
+    "full": {},
+    "no_safety_car": {"sc_scale": 0.0},
+    "no_cliff": {"use_cliff": False},
+    "no_stop_penalty": {"use_overtaking": False},
+}
+
+
+def main(variant: str = "full") -> None:
+    rows = []
     dry = pd.read_parquet(PROC / "dry_laps.parquet")
     results = pd.read_parquet(PROC / "results.parquet")
     base = StrategyEngine.from_processed()
@@ -90,7 +100,8 @@ def main() -> None:
         from f1se.data.race_rules import max_stint_laps  # official caps (Qatar)
         cap = max_stint_laps(2026, str(race["event_name"].iloc[0]))
         rec = eng.recommend(track, season=2026, n_runs=3000, track_temp=temp,
-                            max_stint_laps=cap, max_stops=3 if cap else 2)["best"]
+                            max_stint_laps=cap, max_stops=3 if cap else 2,
+                            **VARIANTS[variant])["best"]
 
         # Degradation: actual (this race) vs leave-one-out model, per compound.
         slopes = fit_stint_slopes(race.assign(race=track))
@@ -110,6 +121,11 @@ def main() -> None:
         tyre_hit += tyre_match
         field_hit += field_match
         one_stop_hit += field_mode == 1   # the dumb baseline: always call one stop
+        rows.append({"round": int(rnd), "race": track, "engine_stops": eng_stops,
+                     "field_stops": field_mode, "winner_stops": len(wpits),
+                     "engine_compounds": "-".join(rec["compounds"]),
+                     "engine_pit_laps": "-".join(map(str, rec["pit_laps"])),
+                     "winner_compounds": "-".join(wseq), "deg_mae": deg_mae})
         deg_maes += deg_mae
         n += 1
 
@@ -124,7 +140,11 @@ def main() -> None:
     print(f"  baseline 'always one stop'   : {one_stop_hit}/{n} ({100*one_stop_hit/n:.0f}%)  <- the bar to beat")
     print(f"  exact tyre set vs winner     : {tyre_hit}/{n} ({100*tyre_hit/n:.0f}%)")
     print(f"  degradation MAE (walk-forward): {deg_maes/n:.4f} s/lap")
+    out = PROJECT_ROOT / "analysis" / "figures" / f"backtest_2026_{variant}.csv"
+    pd.DataFrame(rows).to_csv(out, index=False)
+    print(f"  wrote {out.name}")
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main(sys.argv[1] if len(sys.argv) > 1 else "full")
