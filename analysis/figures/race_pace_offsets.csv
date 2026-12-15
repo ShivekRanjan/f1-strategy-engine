@@ -1648,98 +1648,98 @@ year,round,race,driver,team,grid,rel_pace
 2026,16,Bahrain Grand Prix (Malaysia),RUS,Mercedes,7,-0.7007625474628298
 2026,16,Bahrain Grand Prix (Malaysia),ALB,Williams,18,0.36905924403359336
 2026,16,Bahrain Grand Prix (Malaysia),BOT,Cadillac,19,34.919048476170474
-2026,17,Singapore Grand Prix,VER,Red Bull,1,-1.560845165129919
+2026,17,Singapore Grand Prix,VER,Red Bull Racing,1,-1.560845165129919
 2026,17,Singapore Grand Prix,LEC,Ferrari,2,-1.2744013273985217
 2026,17,Singapore Grand Prix,ANT,Mercedes,4,-1.0609030466172982
 2026,17,Singapore Grand Prix,NOR,McLaren,5,-1.0001598147299262
 2026,17,Singapore Grand Prix,PIA,McLaren,6,-0.9636702814231768
 2026,17,Singapore Grand Prix,HAM,Ferrari,3,-1.0109308244284705
-2026,17,Singapore Grand Prix,LAW,RB F1 Team,8,-0.2655848890665595
+2026,17,Singapore Grand Prix,LAW,Racing Bulls,8,-0.2655848890665595
 2026,17,Singapore Grand Prix,HUL,Audi,10,-0.3459505101396019
 2026,17,Singapore Grand Prix,RUS,Mercedes,19,-0.9395585433312874
-2026,17,Singapore Grand Prix,HAD,Red Bull,22,-0.6125548555623652
-2026,17,Singapore Grand Prix,GAS,Alpine F1 Team,7,-0.02940611555008843
+2026,17,Singapore Grand Prix,HAD,Red Bull Racing,22,-0.6125548555623652
+2026,17,Singapore Grand Prix,GAS,Alpine,7,-0.02940611555008843
 2026,17,Singapore Grand Prix,BEA,Haas F1 Team,11,0.0765138440034292
 2026,17,Singapore Grand Prix,OCO,Haas F1 Team,12,0.2369945228701198
 2026,17,Singapore Grand Prix,SAI,Williams,13,0.6453744622003939
-2026,17,Singapore Grand Prix,LIN,RB F1 Team,9,0.5214451444376351
+2026,17,Singapore Grand Prix,LIN,Racing Bulls,9,0.5214451444376351
 2026,17,Singapore Grand Prix,ALO,Aston Martin,20,0.6121836421427957
-2026,17,Singapore Grand Prix,PER,Cadillac F1 Team,17,1.7578920231586466
+2026,17,Singapore Grand Prix,PER,Cadillac,17,1.7578920231586466
 2026,17,Singapore Grand Prix,ALB,Williams,16,0.9182234499926665
-2026,17,Singapore Grand Prix,BOT,Cadillac F1 Team,18,2.839819309042497
+2026,17,Singapore Grand Prix,BOT,Cadillac,18,2.839819309042497
 2026,17,Singapore Grand Prix,STR,Aston Martin,21,1.626186768833719
-2026,17,Singapore Grand Prix,COL,Alpine F1 Team,15,0.02940611555010264
+2026,17,Singapore Grand Prix,COL,Alpine,15,0.02940611555010264
 2026,17,Singapore Grand Prix,BOR,Audi,14,1.8209915488629633
 2026,18,United States Grand Prix,ANT,Mercedes,1,-1.4224755394737798
 2026,18,United States Grand Prix,LEC,Ferrari,4,-1.5132229524373457
-2026,18,United States Grand Prix,VER,Red Bull,2,-1.3094630850180096
+2026,18,United States Grand Prix,VER,Red Bull Racing,2,-1.3094630850180096
 2026,18,United States Grand Prix,HAM,Ferrari,5,-1.3461515238659274
 2026,18,United States Grand Prix,NOR,McLaren,8,-1.3637473528411448
-2026,18,United States Grand Prix,HAD,Red Bull,3,-0.8294990624293206
+2026,18,United States Grand Prix,HAD,Red Bull Racing,3,-0.8294990624293206
 2026,18,United States Grand Prix,PIA,McLaren,7,-0.688582953161287
 2026,18,United States Grand Prix,RUS,Mercedes,6,-0.9062706430462271
-2026,18,United States Grand Prix,LAW,RB F1 Team,9,-0.028198790816375663
-2026,18,United States Grand Prix,GAS,Alpine F1 Team,10,0.028198790816375663
+2026,18,United States Grand Prix,LAW,Racing Bulls,9,-0.028198790816375663
+2026,18,United States Grand Prix,GAS,Alpine,10,0.028198790816375663
 2026,18,United States Grand Prix,HUL,Audi,11,-0.17951309751701672
-2026,18,United States Grand Prix,LIN,RB F1 Team,14,0.11760720323484009
+2026,18,United States Grand Prix,LIN,Racing Bulls,14,0.11760720323484009
 2026,18,United States Grand Prix,BOR,Audi,21,-0.06230588715477836
 2026,18,United States Grand Prix,OCO,Haas F1 Team,15,0.5998301690276406
 2026,18,United States Grand Prix,STR,Aston Martin,22,0.8423249977210361
 2026,18,United States Grand Prix,ALO,Aston Martin,12,0.34383192594805223
 2026,18,United States Grand Prix,ALB,Williams,17,1.2697816983193917
 2026,18,United States Grand Prix,SAI,Williams,16,1.0677901606283058
-2026,18,United States Grand Prix,PER,Cadillac F1 Team,18,1.6946320402160922
-2026,18,United States Grand Prix,BOT,Cadillac F1 Team,19,1.7869242458413623
-2026,18,United States Grand Prix,COL,Alpine F1 Team,20,0.42672219490316365
+2026,18,United States Grand Prix,PER,Cadillac,18,1.6946320402160922
+2026,18,United States Grand Prix,BOT,Cadillac,19,1.7869242458413623
+2026,18,United States Grand Prix,COL,Alpine,20,0.42672219490316365
 2026,18,United States Grand Prix,BEA,Haas F1 Team,13,1.6712709270509123
-2026,19,Mexico City Grand Prix,VER,Red Bull,5,-0.9777218294397585
+2026,19,Mexico City Grand Prix,VER,Red Bull Racing,5,-0.9777218294397585
 2026,19,Mexico City Grand Prix,HAM,Ferrari,1,-0.97569396314438
 2026,19,Mexico City Grand Prix,ANT,Mercedes,4,-1.2384724901841935
 2026,19,Mexico City Grand Prix,LEC,Ferrari,3,-1.2235776123532247
 2026,19,Mexico City Grand Prix,NOR,McLaren,6,-1.1028148069306383
 2026,19,Mexico City Grand Prix,RUS,Mercedes,2,-1.134740684108408
-2026,19,Mexico City Grand Prix,LAW,RB F1 Team,22,0.07083343871383363
+2026,19,Mexico City Grand Prix,LAW,Racing Bulls,22,0.07083343871383363
 2026,19,Mexico City Grand Prix,BOR,Audi,13,0.07261075664914074
-2026,19,Mexico City Grand Prix,HAD,Red Bull,7,-0.3631846263483993
+2026,19,Mexico City Grand Prix,HAD,Red Bull Racing,7,-0.3631846263483993
 2026,19,Mexico City Grand Prix,HIR,Haas F1 Team,18,0.5617712228005871
 2026,19,Mexico City Grand Prix,ALB,Williams,16,1.455642513481564
 2026,19,Mexico City Grand Prix,SAI,Williams,15,0.7324691086107862
 2026,19,Mexico City Grand Prix,PIA,McLaren,12,-0.36849001054569896
 2026,19,Mexico City Grand Prix,HUL,Audi,10,0.13612935819482175
-2026,19,Mexico City Grand Prix,COL,Alpine F1 Team,11,-0.07083343871381942
-2026,19,Mexico City Grand Prix,PER,Cadillac F1 Team,20,0.9960450301773136
-2026,19,Mexico City Grand Prix,GAS,Alpine F1 Team,9,0.3891871479060427
-2026,19,Mexico City Grand Prix,LIN,RB F1 Team,8,-0.12700169078669887
+2026,19,Mexico City Grand Prix,COL,Alpine,11,-0.07083343871381942
+2026,19,Mexico City Grand Prix,PER,Cadillac,20,0.9960450301773136
+2026,19,Mexico City Grand Prix,GAS,Alpine,9,0.3891871479060427
+2026,19,Mexico City Grand Prix,LIN,Racing Bulls,8,-0.12700169078669887
 2026,19,Mexico City Grand Prix,BEA,Haas F1 Team,14,-0.1700367315097111
-2026,19,Mexico City Grand Prix,BOT,Cadillac F1 Team,21,1.8529399080082811
+2026,19,Mexico City Grand Prix,BOT,Cadillac,21,1.8529399080082811
 2026,19,Mexico City Grand Prix,STR,Aston Martin,19,1.192157561536078
 2026,19,Mexico City Grand Prix,ALO,Aston Martin,17,1.5237647043932157
 2026,20,São Paulo Grand Prix,NOR,McLaren,1,-0.893911971830974
-2026,20,São Paulo Grand Prix,VER,Red Bull,21,-0.7309542253521073
-2026,20,São Paulo Grand Prix,HAD,Red Bull,5,-0.40616549295772586
+2026,20,São Paulo Grand Prix,VER,Red Bull Racing,21,-0.7309542253521073
+2026,20,São Paulo Grand Prix,HAD,Red Bull Racing,5,-0.40616549295772586
 2026,20,São Paulo Grand Prix,RUS,Mercedes,7,-0.9923908450704175
 2026,20,São Paulo Grand Prix,ANT,Mercedes,2,-0.855411971830975
 2026,20,São Paulo Grand Prix,PIA,McLaren,10,-0.8476021126760429
-2026,20,São Paulo Grand Prix,LAW,RB F1 Team,3,-0.07958802816901311
+2026,20,São Paulo Grand Prix,LAW,Racing Bulls,3,-0.07958802816901311
 2026,20,São Paulo Grand Prix,LEC,Ferrari,14,-0.35795422535210264
 2026,20,São Paulo Grand Prix,HAM,Ferrari,20,-1.0522499999999866
 2026,20,São Paulo Grand Prix,HUL,Audi,4,0.07958802816902733
-2026,20,São Paulo Grand Prix,LIN,RB F1 Team,18,-0.2828626760563253
+2026,20,São Paulo Grand Prix,LIN,Racing Bulls,18,-0.2828626760563253
 2026,20,São Paulo Grand Prix,ALO,Aston Martin,8,0.3458133802816974
-2026,20,São Paulo Grand Prix,COL,Alpine F1 Team,13,0.5055739436619859
-2026,20,São Paulo Grand Prix,GAS,Alpine F1 Team,15,0.1707640845070557
+2026,20,São Paulo Grand Prix,COL,Alpine,13,0.5055739436619859
+2026,20,São Paulo Grand Prix,GAS,Alpine,15,0.1707640845070557
 2026,20,São Paulo Grand Prix,ALB,Williams,9,0.7698345070422619
 2026,20,São Paulo Grand Prix,BOR,Audi,19,0.26070774647888584
 2026,20,São Paulo Grand Prix,BEA,Haas F1 Team,6,0.4838133802817026
-2026,20,São Paulo Grand Prix,PER,Cadillac F1 Team,22,1.4428345070422637
+2026,20,São Paulo Grand Prix,PER,Cadillac,22,1.4428345070422637
 2026,20,São Paulo Grand Prix,SAI,Williams,12,1.1204330985915618
 2026,20,São Paulo Grand Prix,CAM,Haas F1 Team,11,1.054179577464808
-2026,21,Las Vegas Grand Prix,VER,Red Bull,1,-0.07099999999999795
+2026,21,Las Vegas Grand Prix,VER,Red Bull Racing,1,-0.07099999999999795
 2026,21,Las Vegas Grand Prix,NOR,McLaren,3,-0.0619999999999834
 2026,21,Las Vegas Grand Prix,PIA,McLaren,17,-0.17599999999998772
 2026,21,Las Vegas Grand Prix,ANT,Mercedes,6,-0.05080859727890186
-2026,21,Las Vegas Grand Prix,GAS,Alpine F1 Team,8,-0.08899999999999864
-2026,21,Las Vegas Grand Prix,COL,Alpine F1 Team,9,-0.032404298639448825
+2026,21,Las Vegas Grand Prix,GAS,Alpine,8,-0.08899999999999864
+2026,21,Las Vegas Grand Prix,COL,Alpine,9,-0.032404298639448825
 2026,21,Las Vegas Grand Prix,HAM,Ferrari,11,0.0
 2026,21,Las Vegas Grand Prix,SAI,Williams,20,0.0730000000000075
 2026,21,Las Vegas Grand Prix,RUS,Mercedes,2,-0.08690429863945326
@@ -1747,14 +1747,14 @@ year,round,race,driver,team,grid,rel_pace
 2026,21,Las Vegas Grand Prix,HUL,Audi,12,0.43409570136054754
 2026,21,Las Vegas Grand Prix,BOR,Audi,13,0.5905957013605416
 2026,21,Las Vegas Grand Prix,BEA,Haas F1 Team,22,0.4830000000000041
-2026,21,Las Vegas Grand Prix,LAW,RB F1 Team,7,0.30400000000000205
-2026,21,Las Vegas Grand Prix,HAD,Red Bull,4,-0.17880859727890197
+2026,21,Las Vegas Grand Prix,LAW,Racing Bulls,7,0.30400000000000205
+2026,21,Las Vegas Grand Prix,HAD,Red Bull Racing,4,-0.17880859727890197
 2026,21,Las Vegas Grand Prix,CAM,Haas F1 Team,15,1.4361914027210787
 2026,21,Las Vegas Grand Prix,STR,Aston Martin,21,2.169095701360547
-2026,21,Las Vegas Grand Prix,BOT,Cadillac F1 Team,19,1.8971914027210914
+2026,21,Las Vegas Grand Prix,BOT,Cadillac,19,1.8971914027210914
 2026,21,Las Vegas Grand Prix,ALO,Aston Martin,18,1.2920957013605516
-2026,21,Las Vegas Grand Prix,LIN,RB F1 Team,5,-0.11580859727889958
-2026,21,Las Vegas Grand Prix,PER,Cadillac F1 Team,16,1.074191402721084
+2026,21,Las Vegas Grand Prix,LIN,Racing Bulls,5,-0.11580859727889958
+2026,21,Las Vegas Grand Prix,PER,Cadillac,16,1.074191402721084
 2026,22,Qatar Grand Prix,ANT,Mercedes,2,-1.9708169484264033
 2026,22,Qatar Grand Prix,RUS,Mercedes,1,-1.1636102195329983
 2026,22,Qatar Grand Prix,PIA,McLaren,4,-1.2379878325200764

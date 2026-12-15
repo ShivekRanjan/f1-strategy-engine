@@ -14,6 +14,7 @@ from functools import lru_cache
 import pandas as pd
 
 from f1se.config import PROJECT_ROOT, enable_cache
+from f1se.data.teams import canonical_team
 from f1se.standalone.outcome import _resolve_results
 
 PROCESSED = PROJECT_ROOT / "data" / "processed"
@@ -39,7 +40,7 @@ def build_driver_info(seasons: list[int] | None = None) -> pd.DataFrame:
                     rows.append(pd.DataFrame({
                         "driver": r["Abbreviation"].astype("string"),
                         "full_name": r["FullName"].astype("string"),
-                        "team": r["TeamName"].astype("string"),
+                        "team": r["TeamName"].map(lambda t, y=yr: canonical_team(t, y)).astype("string"),
                         "country": r["CountryCode"].astype("string"),
                         "year": yr,
                     }))

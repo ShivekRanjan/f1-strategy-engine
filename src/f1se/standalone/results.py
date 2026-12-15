@@ -14,6 +14,7 @@ import pandas as pd
 
 from f1se.config import PROJECT_ROOT, enable_cache
 from f1se.data.circuits import apply_circuit_keys
+from f1se.data.teams import canonical_teams
 
 PROCESSED = PROJECT_ROOT / "data" / "processed"
 BY_RACE_RESULTS = PROCESSED / "by_race_results"
@@ -65,12 +66,12 @@ def _upsert_years(frames: list[pd.DataFrame], years: list[int], out_name: str) -
     the per-race cache, because the cache still holds 2021-22 (2021 an all-NaN
     broken pull) that were deliberately dropped from the combined file.
     """
-    new = apply_circuit_keys(pd.concat(frames, ignore_index=True)) if frames else pd.DataFrame()
+    new = canonical_teams(apply_circuit_keys(pd.concat(frames, ignore_index=True))) if frames else pd.DataFrame()
     out = PROCESSED / out_name
     if not out.exists():
         new.to_parquet(out)
         return new
-    old = pd.read_parquet(out)
+    old = canonical_teams(pd.read_parquet(out))
     full = pd.concat([old[~old["year"].isin(years)], new], ignore_index=True)
     if len(full) < len(old):
         # A failed network pull must not erase what is already on disk.

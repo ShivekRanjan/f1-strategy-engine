@@ -6,7 +6,7 @@ year,round,race,field,forecast,gain_one_stop,free_air,always_one,last_here,rival
 2024,5,Chinese Grand Prix,2,1,1.953,1,1,1,0.7
 2024,6,Miami Grand Prix,1,1,2.281,1,1,1,0.0
 2024,7,Emilia Romagna Grand Prix,1,1,0.766,1,1,1,0.64
-2024,8,Monaco Grand Prix,0,2,,2,1,0,0.05
+2024,8,Monaco Grand Prix,0,2,,2,1,1,0.05
 2024,9,Canadian Grand Prix,0,1,0.778,1,1,2,0.65
 2024,10,Barcelona Grand Prix,2,2,-1.147,1,1,2,1.0
 2024,11,Austrian Grand Prix,2,2,-1.6,2,1,2,0.9

@@ -1668,6 +1668,9 @@ model of rival strategies, scored walk-forward.
 
 ## 29. A pre-race forecaster with traffic: the first to beat the baselines
 
+*Corrected in §30: on clean team names it scores 17/23, and a properly scored
+"field here last time" baseline scores 19/23, so the headline no longer holds.*
+
 §28's traffic counterfactual ran on hindsight. `sim/multicar_forecast.py` makes
 the same call from pre-race inputs only:
 
@@ -1712,3 +1715,64 @@ settings and the bot itself are fixed at this tag; data and official stint
 caps keep updating (each call records its cap and source). Every locked call records `frozen`: true while those files are
 unchanged since the tag. A change during the season sets it false in every
 call after it, so 2027's score can be read as the frozen engine's, or not.
+
+---
+
+## 30. The last two baselines, and two corrections they turned up
+
+**Hierarchical wear baseline** (`analysis/wear_baseline_hierarchical.py`). Each
+stint's wear rate = compound-and-era mean + track effect + track-by-compound
+effect, both effects shrunk by how much data backs them (empirical Bayes). No
+practice data, recency weighting or floor. Scored exactly like the engine,
+walk-forward on 2026:
+
+| 2026 wear error, s/lap | |
+|---|---|
+| engine | **0.043** |
+| hierarchical regression | 0.048 |
+| compound mean only | 0.051 |
+
+The engine is better in 14 of 23 races, but the 95% bootstrap interval on the
+gap (−0.006 to +0.016) includes zero. The engine's extra machinery is at
+best a small gain over a plain hierarchical model.
+
+**Grid-adjusted Elo** (`analysis/podium_calibration.py`). Each grid slot is
+worth G rating points, both when predicting and when updating, so the rating
+measures what a driver does beyond their grid slot. G chosen on 2024–25 (80
+points per slot); there it ties the grid (102 of 144). On 2026: **42 of 69**
+podium slots, against the grid's 41 and the model's 45. Plain Elo: 29.
+
+**Correction 1: team names.** The weekly refresh runs on GitHub, which F1's
+timing feed blocks, so FastF1 fell back to Ergast. Ergast names some teams
+differently ("Red Bull", "RB F1 Team", "Alpine F1 Team"). In December it
+re-pulled all of 2026 under those names, and some 2026 rows already had them.
+Team form and the forecaster's team pace saw three teams restart from nothing.
+Every pull now maps to that season's timing-feed names (`data/teams.py`), and
+a test checks results and lap data agree on every driver's team (all 1,799
+agree). On the clean data: podium model **45 of 69** (was 44), Brier 0.069, AUC
+0.939 unchanged. The forecaster drops to **17/23**: Austin was a near-tie
+(+0.05 places) and flipped.
+
+**Correction 2: "the field here last time" was handicapped.** Where last year's
+race here was wet, no dry stints were counted and the baseline called **zero
+stops**, a guaranteed miss. Given the code's own no-information fallback (one
+stop) instead, it scores **19/23** on 2026 and 25/41 on 2024–25. This was
+found after seeing 2026; it strengthens the baseline against our own model.
+
+| matches field | 2024–25 (41) | 2026 (23) |
+|---|---|---|
+| multi-car forecaster | **26** | 17 |
+| the field here last time | 25 | **19** |
+| always one stop | 24 | 16 |
+| single-car engine | 22 | 16 |
+
+Where the forecaster and "last time" disagree, the forecaster is right 6 times
+of 11 on 2024–25 and 2 of 6 on 2026. **The pre-race forecaster does not beat
+the simplest history-based call.** Traffic is still the ingredient the
+single-car engine lacked (the §28 replay and counterfactual stand), but
+forecasting it before the race does not yet add to what the circuit's own
+history already says. The frozen 2027 bot locks the forecaster's call and
+the single-car call, so 2027 will score both on unseen races.
+
+*Reproduce: `analysis/wear_baseline_hierarchical.py`, `analysis/podium_calibration.py`,
+`analysis/multicar_forecast_backtest.py 2026`.*

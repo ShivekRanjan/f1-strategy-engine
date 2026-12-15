@@ -19,6 +19,7 @@ from pathlib import Path
 import pandas as pd
 
 from f1se.config import enable_cache
+from f1se.data.teams import canonical_team
 from f1se.standalone.championship import project_ongoing_season
 from f1se.standalone.outcome import _f, _resolve_results
 
@@ -199,7 +200,7 @@ def _fetch_new_rounds(season: int, have_rounds: set[int]):
             r = s.results
             races.append(pd.DataFrame({
                 "year": season, "round": rnd, "event_name": str(s.event["EventName"]),
-                "driver": r["Abbreviation"].astype("string"), "team": r["TeamName"].astype("string"),
+                "driver": r["Abbreviation"].astype("string"), "team": r["TeamName"].map(lambda t: canonical_team(t, season)).astype("string"),
                 "grid": pd.to_numeric(r["GridPosition"], errors="coerce"),
                 "position": pd.to_numeric(r["Position"], errors="coerce"),
                 "points": pd.to_numeric(r["Points"], errors="coerce"),
@@ -216,7 +217,7 @@ def _fetch_new_rounds(season: int, have_rounds: set[int]):
                 sr = ss.results
                 sprints.append(pd.DataFrame({
                     "year": season, "round": rnd, "event_name": str(ss.event["EventName"]),
-                    "driver": sr["Abbreviation"].astype("string"), "team": sr["TeamName"].astype("string"),
+                    "driver": sr["Abbreviation"].astype("string"), "team": sr["TeamName"].map(lambda t: canonical_team(t, season)).astype("string"),
                     "position": pd.to_numeric(sr["Position"], errors="coerce"),
                     "points": pd.to_numeric(sr["Points"], errors="coerce").fillna(0.0),
                 }))

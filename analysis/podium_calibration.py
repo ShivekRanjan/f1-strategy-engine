@@ -7,9 +7,12 @@ probabilities add up to about three. If they don't, it fits an isotonic
 calibration on 2025 (predicted by a model trained before 2025) and applies it
 to 2026, so 2026 is never used to calibrate itself.
 
-It also adds the baseline an external review asked for: an Elo rating per
+It also adds the baselines an external review asked for: an Elo rating per
 driver, updated after every race from the finishing order (K fixed at 16 in
-advance, not tuned), and the top three by rating.
+advance, not tuned), and the top three by rating; and a grid-adjusted Elo
+(§30), where each start slot is worth G rating points both when predicting and
+when updating, so the rating measures what a driver does beyond their grid
+slot. G is chosen on 2024-25 and 2026 is scored once.
 
     .venv\Scripts\python.exe analysis/podium_calibration.py
 """
@@ -34,24 +37,41 @@ def fit(train: pd.DataFrame) -> GradientBoostingClassifier:
     return GradientBoostingClassifier(**PARAMS).fit(train[FEATURE_COLS], train["podium"])
 
 
-def elo_before_each_race(results: pd.DataFrame) -> pd.DataFrame:
-    """Each driver's rating going into each race (pairwise Elo on finishing order)."""
+def elo_before_each_race(results: pd.DataFrame, grid_pts: float = 0.0) -> pd.DataFrame:
+    """Each driver's rating going into each race (pairwise Elo on finishing order).
+
+    ``elo`` is the rating; ``elo_adj`` adds ``grid_pts`` rating points per grid
+    slot ahead of last (``grid_pts`` = 0 is plain Elo). The same adjusted score
+    sets the expected result in the update, so a pole-sitter who wins gains
+    little and a driver who climbs from the back gains a lot.
+    """
     rating: dict[str, float] = {}
     out = []
     for (y, r), race in results.sort_values(["year", "round"]).groupby(["year", "round"], sort=False):
-        race = race.dropna(subset=["position"])
+        grid = race.set_index("driver")["grid"].fillna(0).replace(0, 22).clip(upper=22).to_dict()
+
+        def adj(d, grid=grid):
+            return rating.get(d, 1500.0) + grid_pts * (22 - grid.get(d, 22))
         for d in race["driver"]:
-            out.append({"year": y, "round": r, "driver": d, "elo": rating.get(d, 1500.0)})
+            out.append({"year": y, "round": r, "driver": d, "elo": rating.get(d, 1500.0), "elo_adj": adj(d)})
+        race = race.dropna(subset=["position"])
         order = list(race.sort_values("position")["driver"])
         delta = dict.fromkeys(order, 0.0)
         n = len(order)
         for a, b in combinations(order, 2):          # a finished ahead of b
-            ea = 1 / (1 + 10 ** ((rating.get(b, 1500.0) - rating.get(a, 1500.0)) / 400))
+            ea = 1 / (1 + 10 ** ((adj(b) - adj(a)) / 400))
             delta[a] += K_ELO * (1 - ea) / (n - 1)
             delta[b] -= K_ELO * (1 - ea) / (n - 1)
         for d, v in delta.items():
             rating[d] = rating.get(d, 1500.0) + v
     return pd.DataFrame(out)
+
+
+def podium_hits(results: pd.DataFrame, scores: pd.DataFrame, col: str, years) -> int:
+    """Podium slots hit by the top three of ``col`` over the given seasons."""
+    t = results[results.year.isin(years)].merge(scores, on=["year", "round", "driver"])
+    t["podium"] = t["position"] <= 3
+    return int(sum(g.nlargest(3, col)["podium"].sum() for _, g in t.groupby(["year", "round"])))
 
 
 def reliability(y: np.ndarray, p: np.ndarray) -> pd.DataFrame:
@@ -108,6 +128,18 @@ def main() -> None:
     print(f"  model        {hits('p', False)}")
     print(f"  grid order   {hits('grid', True)}")
     print(f"  Elo rating   {hits('elo', False)}")
+
+    # Grid-adjusted Elo: rating points per grid slot chosen on 2024-25 only
+    # (2023 is the rating's burn-in season), then 2026 scored once.
+    dev = {g: podium_hits(res, elo_before_each_race(res, g), "elo_adj", [2024, 2025])
+           for g in (0, 5, 10, 15, 20, 30, 40, 60, 80, 120)}
+    best = max(dev, key=lambda g: (dev[g], -g))
+    print("  grid-adjusted Elo, 2024-25 podium slots (of 144) by points per grid slot: "
+          + ", ".join(f"{g}: {h}" for g, h in dev.items()))
+    test = podium_hits(res, elo_before_each_race(res, best), "elo_adj", [2026])
+    print(f"  grid-adj Elo {test}   (G = {best} rating points per grid slot, chosen on 2024-25)")
+    neg_grid = res.assign(neg_grid=-res.grid.replace(0, 22))[["year", "round", "driver", "neg_grid"]]
+    print(f"  (on 2024-25: grid order {podium_hits(res, neg_grid, 'neg_grid', [2024, 2025])})")
 
 
 if __name__ == "__main__":

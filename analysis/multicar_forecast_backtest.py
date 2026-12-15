@@ -58,6 +58,10 @@ def main(years: list[int]) -> None:
             free_air = len(eng.recommend(track, season=year, n_runs=1500, max_stint_laps=cap,
                                          max_stops=3 if cap else 2)["best"]["pit_laps"])
             actual, _ = field_stops(race)
+            # "The field here last time". A recorded 0 means last year's race
+            # here was wet (no dry stints to count): that is no information, so
+            # fall back to one stop as when there is no previous edition. Until
+            # §30 the 0 was kept as the call, a guaranteed miss in a dry race.
             last_here = fc["last_here"] or 1
             share = fc["rival_share_2stop"]
             rows.append({"year": year, "round": rnd, "race": track, "field": actual, "forecast": fc["call"],
