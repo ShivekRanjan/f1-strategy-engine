@@ -1771,8 +1771,15 @@ of 11 on 2024–25 and 2 of 6 on 2026. **The pre-race forecaster does not beat
 the simplest history-based call.** Traffic is still the ingredient the
 single-car engine lacked (the §28 replay and counterfactual stand), but
 forecasting it before the race does not yet add to what the circuit's own
-history already says. The frozen 2027 bot locks the forecaster's call and
-the single-car call, so 2027 will score both on unseen races.
+history already says. The frozen 2027 bot locks three calls for every race:
+the forecaster's, the single-car engine's, and "the field here last time"
+(the same rule as here, checked to match all 23 of 2026). 2027 scores all
+three on races none of them has seen.
+
+**Freeze re-cut.** The team-name fix changed pipeline code, which the freeze
+check covered, so `engine-2027` was moved to include it and the check narrowed
+to the code that makes the calls (models, simulators, engine, podium model, the
+bot, fitted settings). Data and the pipeline that pulls it stay outside it.
 
 *Reproduce: `analysis/wear_baseline_hierarchical.py`, `analysis/podium_calibration.py`,
 `analysis/multicar_forecast_backtest.py 2026`.*

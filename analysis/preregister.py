@@ -37,15 +37,19 @@ STALE_AFTER = timedelta(days=3)
 #: The engine frozen before the 2027 season. Every locked call records whether
 #: the model code still matches it, so a change mid-season shows in the file.
 FREEZE_TAG = "engine-2027"
-FROZEN_PATHS = ("src", "analysis/preregister.py", "analysis/figures/multicar_params.json")
+FROZEN_PATHS = ("src/f1se/models", "src/f1se/sim", "src/f1se/engine.py", "src/f1se/eda.py",
+                "src/f1se/standalone/podium.py", "src/f1se/standalone/outcome.py",
+                "analysis/preregister.py", "analysis/figures/multicar_params.json")
 
 
 def _frozen() -> bool | None:
     """True if the model code is unchanged since FREEZE_TAG, None if the tag isn't here.
 
-    Data (laps, results, the pace history) keeps updating; only code and fitted
-    settings are frozen. Official stint caps (data/race_rules.json) are rules,
-    not model changes, and each call records its cap and source anyway.
+    Frozen: the code that makes the calls (models, simulators, engine, podium
+    model, this bot) and fitted settings. Not frozen: data (laps, results, the
+    pace history), the pipeline that pulls it (a fix there, like the December
+    2026 team-name mapping, corrects inputs rather than changing the model),
+    and official stint caps (rules, recorded with their source in each call).
     """
     import subprocess
 
@@ -66,6 +70,22 @@ def _race_rules() -> dict:
     """
     fp = Path(PROJECT_ROOT) / "data" / "race_rules.json"
     return json.loads(fp.read_text(encoding="utf-8")) if fp.exists() else {}
+
+
+def _last_here(past, track: str) -> dict:
+    """The baseline to beat (METHODOLOGY §30): the stop count most of the field
+    ran at this circuit's previous edition. A wet previous edition has no dry
+    stints to count (0), and no edition means no information: both fall back
+    to one stop."""
+    from f1se.sim.multicar_forecast import field_stops
+
+    prev = past[past["event_name"] == track]
+    if prev.empty:
+        return {"stops": 1, "from": None}
+    last = prev[prev["year"] == prev["year"].max()]
+    last = last[last["round"] == last["round"].max()]
+    return {"stops": field_stops(last)[0] or 1,
+            "from": f"{int(last['year'].iloc[0])} round {int(last['round'].iloc[0])}"}
 
 
 def _strategy_call(season: int, rnd: int, event: str, field: list[dict]) -> dict | None:
@@ -118,6 +138,7 @@ def _strategy_call(season: int, rnd: int, event: str, field: list[dict]) -> dict
             return df[(df["year"] < season) | ((df["year"] == season) & (df["round"] < rnd))]
 
         past = before(pd.read_parquet(root / "data" / "processed" / "dry_laps.parquet"))
+        call["last_here"] = _last_here(past, track)
         hist = before(pd.read_csv(root / "analysis" / "figures" / "race_pace_offsets.csv"))
         params = TrafficParams(**json.loads(
             (root / "analysis" / "figures" / "multicar_params.json").read_text()))
@@ -226,7 +247,8 @@ def main() -> int:
         print(f"  strategy ({st.get('method')}): {st['stops']} stop(s), "
               f"{'-'.join(st.get('compounds', []))}, pit laps {st.get('pit_laps')} "
               f"(engine {st.get('engine_commit')}); "
-              f"single-car engine said {st.get('free_air', {}).get('stops')}")
+              f"single-car engine said {st.get('free_air', {}).get('stops')}, "
+              f"field here last time {st.get('last_here', {}).get('stops')}")
     return 0
 
 

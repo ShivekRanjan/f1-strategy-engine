@@ -72,3 +72,18 @@ def test_freeze_status_is_none_without_the_tag(monkeypatch):
     """A missing tag (e.g. a shallow CI checkout) must not read as 'frozen'."""
     monkeypatch.setattr(P, "FREEZE_TAG", "no-such-tag-xyz")
     assert P._frozen() is None
+
+
+def test_last_here_baseline_falls_back_to_one_stop_without_information():
+    import pandas as pd
+
+    def laps(year, rnd, track, stints_per_driver):
+        return pd.DataFrame([{"year": year, "round": rnd, "event_name": track, "driver": f"D{i}", "stint": s}
+                             for i, n in enumerate(stints_per_driver) for s in range(1, n + 1)])
+    past = pd.concat([laps(2024, 5, "X", [3, 3, 2]),      # older edition: two stops
+                      laps(2025, 5, "X", [2, 2, 3]),      # last edition: one stop
+                      laps(2025, 9, "Wet", [1, 1, 1])])   # wet: no dry stops to count
+    assert P._last_here(past, "X") == {"stops": 1, "from": "2025 round 5"}
+    assert P._last_here(past, "Wet")["stops"] == 1       # 0 is no information, not a call
+    assert P._last_here(past, "New") == {"stops": 1, "from": None}
+    assert P._last_here(laps(2025, 5, "Y", [3, 3, 2]), "Y")["stops"] == 2

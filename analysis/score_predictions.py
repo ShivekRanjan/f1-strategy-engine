@@ -48,6 +48,8 @@ def _score_strategy(rec: dict, results: pd.DataFrame, laps: pd.DataFrame | None)
     r = rec["strategy_result"]
     if call.get("free_air"):   # the single-car engine's call, locked beside it for comparison
         r["free_air_matches_field"] = call["free_air"]["stops"] == field
+    if call.get("last_here"):  # the baseline to beat: the field here last time (§30)
+        r["last_here_matches_field"] = call["last_here"]["stops"] == field
     print(f"  strategy: called {call['stops']} stop(s); field {field}, winner {winner} {win_stops}"
           f" -> field {'OK' if r['matches_field'] else 'miss'}, winner {'OK' if r['matches_winner'] else 'miss'}")
     return True
