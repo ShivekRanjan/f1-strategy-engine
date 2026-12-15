@@ -1783,3 +1783,45 @@ bot, fitted settings). Data and the pipeline that pulls it stay outside it.
 
 *Reproduce: `analysis/wear_baseline_hierarchical.py`, `analysis/podium_calibration.py`,
 `analysis/multicar_forecast_backtest.py 2026`.*
+
+---
+
+## 31. Pit lap: the engine loses to the circuit's history
+
+The review's last step-1 baseline. `analysis/pit_lap_baselines.py` scores the
+first pit lap on 2026, walk-forward, against the field's median first stop
+(laps 1–2 excluded as damage). Also on stops made under green flag only,
+since the engine plans for a green race. Circuit baselines use the share of
+race distance at earlier dry editions here, falling back to the all-race
+median at a new circuit.
+
+| 2026 first pit lap, mean error in laps | all stops | green only |
+|---|---|---|
+| single-car engine | 9.7 | 8.3 |
+| the 2027 bot's plan (forecaster's stop count) | 11.0 | 9.6 |
+| this circuit's last dry edition | **6.0** | 7.4 |
+| this circuit's median over past editions | 6.2 | **6.8** |
+| median over all past races | 6.9 | 7.1 |
+
+The engine is better than circuit history in 10 of 23 races; the gap is +3.5
+laps (95% bootstrap −0.6 to +7.9). It also loses to the plain all-race median.
+The direction is consistent: **the engine stops 6.6 laps later than the field**
+(4.7 on green-flag stops only), while the history baselines sit slightly
+early. On 2024–25 the baselines alone score 5.7–6.2 laps.
+
+A three-lap search grid can't explain errors this size. The likelier cause is
+the one behind the over-stops: the single-car engine sees no rivals, so it
+can't value the undercut (stopping first to gain track position) or the cost
+of rejoining in traffic. Both push real stops earlier than the time-optimal
+lap. Its time-versus-pit-lap curve is also flat near the optimum, so a small
+modelling error moves the best lap a long way. The bot's plan is worse because
+it takes the engine's plan for the stop count, and the late long first stint
+(lap 41) dominates its misses.
+
+This is recorded, not fixed: the engine is frozen for 2027, and the 2027 bot
+locks pit laps from it. A position-based pit-lap choice in the multi-car
+simulator (review #5), or the circuit history as a prior, is development work
+for after the season.
+
+*Reproduce: `analysis/pit_lap_baselines.py` (forecaster plans cached in
+`analysis/figures/pit_lap_forecaster_plans_2026.csv`).*
