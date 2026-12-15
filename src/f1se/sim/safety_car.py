@@ -73,6 +73,9 @@ class SafetyCarModel:
     # the tyre change is free — see RED_PIT_LOSS_S.
     red_prob_per_lap: float = 0.0
     red_mean_duration: int = 1
+    # Relative hazard per race phase (mean 1; same expected count, different
+    # timing). None keeps the constant per-lap hazard (METHODOLOGY §33).
+    phase_profile: tuple[float, ...] | None = None
 
     @classmethod
     def from_rate(cls, sc_periods_per_race: float, total_laps: int, mean_duration: int = 4):
@@ -106,9 +109,17 @@ class SafetyCarModel:
             red_mean_duration=max(1, int(round(red["mean_duration"] or 1))),
         )
 
+    def _lap_probs(self, prob: float, total_laps: int) -> np.ndarray | float:
+        """``prob`` per lap, shaped by ``phase_profile`` (mean 1) if one is set."""
+        if not self.phase_profile:
+            return prob
+        k = len(self.phase_profile)
+        phase = np.minimum(np.arange(total_laps) * k // total_laps, k - 1)
+        return prob * np.asarray(self.phase_profile)[phase]
+
     def _active(self, prob: float, duration: int, total_laps: int,
                 n_runs: int, rng: np.random.Generator) -> np.ndarray:
-        triggers = rng.random((n_runs, total_laps)) < prob
+        triggers = rng.random((n_runs, total_laps)) < self._lap_probs(prob, total_laps)
         D = max(1, int(duration))
         csum = np.cumsum(triggers.astype(np.int32), axis=1)
         shifted = np.zeros_like(csum)
@@ -143,7 +154,7 @@ class SafetyCarModel:
         A trigger on lap ``l`` puts laps ``l .. l+mean_duration-1`` under SC
         (overlapping triggers simply merge).
         """
-        triggers = rng.random((n_runs, total_laps)) < self.prob_per_lap
+        triggers = rng.random((n_runs, total_laps)) < self._lap_probs(self.prob_per_lap, total_laps)
         D = max(1, int(self.mean_duration))
         csum = np.cumsum(triggers.astype(np.int32), axis=1)
         shifted = np.zeros_like(csum)

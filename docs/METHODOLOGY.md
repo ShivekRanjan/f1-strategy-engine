@@ -1869,3 +1869,66 @@ the season.
 
 *Reproduce: `analysis/pit_lap_fix_backtest.py 2024|2025|2026 [--multicar]`;
 run-1 files with the multi-car choice: `analysis/figures/pit_lap_fix_{2024,2025}_with_multicar.csv`.*
+
+---
+
+## 33. Why the engine stopped late: it didn't care which tyre went first
+
+§32 corrected the pit lap the bot locks; this fixes the cause in the engine.
+
+**The cause.** The engine prices a race as a sum of stints, and a sum doesn't
+depend on order. "Soft to lap 20, then hard" and "hard to lap 38, then soft"
+cost the same at Abu Dhabi to within 0.06 s over 58 laps; Malaysia's mirror
+pair differed by 0.5 s, Australia's by 0.01 s. Which tyre went first, and with
+it whether the stop came early or late, was decided by simulation noise. The
+engine started on hards in 39% of its 2026 plans; the field did in 8%, and
+started on mediums in 60–70% of cars every season.
+
+**What breaks the tie, measured** (`models/start_effect.py`, fitted only on
+races before the one being planned):
+
+* **The start.** Against medium starters in the same race from the same grid
+  area, beyond the compound's ordinary gap on laps 2–3: hard starters lose
+  about 0.3 s on lap 1. Soft starters gained about 0.3 s up to 2025, and 1.5 s
+  with 2026 included. The engine's lap data begins at lap 2, so it had never
+  seen a standing start.
+* **Safety-car timing.** 42% of safety cars and VSCs are deployed in the first
+  quarter of a race; the hazard was constant per lap. A race-phase profile
+  (about 1.9× in the first quarter) keeps each track's expected count and moves
+  the timing.
+
+Wear doesn't explain it: first stints wear 0.013 s/lap *slower* than the same
+compound later in the race, which would favour a long first stint.
+
+**Scored walk-forward** (`analysis/engine_start_backtest.py`). Rule fixed in
+advance: adopt a version only if, on 2024–25, it improves starting-tyre match
+and first-stop error without losing stop-count matches.
+
+| | 2024–25 (41 dry) | | | **2026 (23)** | | |
+|---|---|---|---|---|---|---|
+| | stops | start tyre | first stop | stops | start tyre | first stop |
+| engine as it was | 22 | 11 | 9.9 (+6.9) | 16 | 8 | 9.7 (+6.6) |
+| + start effect | 23 | 18 | 8.6 (+2.9) | 16 | 11 | 7.3 (+2.1) |
+| + safety-car timing | 23 | 14 | 8.4 (+2.1) | 16 | 11 | 8.1 (+3.3) |
+| **+ both (adopted)** | **23** | **19** | **8.3 (+2.4)** | **16** | **11** | **7.4 (+1.7)** |
+
+First-stop error in laps against the field's median first stop, bias in
+brackets. The late bias falls from about seven laps to about two. It still
+trails the circuit's own history (§31–32), so the bot keeps anchoring.
+
+**Everything downstream, re-run on the fixed engine:**
+
+| | 2024–25 | 2026 |
+|---|---|---|
+| multi-car forecaster, stop count | **27**/41 (was 26) | 18/23 (was 17) |
+| the field here last time | 25/41 | **19**/23 |
+| engine's plan for the called stop count, first-stop error | 8.1 (was 9.3) | 7.3 (was 11.0) |
+| **anchored plan the bot locks** | 6.1 | **5.8** (bias +0.2; was 6.0) |
+
+The forecaster now leads "last time" on development but still trails it by one
+race on 2026, so §30's verdict stands: it has not shown it beats the
+circuit's history.
+
+*Reproduce: `analysis/engine_start_backtest.py 2024|2025|2026` (summary:
+`... summary 2024 2025`), `analysis/multicar_forecast_backtest.py`,
+`analysis/pit_lap_fix_backtest.py`.*

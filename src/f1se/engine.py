@@ -72,6 +72,13 @@ class StrategyEngine:
     # Current-era VSC hazard relative to the pooled one (measured, §25).
     vsc_scale_2026: float = 1.0
     stint_caps_min_year: int = 2026
+    # Starting compound's lap-1 time vs mediums, and the race-phase shape of the
+    # safety-car hazard (METHODOLOGY §33); fitted from earlier races, used when
+    # the matching switch is on.
+    start_effect: dict | None = None
+    sc_phase_profile: tuple | None = None
+    use_start_effect: bool = True
+    use_sc_phase: bool = True
 
     # ---- construction --------------------------------------------------------
     @staticmethod
@@ -147,9 +154,16 @@ class StrategyEngine:
         pit_by_track: dict[str, float] = {}
         global_pit = DEFAULT_PIT_LOSS_S
         racelaps_fp = data_dir / "race_laps.parquet"
+        start_effect, sc_phase_profile = None, None
         if racelaps_fp.exists():
-            pit_by_track = estimate_pit_loss(past(pd.read_parquet(racelaps_fp)))
+            race_laps = past(pd.read_parquet(racelaps_fp))
+            pit_by_track = estimate_pit_loss(race_laps)
             global_pit = pit_by_track.pop("_global", DEFAULT_PIT_LOSS_S)
+            from f1se.models.start_effect import fit_sc_phase_profile, fit_start_effect
+            sc_phase_profile = fit_sc_phase_profile(race_laps)
+            res_fp = data_dir / "results.parquet"
+            if res_fp.exists():
+                start_effect = fit_start_effect(race_laps, dry, past(pd.read_parquet(res_fp)))
 
         # A track is "well sampled" only if all three dry compounds have a fitted
         # per-track pace. Tracks missing one (usually softs, which run few laps)
@@ -203,6 +217,8 @@ class StrategyEngine:
             total_laps_by_track={str(k): int(v) for k, v in total_laps.items()},
             sc_models=sc_models,
             vsc_scale_2026=vsc_scale_2026,
+            start_effect=start_effect,
+            sc_phase_profile=sc_phase_profile,
             pit_loss_by_track=pit_by_track,
             stint_limits=limits,
             set_limits=set_limits,
@@ -242,6 +258,8 @@ class StrategyEngine:
         """
         from dataclasses import replace as _replace
         sc = self.sc_models.get(track, self.global_sc)
+        if self.use_sc_phase and self.sc_phase_profile:
+            sc = _replace(sc, phase_profile=tuple(self.sc_phase_profile))
         vsc = sc.vsc_prob_per_lap * (self.vsc_scale_2026 if season is not None and season >= 2026 else 1.0)
         if scale == 1.0 and vsc == sc.vsc_prob_per_lap:
             return sc
@@ -350,6 +368,7 @@ class StrategyEngine:
             pit_loss_s=pit_loss, pit_loss_sc_s=round(pit_loss * 0.5, 1),
             stop_penalty_s=self.overtaking.penalty_per_stop(track) if use_overtaking else 0.0,
             start_age=self._start_age_for(season),
+            start_effect=self.start_effect if self.use_start_effect else None,
         )
         return {
             **self.race_info(track),

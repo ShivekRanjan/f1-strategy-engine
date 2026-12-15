@@ -139,10 +139,17 @@ def draw_scenarios(
 
 
 def green_and_pit(strategy: Strategy, total_laps: int, pace_fn: PaceFn,
-                  start_age: dict | None = None) -> tuple[np.ndarray, np.ndarray]:
-    """Deterministic per-lap green lap times and the pit-lap mask for a strategy."""
+                  start_age: dict | None = None,
+                  start_effect: dict | None = None) -> tuple[np.ndarray, np.ndarray]:
+    """Deterministic per-lap green lap times and the pit-lap mask for a strategy.
+
+    ``start_effect`` adds the measured lap-1 time of the starting compound
+    (relative to mediums) from a standing start (METHODOLOGY §33).
+    """
     plan = stint_plan(strategy, total_laps, start_age)
     green_det = np.array([pace_fn(c, age, i + 1) for i, (c, age, _) in enumerate(plan)])
+    if start_effect and len(green_det):
+        green_det[0] += start_effect.get(strategy.compounds[0], 0.0)
     pit_mask = np.array([is_pit for _, _, is_pit in plan], dtype=bool)
     return green_det, pit_mask
 
