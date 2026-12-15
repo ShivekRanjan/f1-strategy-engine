@@ -1825,3 +1825,47 @@ for after the season.
 
 *Reproduce: `analysis/pit_lap_baselines.py` (forecaster plans cached in
 `analysis/figures/pit_lap_forecaster_plans_2026.csv`).*
+
+---
+
+## 32. Fixing the pit lap: the engine's plan, timed by the circuit's history
+
+§31's fix, built before the 2027 freeze. Developed on 2024–25, scored once on
+2026 (`analysis/pit_lap_fix_backtest.py`). Rule fixed in advance: the method
+with the lowest 2024–25 first-stop error, among raceable plans, is adopted.
+
+Three tries on development:
+
+* **Multi-car choice** (race each of the engine's candidate plans with rivals
+  stopping when the field usually does; keep the one finishing highest): 9.6
+  laps, still +6.0 late. Traffic doesn't fix it: the simulator shares the
+  engine's tyre model, and that model is what makes late stops look best.
+* **Moving the engine's plan** to the circuit's usual first-stop lap: 5.8 laps,
+  but the tyres stay the same, so 22 of 41 plans broke the engine's own
+  tyre-life limits (a soft for 40 laps). Rejected; found before 2026 was
+  looked at, and that test run was stopped unread.
+* **Anchored**: from the engine's ranked plans for the called stop count, the
+  one whose first stop is nearest the field's usual first stop here (ties to
+  the engine's ranking). History decides *when*; the engine still picks the
+  tyres for that timing, within its limits and any rule cap. 6.2 laps, bias −1.1.
+  **Adopted.**
+
+| 2026 first pit lap, mean error in laps | all stops | bias | green only |
+|---|---|---|---|
+| engine's plan (what the bot locked) | 11.0 | +8.0 | 9.6 |
+| **anchored** | **6.0** | **+0.3** | 7.0 |
+| circuit history alone (§31) | 6.2 | | 6.8 |
+| multi-car choice | 11.0 | +8.0 | 9.9 |
+
+Anchored minus engine: −5.1 laps (95% bootstrap −8.8 to −1.4), better in 16
+of 23 races. The 2027 bot now locks the anchored plan and keeps the engine's
+own plan beside it (`engine_plan`). The scorer records each plan's first-stop
+error against the field, along with the history lap's, so 2027 measures this too.
+
+The cause is still there: the engine's tyre model prefers late stops. This
+corrects the output, not the model. Finding out why real teams stop earlier
+(the undercut, graining, a wear model that isn't linear) is work for after
+the season.
+
+*Reproduce: `analysis/pit_lap_fix_backtest.py 2024|2025|2026 [--multicar]`;
+run-1 files with the multi-car choice: `analysis/figures/pit_lap_fix_{2024,2025}_with_multicar.csv`.*

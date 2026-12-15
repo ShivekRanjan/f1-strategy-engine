@@ -109,8 +109,9 @@ def _strategy_call(season: int, rnd: int, event: str, field: list[dict]) -> dict
 
     from f1se.data.circuits import circuit_key
     from f1se.engine import StrategyEngine
+    from f1se.models.pit_timing import first_stop_table, history_first_stop
     from f1se.sim.multicar import TrafficParams
-    from f1se.sim.multicar_forecast import forecast_race
+    from f1se.sim.multicar_forecast import anchored_plan, forecast_race, race_context
 
     root = Path(PROJECT_ROOT)
     try:
@@ -142,8 +143,9 @@ def _strategy_call(season: int, rnd: int, event: str, field: list[dict]) -> dict
         hist = before(pd.read_csv(root / "analysis" / "figures" / "race_pace_offsets.csv"))
         params = TrafficParams(**json.loads(
             (root / "analysis" / "figures" / "multicar_params.json").read_text()))
+        ctx = race_context(eng, season, track, pd.DataFrame(field), past, hist, cap=cap)
         fc = forecast_race(eng, season, track, pd.DataFrame(field), past, hist, params,
-                           cap=cap, seed=rnd)
+                           cap=cap, seed=rnd, ctx=ctx)
     except Exception as e:  # fall back to the single-car call rather than lock nothing
         print(f"  (no multi-car forecast, keeping the single-car call: {e})")
         return call
@@ -154,6 +156,20 @@ def _strategy_call(season: int, rnd: int, event: str, field: list[dict]) -> dict
                 pit_laps=fc["pit_laps"], gain_one_stop=fc["gain_one_stop"],
                 rival_share_2stop=fc["rival_share_2stop"],
                 pace_data_through=f"{int(last['year'])} round {int(last['round'])}")
+    # Pit timing (METHODOLOGY §32): the engine alone stops ~7 laps after the
+    # field, so the locked plan is the engine's plan whose first stop is nearest
+    # the field's usual first stop here. The engine's own plan is kept beside it.
+    try:
+        table = first_stop_table(pd.read_parquet(root / "data" / "processed" / "race_laps.parquet"), past)
+        usual = history_first_stop(table, season, rnd, track, ctx["total"])
+        anchored = anchored_plan(ctx, fc["call"], usual)
+    except Exception as e:  # keep the engine's timing rather than lock nothing
+        print(f"  (no pit-timing history, keeping the engine's pit laps: {e})")
+        return call
+    if anchored:
+        call["engine_plan"] = {"compounds": call["compounds"], "pit_laps": call["pit_laps"]}
+        call.update(compounds=anchored[0], pit_laps=anchored[1], usual_first_stop=usual,
+                    pit_timing="anchored to the field's usual first stop here (§32)")
     return call
 
 

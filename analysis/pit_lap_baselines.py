@@ -30,30 +30,11 @@ import pandas as pd
 warnings.filterwarnings("ignore")
 
 from f1se.config import PROJECT_ROOT  # noqa: E402
-from f1se.sim.multicar_forecast import field_stops  # noqa: E402
+from f1se.models.pit_timing import first_stop_table as first_stops  # noqa: E402
 
 PROC = PROJECT_ROOT / "data" / "processed"
 FIG = PROJECT_ROOT / "analysis" / "figures"
 PLANS = FIG / "pit_lap_forecaster_plans_2026.csv"
-
-
-def first_stops(rl: pd.DataFrame, dry: pd.DataFrame) -> pd.DataFrame:
-    """Per race: total laps, the field's median first pit lap (all / green only),
-    and whether it was dry enough to count (the field's dry stop count > 0)."""
-    pits = rl[rl["is_pit_in_lap"].fillna(False) & (rl["lap_number"] > 2)]
-    first = pits.sort_values("lap_number").groupby(["year", "round", "driver"]).head(1)
-    # no safety car (4, 5) or VSC (6, 7) on the pit lap; local yellows still count as racing
-    green = first[~first["track_status"].astype(str).str.contains("[4567]")]
-    out = rl.groupby(["year", "round"]).agg(event_name=("event_name", "first"),
-                                            total=("lap_number", "max")).reset_index()
-    out = out.merge(first.groupby(["year", "round"])["lap_number"].median().rename("first_all"),
-                    on=["year", "round"], how="left")
-    out = out.merge(green.groupby(["year", "round"])["lap_number"].median().rename("first_green"),
-                    on=["year", "round"], how="left")
-    dry_mode = {k: field_stops(g)[0] for k, g in dry.groupby(["year", "round"])}
-    out["dry"] = [dry_mode.get((y, r), 0) > 0 for y, r in zip(out["year"], out["round"])]
-    out["share"] = out["first_all"] / out["total"]
-    return out
 
 
 def baselines(races: pd.DataFrame, year: int, rnd: int, track: str, total: int) -> dict:

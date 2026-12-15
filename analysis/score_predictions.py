@@ -20,6 +20,24 @@ import pandas as pd
 from f1se.config import PROJECT_ROOT
 
 
+def _field_first_stop(rec: dict) -> float | None:
+    """The field's median first pit lap in this race (laps 1-2 excluded), if lap data has it."""
+    from f1se.models.pit_timing import first_stop_table
+
+    proc = Path(PROJECT_ROOT) / "data" / "processed"
+    fp = proc / "race_laps.parquet"
+    if not fp.exists():
+        return None
+    rl = pd.read_parquet(fp)
+    rl = rl[(rl["year"] == rec["season"]) & (rl["round"] == rec["round"])]
+    if rl.empty:
+        return None
+    dry = pd.read_parquet(proc / "dry_laps.parquet")
+    t = first_stop_table(rl, dry[(dry["year"] == rec["season"]) & (dry["round"] == rec["round"])])
+    v = t["first_all"].iloc[0]
+    return None if pd.isna(v) else float(v)
+
+
 def _score_strategy(rec: dict, results: pd.DataFrame, laps: pd.DataFrame | None) -> bool:
     """Append the strategy outcome once the race's lap data exists. True if it did.
 
@@ -50,6 +68,14 @@ def _score_strategy(rec: dict, results: pd.DataFrame, laps: pd.DataFrame | None)
         r["free_air_matches_field"] = call["free_air"]["stops"] == field
     if call.get("last_here"):  # the baseline to beat: the field here last time (§30)
         r["last_here_matches_field"] = call["last_here"]["stops"] == field
+    first = _field_first_stop(rec)
+    if first is not None and call.get("pit_laps"):   # pit timing (§31-32), in laps from the field
+        r["field_first_stop"] = first
+        r["first_stop_error"] = call["pit_laps"][0] - first
+        if call.get("engine_plan"):
+            r["engine_first_stop_error"] = call["engine_plan"]["pit_laps"][0] - first
+        if call.get("usual_first_stop") is not None:
+            r["usual_first_stop_error"] = round(call["usual_first_stop"] - first, 1)
     print(f"  strategy: called {call['stops']} stop(s); field {field}, winner {winner} {win_stops}"
           f" -> field {'OK' if r['matches_field'] else 'miss'}, winner {'OK' if r['matches_winner'] else 'miss'}")
     return True
