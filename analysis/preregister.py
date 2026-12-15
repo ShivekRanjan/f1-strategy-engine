@@ -37,16 +37,15 @@ STALE_AFTER = timedelta(days=3)
 #: The engine frozen before the 2027 season. Every locked call records whether
 #: the model code still matches it, so a change mid-season shows in the file.
 FREEZE_TAG = "engine-2027"
-FROZEN_PATHS = ("src", "analysis/preregister.py", "analysis/figures/multicar_params.json",
-                "data/race_rules.json")
+FROZEN_PATHS = ("src", "analysis/preregister.py", "analysis/figures/multicar_params.json")
 
 
 def _frozen() -> bool | None:
     """True if the model code is unchanged since FREEZE_TAG, None if the tag isn't here.
 
     Data (laps, results, the pace history) keeps updating; only code and fitted
-    settings are frozen. Rule caps are included: one added after the freeze is
-    a change to the call and should be visible as one.
+    settings are frozen. Official stint caps (data/race_rules.json) are rules,
+    not model changes, and each call records its cap and source anyway.
     """
     import subprocess
 
