@@ -1706,3 +1706,9 @@ head-to-head on races neither has seen. The pace history is re-measured after
 every lap pull (`analysis/race_pace_offsets.py`, run by
 `scripts/refresh_laps.ps1`), and each locked call records how far it reaches
 (`pace_data_through`), so a stale history shows up in the file.
+
+**Frozen for 2027 (tag `engine-2027`).** The model code, fitted traffic
+settings, rule caps and the bot itself are fixed at this tag; data keeps
+updating. Every locked call records `frozen`: true while those files are
+unchanged since the tag. A change during the season sets it false in every
+call after it, so 2027's score can be read as the frozen engine's, or not.

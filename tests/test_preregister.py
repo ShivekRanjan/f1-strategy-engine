@@ -66,3 +66,9 @@ def test_the_strategy_call_is_made_only_when_a_call_is_locked(monkeypatch, tmp_p
     assert len(calls) == 1 and calls[0][3] == [{"driver": "AAA", "team": "T", "grid": 1}]
     _run(monkeypatch, tmp_path, grid="qualifying", starts_in_h=20)    # already locked
     assert len(calls) == 1
+
+
+def test_freeze_status_is_none_without_the_tag(monkeypatch):
+    """A missing tag (e.g. a shallow CI checkout) must not read as 'frozen'."""
+    monkeypatch.setattr(P, "FREEZE_TAG", "no-such-tag-xyz")
+    assert P._frozen() is None
