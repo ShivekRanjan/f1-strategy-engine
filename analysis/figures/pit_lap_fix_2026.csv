@@ -9,7 +9,7 @@ year,round,race,dry,call,actual,actual_green,history_lap,engine,engine_tyres,his
 2026,8,Austrian Grand Prix,True,2,18.0,18.0,20.0,23-47,SOFT-SOFT-MEDIUM,20-44,True,20-44,SOFT-SOFT-MEDIUM
 2026,9,British Grand Prix,True,1,23.0,23.0,27.5,23,SOFT-MEDIUM,28,False,29,MEDIUM-SOFT
 2026,10,Belgian Grand Prix,True,1,18.0,15.5,10.0,14,MEDIUM-HARD,10,True,11,MEDIUM-HARD
-2026,11,Hungarian Grand Prix,True,2,18.5,18.5,16.5,23-47,MEDIUM-MEDIUM-HARD,16-40,True,17-44,HARD-MEDIUM-MEDIUM
+2026,11,Hungarian Grand Prix,True,2,18.5,18.5,16.5,23-47,MEDIUM-MEDIUM-HARD,16-40,True,17-44,MEDIUM-HARD-MEDIUM
 2026,12,Dutch Grand Prix,True,1,20.0,20.0,23.0,41,HARD-MEDIUM,23,False,29,MEDIUM-HARD
 2026,13,Italian Grand Prix,True,1,3.0,,20.8,23,SOFT-MEDIUM,21,False,20,SOFT-HARD
 2026,14,Spanish Grand Prix,True,1,14.0,39.0,16.3,20,SOFT-HARD,16,True,17,SOFT-HARD
@@ -20,5 +20,5 @@ year,round,race,dry,call,actual,actual_green,history_lap,engine,engine_tyres,his
 2026,19,Mexico City Grand Prix,True,2,30.0,30.0,26.5,23-44,SOFT-SOFT-MEDIUM,26-47,True,26-47,MEDIUM-SOFT-SOFT
 2026,20,São Paulo Grand Prix,True,2,16.0,16.0,22.3,11-41,MEDIUM-HARD-HARD,22-52,True,23-38,HARD-MEDIUM-HARD
 2026,21,Las Vegas Grand Prix,True,1,19.0,,16.0,23,SOFT-MEDIUM,16,False,17,SOFT-HARD
-2026,22,Qatar Grand Prix,True,2,11.0,14.0,12.0,17-38,SOFT-HARD-SOFT,12-33,True,11-35,SOFT-HARD-HARD
+2026,22,Qatar Grand Prix,True,2,11.0,14.0,12.0,17-38,SOFT-HARD-HARD,12-33,True,11-35,SOFT-HARD-HARD
 2026,23,Abu Dhabi Grand Prix,True,1,18.0,18.0,15.0,29,SOFT-MEDIUM,15,False,17,SOFT-HARD

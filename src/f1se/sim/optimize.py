@@ -26,6 +26,7 @@ from f1se.sim.simulate import (
     draw_scenarios,
     green_and_pit,
     race_totals,
+    stint_plan,
 )
 
 DRY_COMPOUNDS = ("SOFT", "MEDIUM", "HARD")
@@ -112,6 +113,29 @@ def enumerate_strategies(
     return out
 
 
+WEAR_COMPOUNDS = DRY_COMPOUNDS
+
+
+def wear_draws(wear_sd: dict, runs: int, seed: int) -> np.ndarray:
+    """``(runs, 3)`` sampled wear-rate errors (s/lap per lap of tyre age) for
+    SOFT/MEDIUM/HARD: a shared error plus one per compound. Its own stream, so
+    the safety-car and noise draws are unchanged by turning this on."""
+    rng = np.random.default_rng([seed, 34])
+    shared = rng.normal(0.0, wear_sd.get("shared", 0.0), size=(runs, 1))
+    own = rng.normal(0.0, 1.0, size=(runs, len(WEAR_COMPOUNDS))) * np.array(
+        [wear_sd.get(c, 0.0) for c in WEAR_COMPOUNDS])
+    return shared + own
+
+
+def age_exposure(strategy: Strategy, total_laps: int, start_age: dict | None = None) -> np.ndarray:
+    """Summed tyre age (lap-ages) a plan spends on SOFT/MEDIUM/HARD."""
+    out = np.zeros(len(WEAR_COMPOUNDS))
+    for comp, age, _ in stint_plan(strategy, total_laps, start_age):
+        if comp in WEAR_COMPOUNDS:
+            out[WEAR_COMPOUNDS.index(comp)] += age
+    return out
+
+
 def recommend_strategy(
     total_laps: int,
     pace_fn: PaceFn,
@@ -131,6 +155,7 @@ def recommend_strategy(
     screen_keep: int = 64,
     start_age: dict | None = None,
     start_effect: dict | None = None,
+    wear_sd: dict | None = None,
     **enum_kwargs,
 ) -> OptimizationResult:
     """Search the strategy space and return the best plan with uncertainty.
@@ -149,6 +174,14 @@ def recommend_strategy(
     seconds-scale gaps between plans, so the final winner is preserved while the
     search cost drops ~``n_runs/screen_runs``-fold. Screening is skipped when it
     couldn't help (few candidates, or ``n_runs`` already small).
+
+    **Parameter uncertainty** (``wear_sd``, METHODOLOGY §34). The wear rates are
+    estimates, typically off by ~0.04 s/lap before a race. With
+    ``{"shared": sd, "SOFT": sd, ...}`` each sampled race also draws how wrong
+    they are: one error shared by every compound (the track surprised
+    everyone) plus one per compound. A rate error ``d`` costs ``d`` x tyre age on
+    every lap, so a plan pays ``d_c`` x (its summed tyre age on compound ``c``).
+    The draws are shared by every plan, like the safety cars.
     """
     if objective not in OBJECTIVES:
         raise ValueError(f"objective must be one of {list(OBJECTIVES)}")
@@ -164,11 +197,14 @@ def recommend_strategy(
         # One shared set of sampled races per stage (common random numbers).
         sc_mask, noise = draw_scenarios(total_laps, runs, sc_model=sc_model,
                                         pace_noise_s=pace_noise_s, seed=draw_seed)
+        wear = wear_draws(wear_sd, runs, draw_seed) if wear_sd else None
         out = np.empty((len(cands), runs), dtype=float)
         for i, strat in enumerate(cands):
             green_det, pit_mask = green_and_pit(strat, total_laps, pace_fn, start_age, start_effect)
             out[i] = race_totals(green_det, pit_mask, sc_mask, noise, pit_loss_s=pit_loss_s,
                                  pit_loss_sc_s=pit_loss_sc_s, sc_lap_factor=sc_lap_factor)
+            if wear is not None:
+                out[i] += wear @ age_exposure(strat, total_laps, start_age)
         return out
 
     keep = max(screen_keep, top_k)

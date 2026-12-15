@@ -1932,3 +1932,46 @@ circuit's history.
 *Reproduce: `analysis/engine_start_backtest.py 2024|2025|2026` (summary:
 `... summary 2024 2025`), `analysis/multicar_forecast_backtest.py`,
 `analysis/pit_lap_fix_backtest.py`.*
+
+---
+
+## 34. Parameter uncertainty: the engine was sure of wear rates it gets wrong
+
+The simulator's only randomness was safety cars and lap noise; each compound's
+wear rate was treated as exact. Before a race it is typically off by 0.05-0.06
+s/lap (`analysis/wear_errors.py`, walk-forward, every race 2024-26).
+
+**Measured.** Error = engine's pre-race rate against the race's median stint
+slope. Part of that spread is noise in the race's own figure (a median of a
+few stints, bootstrapped); the rest splits into a part every compound shares in
+a race (the track surprised everyone) and a part per compound. Fitted on
+2024-25 only (`models/wear_uncertainty.py`): **shared 0.056, own 0.026 s/lap**.
+2026 alone gives 0.027 / 0.041, the same total size.
+
+**Used.** Every simulated race now also draws how wrong the rates are, shared
+by all plans like the safety cars. A rate error *d* costs *d* x tyre age per lap.
+
+**Scored**: the engine's probability that its best one-stop beats its best
+two-stop, against whether most of the field one-stopped. Rule fixed in
+advance: switch on if, on 2024-25, it beats exact rates on Brier and log loss.
+
+| | 2024-25 (38 races) | | **2026 (21)** | |
+|---|---|---|---|---|
+| | Brier | log loss | Brier | log loss |
+| wear rates as exact | 0.393 | 1.345 | 0.346 | 1.297 |
+| **with uncertainty (adopted)** | **0.249** | **0.718** | **0.268** | **0.794** |
+| a fixed 60% one-stop (2024-25 rate) | 0.239 | 0.671 | 0.206 | |
+
+Half and double the measured size were tried on development (0.285, 0.241):
+the measured size is near the best, and larger helps only marginally.
+
+**What it does and doesn't do.** It fixes overconfidence: the engine had been
+giving 95%+ to calls it then got wrong. It doesn't make the engine's own
+one-vs-two judgement informative: that still trails a fixed base rate, which
+is why stop counts come from the multi-car forecaster (§29), not this number.
+Plans barely move: re-running §32-33 and the forecaster, every count changes
+by one or two races either way (forecaster 26/41 and 18/23; the anchored pit
+plan 6.2 and 5.8 laps).
+
+*Reproduce: `analysis/wear_errors.py <year>`, `analysis/wear_uncertainty.py 2024 2025`,
+`analysis/wear_uncertainty_backtest.py <year>` (summary: `... summary 2024 2025`).*

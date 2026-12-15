@@ -38,7 +38,7 @@ def _lap_deltas(race_laps: pd.DataFrame, dry: pd.DataFrame, results: pd.DataFram
                   & race_laps["lap_time_s"].notna()]
     d = (d.merge(start, on=["year", "round", "driver"]).merge(own, on=["year", "round", "driver"])
          .merge(results[["year", "round", "driver", "grid"]], on=["year", "round", "driver"]))
-    d = d[d["start"].isin(COMPOUNDS)]
+    d = d[d["start"].isin(COMPOUNDS) & d["grid"].notna() & d["own"].notna()]
     if d.empty:
         return {}
     race = d["year"].astype(str) + "-" + d["round"].astype(str)

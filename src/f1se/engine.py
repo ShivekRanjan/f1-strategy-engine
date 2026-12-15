@@ -27,6 +27,7 @@ from f1se.models.cliff import CliffPrior
 from f1se.models.degradation import DegradationModel, fit_linear_baseline
 from f1se.models.overtaking import OvertakingPrior
 from f1se.models.thermal import ThermalPrior
+from f1se.models.wear_uncertainty import WEAR_SD, as_sd
 from f1se.sim.optimize import recommend_strategy
 from f1se.sim.safety_car import SafetyCarModel, calibrate_per_track, vsc_era_ratio
 from f1se.sim.simulate import Strategy, pace_fn_from_model, simulate_race
@@ -79,6 +80,11 @@ class StrategyEngine:
     sc_phase_profile: tuple | None = None
     use_start_effect: bool = True
     use_sc_phase: bool = True
+    # How wrong the wear rates typically are before a race ({"shared", "own"},
+    # s/lap), fitted from walk-forward errors (METHODOLOGY §34); sampled in
+    # every simulated race when switched on.
+    wear_sd: dict | None = field(default_factory=lambda: dict(WEAR_SD))
+    use_wear_uncertainty: bool = True
 
     # ---- construction --------------------------------------------------------
     @staticmethod
@@ -266,6 +272,9 @@ class StrategyEngine:
         return _replace(sc, prob_per_lap=sc.prob_per_lap * scale, vsc_prob_per_lap=vsc * scale,
                         red_prob_per_lap=sc.red_prob_per_lap * scale)
 
+    def _wear_sd_for(self, season: int | None) -> dict | None:
+        return as_sd(self.wear_sd)
+
     def _pit_loss(self, track: str) -> float:
         return self.pit_loss_by_track.get(track, self.global_pit_loss)
 
@@ -369,6 +378,7 @@ class StrategyEngine:
             stop_penalty_s=self.overtaking.penalty_per_stop(track) if use_overtaking else 0.0,
             start_age=self._start_age_for(season),
             start_effect=self.start_effect if self.use_start_effect else None,
+            wear_sd=self._wear_sd_for(season) if self.use_wear_uncertainty else None,
         )
         return {
             **self.race_info(track),
@@ -378,6 +388,54 @@ class StrategyEngine:
             "best": res.best_summary,
             "shortlist": res.shortlist,
         }
+
+    def one_stop_probability(self, track: str, *, season: int | None = None,
+                             max_stint_laps: int | None = None, n_runs: int = 3000,
+                             seed: int = 0) -> dict | None:
+        """How likely the best one-stop beats the best two-stop here (METHODOLOGY §34).
+
+        Both plans raced over the same sampled races, each charged the engine's
+        per-stop track-position cost, as the ranking is. With wear uncertainty on,
+        "sampled races" includes how wrong the wear rates are; without it, only
+        safety cars and lap noise, which made close calls look certain.
+        """
+        from f1se.sim.simulate import Strategy
+
+        plans = {}
+        for k in (1, 2):
+            try:
+                rec = self.recommend(track, season=season, n_runs=1500, max_stops=k, top_k=64,
+                                     max_stint_laps=max_stint_laps, seed=seed)
+            except ValueError:
+                return None
+            c = [p for p in rec["shortlist"] if p["n_stops"] == k]
+            if not c:
+                return None
+            plans[k] = Strategy(compounds=tuple(c[0]["compounds"]), pit_laps=tuple(c[0]["pit_laps"]))
+        from f1se.sim.optimize import age_exposure, wear_draws
+        from f1se.sim.simulate import draw_scenarios, green_and_pit, race_totals
+
+        total_laps = self._total_laps(track)
+        pit_loss = self._pit_loss(track)
+        pace_fn = self._pace_fn(track, total_laps, True, season)   # as recommend() (use_cliff)
+        sc_mask, noise = draw_scenarios(total_laps, n_runs, sc_model=self._sc_model(track, 1.0, season),
+                                        seed=seed + 1)
+        wear_sd = self._wear_sd_for(season) if self.use_wear_uncertainty else None
+        wear = wear_draws(wear_sd, n_runs, seed + 1) if wear_sd else None
+        pen = self.overtaking.penalty_per_stop(track)
+        totals = {}
+        for k, plan in plans.items():
+            green, pits = green_and_pit(plan, total_laps, pace_fn, self._start_age_for(season),
+                                        self.start_effect if self.use_start_effect else None)
+            t = race_totals(green, pits, sc_mask, noise, pit_loss_s=pit_loss,
+                            pit_loss_sc_s=round(pit_loss * 0.5, 1))
+            if wear is not None:
+                t = t + wear @ age_exposure(plan, total_laps, self._start_age_for(season))
+            totals[k] = t + k * pen
+        return {"p_one_stop": float(np.mean(totals[1] < totals[2])),
+                "one_stop": {"compounds": list(plans[1].compounds), "pit_laps": list(plans[1].pit_laps)},
+                "two_stop": {"compounds": list(plans[2].compounds), "pit_laps": list(plans[2].pit_laps)},
+                "mean_gap_s": float(np.mean(totals[2] - totals[1]))}
 
     def recommend_live(
         self,
