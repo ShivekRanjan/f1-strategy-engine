@@ -33,11 +33,14 @@ if ($LASTEXITCODE) { throw "race-laps ingest failed" }
 if ($LASTEXITCODE) { throw "practice pull failed" }
 & $py -m f1se.standalone.results $year
 if ($LASTEXITCODE) { throw "results pull failed" }
+# Measured race pace: the pre-race forecaster's history (METHODOLOGY section 29).
+& $py analysis/race_pace_offsets.py
+if ($LASTEXITCODE) { throw "race pace measurement failed" }
 
 & $py -m pytest -q
 if ($LASTEXITCODE) { throw "tests failed; nothing committed" }
 
-git add data/processed/*.parquet predictions/
+git add data/processed/*.parquet predictions/ analysis/figures/race_pace_offsets.csv
 git diff --cached --quiet
 if (-not $LASTEXITCODE) { Write-Host "no new data"; exit 0 }
 git commit -m "Data: lap timing refresh $(Get-Date -Format yyyy-MM-dd)"

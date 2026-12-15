@@ -1697,3 +1697,12 @@ split. Where it disagrees with "always one stop" it is right five times and
 wrong three; against the free-air engine, three and one. Two races in 23 is
 not significant alone; it held in development and in the untouched season.
 
+
+**Wired into pre-registration for 2027.** `analysis/preregister.py` now locks
+the forecaster's stop count, calling `forecast_race`, the same function the
+backtest scored. The refactor reproduces the backtest to the third decimal. The
+single-car engine's call is locked beside it and scored too, so 2027 is a
+head-to-head on races neither has seen. The pace history is re-measured after
+every lap pull (`analysis/race_pace_offsets.py`, run by
+`scripts/refresh_laps.ps1`), and each locked call records how far it reaches
+(`pace_data_through`), so a stale history shows up in the file.

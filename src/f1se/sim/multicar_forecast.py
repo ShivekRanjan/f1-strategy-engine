@@ -128,3 +128,72 @@ def forecast_stop_call(
     gain = float(np.mean(gains))                            # >0: one stop finishes higher
     return {"call": 1 if gain > 0 else 2, "gain_one_stop": round(gain, 3),
             "per_driver": dict(zip(drivers, np.round(gains, 3)))}
+
+
+FUEL_S = 0.03 * 110.0    # s/lap of fuel effect from a full tank to empty
+
+
+def field_stops(race: pd.DataFrame) -> tuple[int, float]:
+    """The stop count most of the field ran, and the share that stopped twice or more."""
+    from collections import Counter
+    stops = race.groupby("driver", observed=True)["stint"].nunique() - 1
+    return int(Counter(stops).most_common(1)[0][0]), float((stops >= 2).mean())
+
+
+def candidate_plans(eng, track: str, season: int, cap: int | None) -> dict[int, tuple[list[str], list[int]]]:
+    """The engine's best one-stop and best two-stop plan for this race."""
+    plans = {}
+    for k in (1, 2):
+        try:
+            rec = eng.recommend(track, season=season, n_runs=1500, max_stops=k, top_k=64,
+                                max_stint_laps=cap)
+        except ValueError:
+            continue
+        c = [p for p in rec["shortlist"] if p["n_stops"] == k]
+        if c:
+            plans[k] = (list(c[0]["compounds"]), list(c[0]["pit_laps"]))
+    return plans
+
+
+def forecast_race(eng, season: int, track: str, field: pd.DataFrame, past: pd.DataFrame,
+                  pace_history: pd.DataFrame, params: TrafficParams, *, cap: int | None = None,
+                  seed: int = 0, runs: int = 16) -> dict:
+    """The pre-race stop-count call for one race, from what is known before it.
+
+    ``field`` is the starting grid (driver, team, grid); ``past`` the dry laps of
+    races before this one; ``pace_history`` measured race pace of races before
+    this one. The engine must hold this track's total laps. Used by both the
+    walk-forward backtest and the pre-registration bot, so the call that gets
+    locked is the one that was tested.
+    """
+    from f1se.models.compound_pace import pooled_offsets, season_offsets
+
+    total = eng.total_laps_by_track[track]
+    field = field.copy()
+    field["grid"] = pd.to_numeric(field["grid"], errors="coerce").fillna(0).astype(int).replace(0, 22)
+    pace = predict_pace(pace_history, field)
+    plans = candidate_plans(eng, track, season, cap)
+    model = eng._model_for(season)
+    era = past[past.year >= 2026] if season >= 2026 else past[past.year < 2026]
+    offsets = pooled_offsets(season_offsets(era if era["round"].nunique() >= 3 else past))
+
+    def lap_time(comp, age, lap):
+        return offsets.get(comp, 0.0) + model.slope(comp, track) * age + FUEL_S * max(total - lap, 0) / total
+
+    prev_here = past[past.event_name == track]
+    if len(prev_here):
+        last = prev_here[prev_here.year == prev_here.year.max()]
+        last = last[last["round"] == last["round"].max()]
+        share, last_here = field_stops(last)[1], field_stops(last)[0]
+    else:
+        latest = past[past.year == past.year.max()]
+        share = float(np.mean([field_stops(g)[1] for _, g in latest.groupby("round")]))
+        last_here = None
+
+    fc = forecast_stop_call(dict(zip(field.driver, field.grid)), pace, plans, total, lap_time,
+                            pit_loss=eng._pit_loss(track), sc_model=eng._sc_model(track, season=season),
+                            difficulty=eng.overtaking.difficulty.get(track, eng.overtaking.default_difficulty),
+                            rival_two_stop_share=share, params=params, runs=runs, seed=seed)
+    comps, pits = plans.get(fc["call"], ([], []))
+    return {**fc, "compounds": list(comps), "pit_laps": list(pits),
+            "rival_share_2stop": round(share, 2), "last_here": last_here}

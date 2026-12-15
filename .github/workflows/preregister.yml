@@ -1,5 +1,5 @@
-# Lock the engine's podium call on race weekends — after qualifying, before the
-# race — and commit it, so the commit timestamp is the evidence nothing was
+# Lock the podium call and the multi-car strategy forecast on race weekends —
+# after qualifying, before the race — and commit it, so the commit timestamp is the evidence nothing was
 # adjusted later. analysis/preregister.py does the deciding: it waits for the
 # real qualifying grid, never locks after lights out, never rewrites a call.
 #

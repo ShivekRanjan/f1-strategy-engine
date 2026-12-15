@@ -19,6 +19,8 @@ def _run(monkeypatch, tmp_path, *, grid, starts_in_h):
     start = (datetime.now(UTC) + timedelta(hours=starts_in_h)).isoformat()
     monkeypatch.setattr(P, "PROJECT_ROOT", tmp_path)
     monkeypatch.setattr(P, "_upcoming_context", lambda: None)
+    if not getattr(P._strategy_call, "_stub", False):     # the real one builds the engine
+        monkeypatch.setattr(P, "_strategy_call", lambda *a: None)
     monkeypatch.setattr(P, "predict_upcoming", lambda: {
         "season": 2026, "next_round": 99, "grid_source": grid,
         "predictions": [{"driver": "AAA", "team": "T", "grid": 1, "podium_prob": 0.9}]})
@@ -48,3 +50,19 @@ def test_an_already_locked_call_does_not_hide_a_stalled_refresh(monkeypatch, tmp
     assert rc == 1
     rc, _ = _run(monkeypatch, tmp_path, grid="qualifying", starts_in_h=-6)   # race just ran
     assert rc == 0
+
+
+def test_the_strategy_call_is_made_only_when_a_call_is_locked(monkeypatch, tmp_path):
+    """The forecaster takes a minute; the bot runs every two hours all weekend."""
+    calls = []
+    def stub(*a):
+        calls.append(a)
+        return {"stops": 1}
+    stub._stub = True
+    monkeypatch.setattr(P, "_strategy_call", stub)
+    _run(monkeypatch, tmp_path, grid="form", starts_in_h=20)          # waiting for quali
+    assert calls == []
+    _run(monkeypatch, tmp_path, grid="qualifying", starts_in_h=20)    # locks
+    assert len(calls) == 1 and calls[0][3] == [{"driver": "AAA", "team": "T", "grid": 1}]
+    _run(monkeypatch, tmp_path, grid="qualifying", starts_in_h=20)    # already locked
+    assert len(calls) == 1

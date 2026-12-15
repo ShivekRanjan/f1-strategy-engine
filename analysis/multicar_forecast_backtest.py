@@ -17,9 +17,7 @@ from __future__ import annotations
 import json
 import sys
 import warnings
-from collections import Counter
 
-import numpy as np
 import pandas as pd
 
 warnings.filterwarnings("ignore")
@@ -27,31 +25,11 @@ warnings.filterwarnings("ignore")
 from f1se.config import PROJECT_ROOT  # noqa: E402
 from f1se.data.race_rules import max_stint_laps  # noqa: E402
 from f1se.engine import StrategyEngine  # noqa: E402
-from f1se.models.compound_pace import pooled_offsets, season_offsets  # noqa: E402
 from f1se.sim.multicar import TrafficParams  # noqa: E402
-from f1se.sim.multicar_forecast import forecast_stop_call, predict_pace  # noqa: E402
+from f1se.sim.multicar_forecast import field_stops, forecast_race  # noqa: E402
 
 PROC = PROJECT_ROOT / "data" / "processed"
 FIG = PROJECT_ROOT / "analysis" / "figures"
-FUEL = 0.03 * 110.0
-
-
-def field_stops(race: pd.DataFrame) -> tuple[int, float]:
-    stops = race.groupby("driver", observed=True)["stint"].nunique() - 1
-    return int(Counter(stops).most_common(1)[0][0]), float((stops >= 2).mean())
-
-
-def plans_for(eng, track, year, cap):
-    plans = {}
-    for k in (1, 2):
-        try:
-            rec = eng.recommend(track, season=year, n_runs=1500, max_stops=k, top_k=64, max_stint_laps=cap)
-        except ValueError:
-            continue
-        c = [p for p in rec["shortlist"] if p["n_stops"] == k]
-        if c:
-            plans[k] = (list(c[0]["compounds"]), list(c[0]["pit_laps"]))
-    return plans
 
 
 def main(years: list[int]) -> None:
@@ -70,39 +48,18 @@ def main(years: list[int]) -> None:
             before = (dry.year < year) | ((dry.year == year) & (dry["round"] < rnd))
             past = dry[before]
             eng = StrategyEngine.from_processed(as_of=(year, rnd))
-            total = full.total_laps_by_track[track]
-            eng.total_laps_by_track[track] = total
+            eng.total_laps_by_track[track] = full.total_laps_by_track[track]
             cap = max_stint_laps(year, track)
 
             # what was known before the race
-            field = res[(res.year == year) & (res["round"] == rnd)][["driver", "team", "grid"]].copy()
-            field["grid"] = field["grid"].fillna(0).astype(int).replace(0, 22)
+            field = res[(res.year == year) & (res["round"] == rnd)][["driver", "team", "grid"]]
             hist = pace_hist[(pace_hist.year < year) | ((pace_hist.year == year) & (pace_hist["round"] < rnd))]
-            pace = predict_pace(hist, field)
-            plans = plans_for(eng, track, year, cap)
-            model = eng._model_for(year)
-            era = past[past.year >= 2026] if year >= 2026 else past[past.year < 2026]
-            offsets = pooled_offsets(season_offsets(era if era["round"].nunique() >= 3 else past))
-
-            def lap_time(comp, age, lap, _m=model, _t=track, _o=offsets, _n=total):
-                return _o.get(comp, 0.0) + _m.slope(comp, _t) * age + FUEL * max(_n - lap, 0) / _n
-
-            prev_here = past[past.event_name == track]
-            if len(prev_here):
-                last = prev_here[prev_here.year == prev_here.year.max()]
-                last = last[last["round"] == last["round"].max()]
-                share = field_stops(last)[1]
-            else:
-                share = float(np.mean([field_stops(g)[1] for _, g in past[past.year == past.year.max()].groupby("round")]))
-
-            fc = forecast_stop_call(dict(zip(field.driver, field.grid)), pace, plans, total, lap_time,
-                                    pit_loss=eng._pit_loss(track), sc_model=eng._sc_model(track, season=year),
-                                    difficulty=eng.overtaking.difficulty.get(track, eng.overtaking.default_difficulty),
-                                    rival_two_stop_share=share, params=params, runs=16, seed=rnd)
+            fc = forecast_race(eng, year, track, field, past, hist, params, cap=cap, seed=rnd)
             free_air = len(eng.recommend(track, season=year, n_runs=1500, max_stint_laps=cap,
                                          max_stops=3 if cap else 2)["best"]["pit_laps"])
             actual, _ = field_stops(race)
-            last_here = field_stops(last)[0] if len(prev_here) else 1
+            last_here = fc["last_here"] or 1
+            share = fc["rival_share_2stop"]
             rows.append({"year": year, "round": rnd, "race": track, "field": actual, "forecast": fc["call"],
                          "gain_one_stop": fc["gain_one_stop"], "free_air": free_air,
                          "always_one": 1, "last_here": last_here, "rival_share_2stop": round(share, 2)})

@@ -49,19 +49,31 @@ def _race_rules() -> dict:
     return json.loads(fp.read_text(encoding="utf-8")) if fp.exists() else {}
 
 
-def _strategy_call(season: int, event: str) -> dict | None:
-    """The strategy engine's call for this race, made from committed data only.
+def _strategy_call(season: int, rnd: int, event: str, field: list[dict]) -> dict | None:
+    """The strategy call for this race, made from committed data only.
+
+    The stop count comes from the multi-car forecaster (METHODOLOGY §29): the
+    whole field raced lap by lap with traffic, from the qualifying grid, pace
+    predicted from earlier races, sampled safety cars, and rivals splitting
+    one/two stops as the field did here last time. It is the same function the
+    walk-forward backtest scored (18/23 on 2026), so the call locked here is the
+    one that was tested. The single-car engine's call is recorded beside it, so
+    the two can be compared race by race in 2027.
 
     Scored later against the stop count most of the field ran, and the winner's,
     once the race's lap data is in (score_predictions.py). The commit pins which
-    engine made the call: METHODOLOGY §20 committed to scoring Qatar and Abu
-    Dhabi on the engine as it stood, and this is the receipt.
+    engine made the call.
     """
     import subprocess
 
+    import pandas as pd
+
     from f1se.data.circuits import circuit_key
     from f1se.engine import StrategyEngine
+    from f1se.sim.multicar import TrafficParams
+    from f1se.sim.multicar_forecast import forecast_race
 
+    root = Path(PROJECT_ROOT)
     try:
         eng = StrategyEngine.from_processed()
         track = circuit_key(season, event)
@@ -69,16 +81,39 @@ def _strategy_call(season: int, event: str) -> dict | None:
             return None
         rule = _race_rules().get(str(season), {}).get(event, {})
         cap = rule.get("max_stint_laps")
-        best = eng.recommend(track, season=season, n_runs=3000, max_stint_laps=cap,
-                             max_stops=3 if cap else 2)["best"]
+        free_air = eng.recommend(track, season=season, n_runs=3000, max_stint_laps=cap,
+                                 max_stops=3 if cap else 2)["best"]
         commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True,
                                 text=True, cwd=PROJECT_ROOT).stdout.strip() or None
     except Exception as e:  # never let the strategy call block the podium lock
         print(f"  (no strategy call: {e})")
         return None
-    return {"engine_commit": commit, "max_stint_laps": cap, "rule_source": rule.get("source"),
-            "stops": len(best["pit_laps"]),
-            "compounds": list(best["compounds"]), "pit_laps": list(best["pit_laps"])}
+    call = {"engine_commit": commit, "max_stint_laps": cap, "rule_source": rule.get("source"),
+            "method": "free_air", "stops": len(free_air["pit_laps"]),
+            "compounds": list(free_air["compounds"]), "pit_laps": list(free_air["pit_laps"])}
+    call["free_air"] = {k: call[k] for k in ("stops", "compounds", "pit_laps")}
+
+    try:
+        def before(df):
+            return df[(df["year"] < season) | ((df["year"] == season) & (df["round"] < rnd))]
+
+        past = before(pd.read_parquet(root / "data" / "processed" / "dry_laps.parquet"))
+        hist = before(pd.read_csv(root / "analysis" / "figures" / "race_pace_offsets.csv"))
+        params = TrafficParams(**json.loads(
+            (root / "analysis" / "figures" / "multicar_params.json").read_text()))
+        fc = forecast_race(eng, season, track, pd.DataFrame(field), past, hist, params,
+                           cap=cap, seed=rnd)
+    except Exception as e:  # fall back to the single-car call rather than lock nothing
+        print(f"  (no multi-car forecast, keeping the single-car call: {e})")
+        return call
+    if not fc["pit_laps"]:
+        return call
+    last = hist.sort_values(["year", "round"]).iloc[-1]
+    call.update(method="multicar_forecast", stops=fc["call"], compounds=fc["compounds"],
+                pit_laps=fc["pit_laps"], gain_one_stop=fc["gain_one_stop"],
+                rival_share_2stop=fc["rival_share_2stop"],
+                pace_data_through=f"{int(last['year'])} round {int(last['round'])}")
+    return call
 
 
 def main() -> int:
@@ -121,7 +156,7 @@ def main() -> int:
              "podium_prob": round(p["podium_prob"], 4)}
             for p in payload["predictions"]
         ],
-        "strategy": _strategy_call(season, event),
+        "strategy": None,   # filled in below, only once the call is going to be locked
         "scored": False,
     }
 
@@ -156,6 +191,9 @@ def main() -> int:
         print(f"round {rnd}: qualifying grid not published yet "
               f"(grid from {payload['grid_source']}) — not locking")
         return 0
+    record["strategy"] = _strategy_call(
+        season, rnd, event,
+        [{"driver": p["driver"], "team": p["team"], "grid": p["grid"]} for p in payload["predictions"]])
     fp.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
 
     print(f"wrote {fp.relative_to(PROJECT_ROOT)}")
@@ -165,8 +203,10 @@ def main() -> int:
         print(f"    P{p['grid']:<2} {p['driver']:<4} {p['podium_prob']:.3f}")
     if record["strategy"]:
         st = record["strategy"]
-        print(f"  strategy: {st['stops']} stop(s), {'-'.join(st['compounds'])}, "
-              f"pit laps {st['pit_laps']} (engine {st['engine_commit']})")
+        print(f"  strategy ({st.get('method')}): {st['stops']} stop(s), "
+              f"{'-'.join(st.get('compounds', []))}, pit laps {st.get('pit_laps')} "
+              f"(engine {st.get('engine_commit')}); "
+              f"single-car engine said {st.get('free_air', {}).get('stops')}")
     return 0
 
 
