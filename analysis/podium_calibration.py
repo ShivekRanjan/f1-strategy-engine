@@ -80,6 +80,48 @@ def reliability(y: np.ndarray, p: np.ndarray) -> pd.DataFrame:
     return t.agg(n=("y", "size"), predicted=("p", "mean"), observed=("y", "mean")).round(3)
 
 
+def reliability_chart(y: np.ndarray, p: np.ndarray, path, title: str) -> None:
+    """Predicted vs observed podium rate per bin, 95% Wilson intervals, n labelled."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    t = reliability(y, p).reset_index()
+    k, n = t["observed"] * t["n"], t["n"]
+    z = 1.96
+    centre = (k + z * z / 2) / (n + z * z)
+    half = z * np.sqrt(k * (n - k) / n + z * z / 4) / (n + z * z)
+    ink, muted, blue = "#1a1a1a", "#6b6b6b", "#257de0"
+    fig, ax = plt.subplots(figsize=(6.2, 6.2), dpi=150)
+    ax.plot([0, 1], [0, 1], ls=(0, (4, 4)), lw=1, color=muted, zorder=1)
+    ax.text(0.50, 0.53, "perfectly calibrated", color=muted, fontsize=8, ha="center", rotation=45,
+            rotation_mode="anchor")
+    ax.errorbar(t["predicted"], t["observed"], yerr=[t["observed"] - (centre - half), centre + half - t["observed"]],
+                fmt="none", ecolor=blue, elinewidth=1.5, capsize=0, alpha=0.45, zorder=2)
+    ax.scatter(t["predicted"], t["observed"], s=64, color=blue, edgecolor="white", linewidth=2, zorder=3)
+    for _, r in t.iterrows():
+        ax.annotate(f"{int(r['n'])} drivers", (r["predicted"], r["observed"]),
+                    xytext=(8, 6) if r["observed"] < 0.05 else (8, -3),
+                    textcoords="offset points", fontsize=8, color=muted)
+    ax.set(xlim=(0, 1), ylim=(0, 1), xlabel="Predicted podium chance (bin average)",
+           ylabel="Share who made the podium")
+    ax.set_title(title, loc="left", fontsize=11, color=ink)
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+    for side in ("left", "bottom"):
+        ax.spines[side].set_color(muted)
+    ax.tick_params(colors=muted, labelsize=8)
+    ax.xaxis.label.set_color(ink)
+    ax.yaxis.label.set_color(ink)
+    ax.grid(color="#ececec", lw=0.6)
+    ax.set_axisbelow(True)
+    fig.text(0.01, 0.005, "Lines: 95% interval for the observed share. Model trained on 2023-25, never on 2026.",
+             fontsize=7, color=muted)
+    fig.tight_layout(rect=(0, 0.02, 1, 1))
+    fig.savefig(path)
+    plt.close(fig)
+
+
 def report(name: str, y: np.ndarray, p: np.ndarray, race_ids: np.ndarray) -> None:
     sums = pd.Series(p).groupby(race_ids).sum()
     print(f"{name}: Brier {brier_score_loss(y, p):.4f}  log loss {log_loss(y, np.clip(p, 1e-6, 1 - 1e-6)):.4f}  "
@@ -97,6 +139,8 @@ def main() -> None:
     print("2026, reporting model (never trained on 2026):")
     report("  raw       ", y, s26["p"].to_numpy(), rid)
     print(reliability(y, s26["p"].to_numpy()).to_string())
+    reliability_chart(y, s26["p"].to_numpy(), PROJECT_ROOT / "analysis" / "figures" / "podium_reliability_2026.png",
+                      f"Podium model, 2026: {len(y)} driver-races, walk-forward")
 
     # Calibrate on 2025 only: a model trained before 2025, predicting 2025.
     s25 = feats[feats.year == 2025]

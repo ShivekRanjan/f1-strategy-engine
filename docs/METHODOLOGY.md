@@ -1604,6 +1604,12 @@ rescaling each race to sum to three improved Brier (0.0685) but worsened log
 loss (0.217 → 0.233). Neither is adopted. An Elo rating (K fixed at 16) hits 29
 of 69 podium slots, against the model's 44 and the grid's 41.
 
+![Podium reliability, 2026: predicted chance against the share who made the podium, per bin, with 95% intervals](../analysis/figures/podium_reliability_2026.png)
+
+*Reliability on the clean 2026 data (§30): every bin's 95% interval crosses the
+diagonal, so the probabilities are honest within the noise of 506 driver-races;
+the top bin leans overconfident (0.84 predicted, 0.71 observed).*
+
 **LSTM** against exponential smoothing (weight 0.7, chosen on 2023–25): **+7.5%,
 better in 22 of 23 races**. Smaller than the +12.5% against repeating the last
 lap, and the fairer figure.
