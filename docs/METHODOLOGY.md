@@ -2089,3 +2089,39 @@ not show; and who pits isn't random (a car pits because its tyres are worn),
 so this comparison is suggestive, not causal. **The pit-now call is not offered
 as advice in the app.** What §36 established stands: under a VSC the engine's
 tyre economics track what teams do.
+
+---
+
+## 38. Regret: what the engine's own plan would have cost a team
+
+§28 measured the regret of the strategies teams raced. This scores the
+engine's own pre-race recommendation the same way (`analysis/engine_regret.py`):
+every finishing driver of a dry race is replayed in the multi-car simulator on
+another plan while everyone else races as they did, under the neutralisations
+that happened, at each car's real pace. The engine chose its plan from earlier
+races only; the race it is judged on is the one that happened. Plans: what the
+team raced; the engine's recommendation; the plan the bot records (§32); and
+medium to hard on the circuit's usual first-stop lap.
+
+| places vs what teams raced (+ = finishes further back) | 2024-25 (40 races, 717 drivers) | **2026 (22, 389)** |
+|---|---|---|
+| engine's recommendation | **-0.52** (-1.04 to +0.00) | **+0.72** (+0.03 to +1.50) |
+| plan the bot records | -0.15 (-0.75 to +0.44) | +0.32 (-0.50 to +1.17) |
+| medium to hard, usual lap | +0.95 (+0.32 to +1.62) | +1.11 (+0.18 to +2.03) |
+
+90% bootstrap over races. Per-race medians agree (engine -0.50 and +0.42;
+bot plan -0.12 and +0.34), so no single race decides it; the largest 2026 cost
+is Kuala Lumpur (+7.8), a first visit the engine planned with no history there.
+
+**Reading it.** On 2024-25 the engine's plan would have finished about half a
+place *ahead* of what teams raced; on 2026, under new regulations and with
+little data, about half a place *behind*. The plan the bot records, anchored
+to the circuit's history, is level with the teams in both periods, and both
+engine plans beat the simple medium-to-hard plan by 0.4-1.5 places.
+
+**Caveat.** The simulator is the judge: nobody raced these plans. It is not the
+engine grading itself (the replay uses each race's measured wear and real
+pace, not the engine's pre-race model), but its traffic model is fitted, so
+these are estimates.
+
+*Reproduce: `analysis/engine_regret.py <year>`, `... summary 2024 2025 2026`.*
