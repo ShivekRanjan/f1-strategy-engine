@@ -2125,3 +2125,42 @@ pace, not the engine's pre-race model), but its traffic model is fitted, so
 these are estimates.
 
 *Reproduce: `analysis/engine_regret.py <year>`, `... summary 2024 2025 2026`.*
+
+---
+
+## 39. Why 2026 looked worse: not learning speed, but safety cars
+
+§38 found the engine's plan ~0.5 places ahead of teams on 2024-25 and ~0.5
+behind on 2026. The question was whether it learns a new regulation era too
+slowly.
+
+**No learning curve.** Errors by stage of season, 2026 against 2024-25: wear
+error in 2026's first four races was 0.040 s/lap (2024-25: 0.034), and the
+regret gap is as large at the end of 2026 (+0.56, rounds 17-24) as at the
+start (+0.70, rounds 1-4). The era machinery (shrinkage toward the old era, unraced-track
+rates) learns the tyres within a few races.
+
+**The gap sits in races with a safety car or VSC.** Teams' actual strategies
+contain their reactions to the neutralisations that happened; a pre-race plan
+doesn't, so the replay favours teams there.
+
+| engine vs teams, places | no SC/VSC | with SC/VSC |
+|---|---|---|
+| 2024-25 | **-0.83** (-1.33 to -0.33; 25 races) | +0.15 (16 races) |
+| 2026 | (1 race) | +0.59 (22 races) |
+
+22 of 2026's 23 dry races had one, so 2026 is almost all the hard case.
+Letting the engine's plans react to the real neutralisations the way teams do
+(`sim/adaptive.py`, 2-lap window, decided with the engine's own pre-race model):
+
+| places vs teams | 2024-25 | 2026 |
+|---|---|---|
+| engine plan, fixed / reacting | -0.52 / **-0.56** | +0.72 / **+0.54** (-0.18 to +1.29) |
+| bot's plan, fixed / reacting | -0.15 / -0.15 | +0.32 / **+0.15** (-0.63 to +0.96) |
+
+The reaction moved the plan in only 5 of 22 races; teams often re-plan the whole
+race under a safety car, which a 2-lap shift can't reproduce. So part of the
+2026 gap is this measurement's built-in advantage for teams, and closing the
+rest needs full in-race re-planning at each neutralisation.
+
+*Reproduce: `analysis/engine_regret.py` (columns `engine_react`, `locked_react`).*

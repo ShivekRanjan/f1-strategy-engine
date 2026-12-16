@@ -8,7 +8,12 @@ did, under the neutralisations that happened, at each car's real pace. Plans:
   * engine    : the walk-forward engine's recommendation (earlier races only);
   * locked    : the plan the bot records, the engine's plan at that stop count
                 whose first stop is nearest the circuit's usual first stop (§32);
-  * baseline  : medium to hard, stopping on the circuit's usual first-stop lap.
+  * baseline  : medium to hard, stopping on the circuit's usual first-stop lap;
+  * engine_react / locked_react : the same plans, but reacting to the safety
+                cars and VSCs that happened the way teams do (sim/adaptive.py,
+                2-lap window), deciding with the engine's own pre-race model.
+                Teams' actual strategies already contain their reactions; a
+                fixed plan doesn't, which biases the plain comparison (§39).
 
 Pre-race plans are judged on a race as it happened, so this is the regret of
 choosing them, given that race; it uses no future information to choose.
@@ -38,13 +43,15 @@ from f1se.eda import estimate_pit_loss  # noqa: E402
 from f1se.engine import StrategyEngine  # noqa: E402
 from f1se.models.overtaking import OvertakingPrior  # noqa: E402
 from f1se.models.pit_timing import first_stop_table, history_first_stop  # noqa: E402
+from f1se.sim.adaptive import realised_pit_laps  # noqa: E402
 from f1se.sim.multicar import TrafficParams  # noqa: E402
+from f1se.sim.simulate import Strategy  # noqa: E402
 
 FIG = PROJECT_ROOT / "analysis" / "figures"
-PLANS = ("actual", "engine", "locked", "baseline")
+PLANS = ("actual", "engine", "locked", "baseline", "engine_react", "locked_react")
 
 
-def pre_race_plans(year: int, rnd: int, track: str, total: int, usual: float) -> dict:
+def pre_race_plans(year: int, rnd: int, track: str, total: int, usual: float, states) -> dict:
     eng = StrategyEngine.from_processed(as_of=(year, rnd))
     eng.total_laps_by_track[track] = total
     cap = max_stint_laps(year, track)
@@ -55,6 +62,18 @@ def pre_race_plans(year: int, rnd: int, track: str, total: int, usual: float) ->
     locked = min(same, key=lambda p: (abs(p["pit_laps"][0] - usual), p["rank"])) if stops and same else best
     plans = {"engine": (list(best["compounds"]), list(best["pit_laps"])),
              "locked": (list(locked["compounds"]), list(locked["pit_laps"]))}
+    loss = eng._pit_loss(track)
+    pace = eng._pace_fn(track, total, True, year)
+    for name in ("engine", "locked"):
+        comps, pits = plans[name]
+        if pits:
+            real = realised_pit_laps(Strategy(tuple(comps), tuple(pits)), total, pace, states[None, :],
+                                     pit_loss_s=loss, pit_loss_sc_s=round(loss * 0.5, 1),
+                                     max_stint=eng._stint_limits_for(track, year, cap),
+                                     start_age=eng._start_age_for(year))[0]
+            plans[f"{name}_react"] = (comps, [int(x) for x in real])
+        else:
+            plans[f"{name}_react"] = plans[name]
     stop = int(round(usual))
     if 1 <= stop < total and (cap is None or max(stop, total - stop) <= cap):
         plans["baseline"] = (["MEDIUM", "HARD"], [stop])
@@ -76,7 +95,8 @@ def main(year: int) -> None:
         if inp is None:
             continue
         usual = history_first_stop(table, year, rnd, inp["track"], inp["total"])
-        plans = pre_race_plans(year, rnd, inp["track"], inp["total"], usual)
+        plans = pre_race_plans(year, rnd, inp["track"], inp["total"], usual,
+                               np.asarray(inp["states"], dtype=np.int8))
         for c in inp["cars"]:
             if c["retire_lap"] is not None:
                 continue
@@ -104,7 +124,8 @@ def summarise(t: pd.DataFrame) -> None:
               + "  ".join(f"{p} {d[p].mean():.2f}" for p in PLANS))
         races = d.groupby(["year", "round"])
         for a, b in (("engine", "actual"), ("locked", "actual"), ("baseline", "actual"),
-                     ("engine", "baseline"), ("locked", "baseline")):
+                     ("engine", "baseline"), ("locked", "baseline"),
+                     ("engine_react", "actual"), ("locked_react", "actual")):
             per = races.apply(lambda g, a=a, b=b: (g[a] - g[b]).mean()).to_numpy()
             boot = [rng.choice(per, len(per)).mean() for _ in range(4000)]
             lo, hi = np.percentile(boot, [5, 95])
