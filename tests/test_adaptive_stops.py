@@ -60,3 +60,22 @@ def test_outside_the_window_the_plan_is_kept():
     s = states(55, 1, [24])                          # 6 laps early: real teams mostly stay out
     assert realised_pit_laps(PLAN, 55, pace, s, **KW)[0, 0] == 30
     assert realised_pit_laps(PLAN, 55, pace, s, window=None, **KW)[0, 0] == 24
+
+
+def test_pit_now_margin_follows_tyre_wear_and_the_discount():
+    from f1se.sim.inrace import RaceState, pit_now_margin
+    from f1se.sim.safety_car import SafetyCarModel
+
+    sc = SafetyCarModel(prob_per_lap=0.0, mean_duration=3, vsc_mean_duration=2)
+    worn = RaceState(55, 30, "MEDIUM", 30, ("MEDIUM",), stints_used=("MEDIUM",))
+    fresh = RaceState(55, 30, "HARD", 3, ("MEDIUM", "HARD"), stints_used=("MEDIUM", "HARD"))
+    kw = dict(sc_model=sc, pit_loss_s=22.0, pit_loss_sc_s=11.0, n_runs=200, max_future_stops=1)
+
+    def same(c, age, lap):                       # compounds equal: only tyre age matters
+        return 0.05 * age
+    m_worn = pit_now_margin(worn, same, neutral=2, **kw)
+    m_fresh = pit_now_margin(fresh, same, neutral=2, **kw)
+    assert m_worn["margin_s"] > 0 and m_worn["p_pit_now_quicker"] > 0.5     # one stop owed, cheap now
+    assert m_fresh["margin_s"] < 0                                            # done stopping: stay out
+    assert m_worn["discount_s"] == 11.0
+    assert pit_now_margin(worn, same, neutral=1, **kw)["discount_s"] < 11.0   # a VSC discounts less

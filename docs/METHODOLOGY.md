@@ -2018,3 +2018,49 @@ to safety cars. The code stays (`StrategyEngine.use_adaptive_stops`, off).
 
 *Reproduce: `analysis/adaptive_stops_backtest.py 2024|2025` (summary:
 `... summary 2024 2025`).*
+
+---
+
+## 36. "Safety car out: pit now?" — scored on real decisions
+
+§35 judged reacting to safety cars by the pre-race plan, which can't show it.
+This asks the question where it is asked: at the moment a SC/VSC comes out.
+
+**Data** (`analysis/sc_pit_decisions.py`). Every SC/VSC in a dry race after
+lap 2 (red flags skipped), every running car's state from its last clean lap
+(tyre, age, stops, laps left), and whether it pitted in the first two laps
+under it: **348 decisions in 2024-25** (22 neutralisations), **525 in 2026**.
+
+**The engine's call** (`sim/inrace.py:pit_now_margin`): the best plan that
+pits this lap against the best that doesn't, over the same sampled races with
+the neutralisation held for its typical length.
+
+**Scored** (`analysis/sc_pit_score.py`, logistic models; 2024-25 by 5-fold
+cross-validation grouped by race, then fitted on 2024-25 and 2026 scored once):
+
+| log loss (lower is better) | 2024-25 | **2026** |
+|---|---|---|
+| base rate | 0.716 | 0.647 |
+| safety car or VSC only | 0.638 | 0.574 |
+| simple rule (SC/VSC, tyre age, laps left, stops) | 0.659 | **0.531** |
+| engine margin and discount | 0.653 | 0.584 |
+| **engine under VSC** (chosen on 2024-25) | **0.605** | 0.551 |
+
+The simple rule first lacked the SC/VSC flag; the engine's apparent edge came
+from it, so it was added (a stronger baseline). Six engine variants were tried
+on 2024-25; the chosen one uses the engine only under a VSC because:
+
+| share who pitted | engine says stay out | engine says pit |
+|---|---|---|
+| full safety car, 2024-25 / 2026 | 58% / 57% | 62% / 67% |
+| **VSC**, 2024-25 / 2026 | **9% / 11%** | **39% / 33%** |
+
+**Verdict.** Under a VSC the engine's tyre economics separate who pits, and that
+held on 2026 (beats SC/VSC-only, 0.551 vs 0.574). Under a full safety car it
+has no signal: cars pit ~60% whatever it says, because the field bunches and
+pits together, so track position, not tyre time, decides, and a one-car model
+can't see that. On 2026 the simple rule predicted teams best overall. Note the
+target is what teams *did*, not what was best; whether following the engine
+gains places is a separate test.
+
+*Reproduce: `analysis/sc_pit_decisions.py <year>`, `analysis/sc_pit_score.py dev|test`.*

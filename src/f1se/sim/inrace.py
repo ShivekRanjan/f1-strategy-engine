@@ -208,3 +208,71 @@ def recommend_remaining(
         best=plans[best_i], best_samples=totals[best_i],
         shortlist=shortlist, n_evaluated=len(plans),
     )
+
+
+def pit_now_margin(
+    state: RaceState,
+    pace_fn: PaceFn,
+    *,
+    neutral: int,
+    sc_model: SafetyCarModel | None = None,
+    n_runs: int = 400,
+    seed: int = 0,
+    pit_loss_s: float = 21.0,
+    pit_loss_sc_s: float = 11.0,
+    sc_lap_factor: float = 1.4,
+    max_future_stops: int = 2,
+    **enum_kwargs,
+) -> dict | None:
+    """A safety car (``neutral=2``) or VSC (``1``) is out on the coming lap: pit now or stay out?
+
+    The best plan that pits this lap against the best that doesn't, over the
+    same sampled races with the neutralisation held for its typical length.
+    ``margin_s`` > 0 means pitting now is quicker on the car's own clock.
+    ``discount_s`` is what the neutralisation takes off this stop's price; if
+    rivals pit too, only part of it is a gain over them, so a decision rule can
+    use ``margin_s - rho * discount_s`` without re-simulating (METHODOLOGY §36).
+    """
+    from functools import lru_cache
+
+    from f1se.sim.safety_car import VSC_PIT_LOSS_FRACTION
+
+    pace_fn = lru_cache(maxsize=None)(pace_fn)     # thousands of plans share the same laps
+    rem = state.laps_remaining
+    if rem < 2:
+        return None
+    sc_mask, noise = draw_scenarios(rem, n_runs, sc_model=sc_model, seed=seed)
+    hold = sc_model.mean_duration if (sc_model and neutral == 2) else (
+        sc_model.vsc_mean_duration if sc_model else 3)
+    sc_mask[:, :max(1, min(hold, rem))] = neutral
+    now = state.current_lap + 1
+
+    def totals(plans: list[RemainingPlan]) -> np.ndarray:
+        out = np.empty((len(plans), n_runs))
+        for i, p in enumerate(plans):
+            g, m = remaining_arrays(state, p, pace_fn)
+            out[i] = race_totals(g, m, sc_mask, noise, pit_loss_s=pit_loss_s,
+                                 pit_loss_sc_s=pit_loss_sc_s, sc_lap_factor=sc_lap_factor)
+        return out
+
+    later = [p for p in enumerate_remaining(state, max_future_stops=max_future_stops, **enum_kwargs)
+             if not p.future_pits or p.future_pits[0] > now]
+    pit_now = []
+    for c in DRY_COMPOUNDS:
+        after = RaceState(state.total_laps, now, c, 0,
+                          tuple(set(state.compounds_used) | {state.current_compound, c}),
+                          stints_used=(*state.stints_used, c) if state.stints_used else ())
+        for p in enumerate_remaining(after, max_future_stops=max_future_stops - 1, **enum_kwargs):
+            pit_now.append(RemainingPlan((now, *p.future_pits), (c, *p.future_compounds)))
+    if not later or not pit_now:
+        return None
+    t_later, t_now = totals(later), totals(pit_now)
+    i_l, i_n = int(t_later.mean(axis=1).argmin()), int(t_now.mean(axis=1).argmin())
+    price = pit_loss_sc_s if neutral == 2 else pit_loss_s * VSC_PIT_LOSS_FRACTION
+    return {
+        "margin_s": float(t_later[i_l].mean() - t_now[i_n].mean()),
+        "discount_s": float(pit_loss_s - price),
+        "p_pit_now_quicker": float(np.mean(t_now[i_n] < t_later[i_l])),
+        "pit_now": {"compound": pit_now[i_n].future_compounds[0], "plan": list(pit_now[i_n].future_pits)},
+        "stay_out": {"plan": list(later[i_l].future_pits), "compounds": list(later[i_l].future_compounds)},
+    }
