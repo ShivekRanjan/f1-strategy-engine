@@ -85,6 +85,9 @@ class StrategyEngine:
     # every simulated race when switched on.
     wear_sd: dict | None = field(default_factory=lambda: dict(WEAR_SD))
     use_wear_uncertainty: bool = True
+    # Pit under a safety car when it saves time, instead of racing fixed laps
+    # (METHODOLOGY §35).
+    use_adaptive_stops: bool = False
 
     # ---- construction --------------------------------------------------------
     @staticmethod
@@ -379,6 +382,7 @@ class StrategyEngine:
             start_age=self._start_age_for(season),
             start_effect=self.start_effect if self.use_start_effect else None,
             wear_sd=self._wear_sd_for(season) if self.use_wear_uncertainty else None,
+            adaptive=self.use_adaptive_stops,
         )
         return {
             **self.race_info(track),

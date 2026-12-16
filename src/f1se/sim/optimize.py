@@ -156,6 +156,7 @@ def recommend_strategy(
     start_age: dict | None = None,
     start_effect: dict | None = None,
     wear_sd: dict | None = None,
+    adaptive: bool = False,
     **enum_kwargs,
 ) -> OptimizationResult:
     """Search the strategy space and return the best plan with uncertainty.
@@ -182,6 +183,11 @@ def recommend_strategy(
     everyone) plus one per compound. A rate error ``d`` costs ``d`` x tyre age on
     every lap, so a plan pays ``d_c`` x (its summed tyre age on compound ``c``).
     The draws are shared by every plan, like the safety cars.
+
+    **Pitting under a safety car** (``adaptive``, METHODOLOGY §35): each plan
+    brings a stop forward onto a neutralised lap when that saves time
+    (:mod:`f1se.sim.adaptive`), instead of racing its fixed laps regardless.
+    Applied in the full evaluation only; the cheap screen races fixed laps.
     """
     if objective not in OBJECTIVES:
         raise ValueError(f"objective must be one of {list(OBJECTIVES)}")
@@ -193,12 +199,22 @@ def recommend_strategy(
         raise ValueError("no candidate strategies to evaluate")
     n_candidates = len(candidates)
 
-    def _totals_for(cands: list[Strategy], runs: int, draw_seed: int) -> np.ndarray:
+    def _totals_for(cands: list[Strategy], runs: int, draw_seed: int, adaptive: bool = False) -> np.ndarray:
         # One shared set of sampled races per stage (common random numbers).
         sc_mask, noise = draw_scenarios(total_laps, runs, sc_model=sc_model,
                                         pace_noise_s=pace_noise_s, seed=draw_seed)
         wear = wear_draws(wear_sd, runs, draw_seed) if wear_sd else None
         out = np.empty((len(cands), runs), dtype=float)
+        if adaptive:
+            from f1se.sim.adaptive import adaptive_totals
+            cache: dict = {}
+            for i, strat in enumerate(cands):
+                out[i] = adaptive_totals(
+                    strat, total_laps, pace_fn, sc_mask, noise, pit_loss_s=pit_loss_s,
+                    pit_loss_sc_s=pit_loss_sc_s, sc_lap_factor=sc_lap_factor,
+                    min_stint=enum_kwargs.get("min_stint", 8), max_stint=enum_kwargs.get("max_stint"),
+                    start_age=start_age, start_effect=start_effect, wear=wear, cache=cache)[0]
+            return out
         for i, strat in enumerate(cands):
             green_det, pit_mask = green_and_pit(strat, total_laps, pace_fn, start_age, start_effect)
             out[i] = race_totals(green_det, pit_mask, sc_mask, noise, pit_loss_s=pit_loss_s,
@@ -210,6 +226,7 @@ def recommend_strategy(
     keep = max(screen_keep, top_k)
     if screen_runs > 0 and n_runs > 2 * screen_runs and n_candidates > keep:
         # Stage 1: cheap screen of everything (independent draw, seed offset).
+        # Fixed laps in the screen: the safety-car policy only re-ranks the survivors.
         screen_totals = _totals_for(candidates, screen_runs, seed + 1)
         screen_scores = np.array([score_fn(screen_totals[i]) for i in range(n_candidates)])
         screen_scores += np.array([c.n_stops * stop_penalty_s for c in candidates])
@@ -217,7 +234,7 @@ def recommend_strategy(
         candidates = [candidates[int(i)] for i in survivors]
 
     # Stage 2 (or the only stage): full-precision evaluation.
-    totals = _totals_for(candidates, n_runs, seed)
+    totals = _totals_for(candidates, n_runs, seed, adaptive)
     scores = np.array([score_fn(totals[i]) for i in range(len(candidates))])
     # Rank on the penalised score (extra stops cost track position / risk), but
     # keep the raw samples for the reported times and paired probabilities.

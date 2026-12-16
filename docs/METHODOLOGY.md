@@ -1981,3 +1981,40 @@ plan 6.2 and 5.8 laps).
 
 *Reproduce: `analysis/wear_errors.py <year>`, `analysis/wear_uncertainty.py 2024 2025`,
 `analysis/wear_uncertainty_backtest.py <year>` (summary: `... summary 2024 2025`).*
+
+---
+
+## 35. Pitting under a safety car: built, checked, rejected
+
+The engine raced every plan on fixed pit laps; a stop under a safety car was
+cheaper only when a fixed lap happened to fall under one. `sim/adaptive.py`
+adds the reaction: on a neutralised lap, a car whose next stop is still ahead
+pits now if the cheaper stop saves more than the change in tyre time costs
+(priced by the engine's own pace model; minimum stint and stint caps kept;
+later stops unchanged).
+
+**Policy check first.** In 2024-25, **11%** of the field's first stops were
+taken under a SC/VSC. The policy as written pitted under one in **29%**: on its
+own clock every cheap stop pays, but most of the field pits too, so the gain
+over rivals is small. Only bringing a stop forward when it was planned at most
+**2 laps** later reproduces the field (10.5%; 3 laps gives 12.8%). That window
+was set on this check, not on the scores.
+
+**Scored** (`analysis/adaptive_stops_backtest.py`; the engine's first stop is
+its median over sampled races, as the field's median includes safety-car
+stops). Rule fixed in advance: adopt if, on 2024-25, it improves first-stop
+error without losing stop-count or starting-tyre matches.
+
+| 2024-25 (41 dry races) | stops | start tyre | first stop | first stops under SC/VSC |
+|---|---|---|---|---|
+| field | | | | 11% |
+| **fixed laps (kept)** | **24** | **17** | **7.9** (+2.1) | 7% |
+| policy, no window | 24 | 19 | 7.8 (+2.7) | 29% |
+| policy, 2-lap window | 23 | 15 | 8.1 (+1.5) | 12% |
+
+**Rejected**; 2026 not spent. Made realistic, the reaction slightly worsens
+every score, so the engine's remaining gap to the field isn't about reacting
+to safety cars. The code stays (`StrategyEngine.use_adaptive_stops`, off).
+
+*Reproduce: `analysis/adaptive_stops_backtest.py 2024|2025` (summary:
+`... summary 2024 2025`).*
