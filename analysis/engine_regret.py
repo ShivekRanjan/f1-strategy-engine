@@ -99,7 +99,7 @@ def summarise(t: pd.DataFrame) -> None:
         d = t[t.year.isin(years)].dropna(subset=["engine", "locked", "baseline"])
         if d.empty:
             continue
-        print(f"\n{period}: {d[['year', 'round']].drop_duplicates().shape[0]} dry races, {len(d)} finishing drivers")
+        print(f"\n{period}: {d[['year', 'round']].drop_duplicates().shape[0]} dry races, {len(d)} driver-races (each finisher, once per race)")
         print("  mean finishing position (simulated):  "
               + "  ".join(f"{p} {d[p].mean():.2f}" for p in PLANS))
         races = d.groupby(["year", "round"])

@@ -2103,7 +2103,7 @@ races only; the race it is judged on is the one that happened. Plans: what the
 team raced; the engine's recommendation; the plan the bot records (§32); and
 medium to hard on the circuit's usual first-stop lap.
 
-| places vs what teams raced (+ = finishes further back) | 2024-25 (40 races, 717 drivers) | **2026 (22, 389)** |
+| places vs what teams raced (+ = finishes further back) | 2024-25 (40 races, 717 driver-races) | **2026 (22 races, 389 driver-races)** |
 |---|---|---|
 | engine's recommendation | **-0.52** (-1.04 to +0.00) | **+0.72** (+0.03 to +1.50) |
 | plan the bot records | -0.15 (-0.75 to +0.44) | +0.32 (-0.50 to +1.17) |
