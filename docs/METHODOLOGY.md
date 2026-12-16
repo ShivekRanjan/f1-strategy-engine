@@ -2064,3 +2064,28 @@ target is what teams *did*, not what was best; whether following the engine
 gains places is a separate test.
 
 *Reproduce: `analysis/sc_pit_decisions.py <year>`, `analysis/sc_pit_score.py dev|test`.*
+
+---
+
+## 37. Does following the "pit now?" call gain places? No evidence
+
+§36 scored whether the engine agrees with teams; this asks whether it's right.
+For the §36 decisions by cars that finished (**793**), places gained from the
+lap before the SC/VSC (FastF1 lap positions) to the finish. Within each
+neutralisation, cars that did what the engine said against those that didn't;
+averaged over neutralisations, 90% bootstrap interval over neutralisations
+(`analysis/sc_pit_outcomes.py`).
+
+| places gained by following the engine | 2024-25 | 2026 |
+|---|---|---|
+| all | +0.25 (-0.74 to +1.25) | -0.44 (-1.25 to +0.24) |
+| full safety car | +0.05 (-1.07 to +1.13) | -1.46 (-3.62 to +0.81) |
+| VSC | +0.54 (-1.21 to +2.37) | -0.27 (-1.09 to +0.39) |
+| *reference: pitted vs stayed out* | -1.30 (-2.71 to +0.01) | +0.34 (-0.47 to +1.27) |
+
+Every interval spans zero and the signs flip between periods: no measurable
+benefit. With 19 and 28 neutralisations, an effect under about a place would
+not show; and who pits isn't random (a car pits because its tyres are worn),
+so this comparison is suggestive, not causal. **The pit-now call is not offered
+as advice in the app.** What §36 established stands: under a VSC the engine's
+tyre economics track what teams do.
